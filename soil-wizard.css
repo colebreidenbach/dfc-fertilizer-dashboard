@@ -1,0 +1,346 @@
+/* Soil-tab UX cleanup — review copy only (2026-11-27.11-review) */
+.dash-title-short { display: none; }
+@media (max-width: 640px) {
+  .dash-title-full { display: none; }
+  .dash-title-short { display: inline; }
+}
+body.soil-tab-on .price-only-header-btn { display: none !important; }
+
+.soil-cleanup { position: relative; padding-bottom: 4.5rem; }
+.soil-oneline { font-size: 0.875rem; color: inherit; margin: 0 0 0.5rem; }
+.soil-review-flag { font-size: 0.75rem; color: #92400e; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 0.5rem; padding: 0.4rem 0.6rem; }
+.dark .soil-review-flag { color: #fde68a; background: #78350f; border-color: #b45309; }
+.soil-about, .soil-training, .soil-more-field, .soil-other-lab { margin-top: 0.5rem; font-size: 0.875rem; }
+.soil-about > summary, .soil-training > summary, .soil-more-field > summary, .soil-other-lab > summary {
+  cursor: pointer; font-weight: 600; padding: 0.4rem 0;
+}
+.soil-workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  .soil-workspace { grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr); align-items: start; }
+  .soil-rec-panel { position: sticky; top: 0.75rem; max-height: calc(100vh - 1.5rem); overflow: auto; }
+}
+@media (min-width: 768px) and (max-width: 899px) and (orientation: landscape) {
+  .soil-workspace { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr); align-items: start; }
+  .soil-rec-panel { position: sticky; top: 0.75rem; max-height: calc(100vh - 1.5rem); overflow: auto; }
+}
+.soil-rec-panel {
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
+.dark .soil-rec-panel { background: #1f2937; border-color: #4b5563; }
+.soil-rec-panel-h { font-weight: 700; margin-bottom: 0.5rem; }
+.soil-step { border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.75rem 1rem; margin-bottom: 0.75rem; background: #fff; }
+.dark .soil-step { border-color: #4b5563; background: #1f2937; }
+.soil-step-h { font-size: 0.95rem; font-weight: 700; margin: 0 0 0.6rem; }
+.soil-step.is-done .soil-step-h { color: #166534; }
+.dark .soil-step.is-done .soil-step-h { color: #86efac; }
+.soil-step-done { font-weight: 600; font-size: 0.8rem; color: #166534; }
+.soil-field-hidden { display: none !important; }
+.soil-req-badge, .soil-opt-badge {
+  display: inline-block; margin-left: 0.4rem; font-size: 10px; font-weight: 600;
+  padding: 0 0.35rem; border-radius: 999px; vertical-align: middle;
+}
+.soil-req-badge { background: #fee2e2; color: #991b1b; }
+.soil-opt-badge { background: #f3f4f6; color: #6b7280; }
+.dark .soil-req-badge { background: #7f1d1d; color: #fecaca; }
+.dark .soil-opt-badge { background: #374151; color: #d1d5db; }
+
+.soil-touch, #tool-soil input, #tool-soil select, #tool-soil button {
+  min-height: 44px;
+}
+.soil-input-with-unit { position: relative; }
+.soil-unit-suffix {
+  position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%);
+  font-size: 0.7rem; color: #6b7280; pointer-events: none;
+}
+
+.soil-step-body .grid, #soilInputsCol .grid { }
+@media (min-width: 420px) {
+  /* short number fields already in grids; tighten pairs on phones */
+}
+
+.soil-tip { position: relative; display: inline-flex; align-items: center; margin-left: 0.25rem;
+  border: 0; background: transparent; color: #6b7280; cursor: help; min-height: 24px; padding: 0 2px; }
+.soil-tip-bubble {
+  display: none; position: absolute; z-index: 20; left: 0; top: 120%;
+  width: 16rem; padding: 0.5rem 0.6rem; font-size: 0.7rem; font-weight: 400;
+  background: #1f2937; color: #f9fafb; border-radius: 0.4rem; text-align: left; white-space: normal;
+}
+.soil-tip:hover .soil-tip-bubble, .soil-tip:focus .soil-tip-bubble { display: block; }
+
+.soil-src-chip { display: inline-block; margin-left: 0.35rem; font-size: 10px; font-weight: 600;
+  padding: 0 0.35rem; border-radius: 999px; }
+.soil-src-chip.is-ticket { background: #dbeafe; color: #1e40af; }
+.soil-src-chip.is-edited { background: #fef3c7; color: #92400e; }
+.dark .soil-src-chip.is-ticket { background: #1e3a8a; color: #bfdbfe; }
+.dark .soil-src-chip.is-edited { background: #78350f; color: #fde68a; }
+
+.soil-rec-card { border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; background: #fff; margin-bottom: 0.6rem; }
+.dark .soil-rec-card { border-color: #4b5563; background: #111827; }
+.soil-rec-kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; }
+.soil-rec-num { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin-top: 0.15rem; }
+.soil-rec-sent { font-size: 0.9rem; margin-top: 0.25rem; }
+.soil-rec-needs {
+  margin-top: 0.5rem; padding: 0.4rem 0.5rem; border-radius: 0.4rem;
+  background: #fef3c7; color: #78350f; font-size: 0.8rem; font-weight: 600;
+}
+.dark .soil-rec-needs { background: #78350f; color: #fde68a; }
+.soil-rec-why { margin-top: 0.4rem; font-size: 0.8rem; }
+.soil-rec-why > summary { cursor: pointer; font-weight: 600; color: #1d4ed8; }
+.dark .soil-rec-why > summary { color: #93c5fd; }
+.soil-rec-primary { display: grid; grid-template-columns: 1fr; gap: 0; }
+.soil-checklist { border: 1px solid #f59e0b; background: #fffbeb; border-radius: 0.5rem; padding: 0.6rem 0.75rem; margin-bottom: 0.75rem; font-size: 0.85rem; }
+.dark .soil-checklist { background: #451a03; border-color: #b45309; color: #fde68a; }
+.soil-checklist .is-need { font-weight: 600; }
+.soil-empty-state { padding: 1.25rem 0.5rem; text-align: left; }
+
+.soil-state-confirm { border: 2px solid #d97706; background: #fffbeb; border-radius: 0.6rem; padding: 0.75rem; margin-bottom: 0.75rem; }
+.dark .soil-state-confirm { background: #78350f; border-color: #f59e0b; color: #fde68a; }
+
+.soil-mobile-bar {
+  display: none;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: #1a2332; color: #fff; padding: 0.6rem 0.75rem;
+  box-shadow: 0 -4px 16px rgb(0 0 0 / 0.2);
+}
+@media (max-width: 899px), (orientation: portrait) {
+  .soil-mobile-bar { display: block; }
+  @media (min-width: 900px) and (orientation: landscape) {
+    .soil-mobile-bar { display: none; }
+  }
+}
+/* Phone / portrait: show the bar. Desktop landscape two-col hides it via the first landscape rule... 
+   The 900px landscape rule earlier already hides the need. Narrow + portrait show bar. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .soil-mobile-bar { display: none !important; }
+}
+.soil-mobile-jump { width: 100%; text-align: left; background: transparent; color: inherit; border: 0; font-size: 0.9rem; font-weight: 600; min-height: 44px; }
+
+.soil-audit-text, .soil-audit-flags {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+/* keep in accessibility tree / innerText: do not use display:none or visibility:hidden */
+
+.soil-pdf-sticky { position: sticky; top: 0; z-index: 5; background: inherit; padding: 0.4rem 0; }
+.soil-pdf-sec { margin: 0.6rem 0; border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 0.4rem 0.6rem; }
+.soil-pdf-sec.is-attn { border-color: #f59e0b; background: #fffbeb; }
+.dark .soil-pdf-sec.is-attn { background: #78350f; border-color: #f59e0b; color: #fde68a; }
+.soil-pdf-sec > summary { cursor: pointer; font-weight: 700; }
+.soil-pdf-card { border-top: 1px solid #e5e7eb; padding: 0.6rem 0; }
+.soil-pdf-orig-table { /* kept for apply hooks; visually collapsed on small screens after decorate */
+}
+@media (max-width: 640px) {
+  .soil-pdf-orig-table thead { display: none; }
+  .soil-pdf-orig-table tr { display: block; border: 1px solid #e5e7eb; border-radius: 0.5rem; margin: 0.4rem 0; padding: 0.4rem; }
+  .soil-pdf-orig-table td { display: block; padding: 0.2rem 0; }
+}
+.soil-friendly-hint { font-size: 11px; color: #6b7280; }
+
+.pp-confirm-flag { display: block; font-size: 11px; color: #92400e; background: #fef3c7; border-radius: 4px; padding: 2px 6px; margin-top: 4px; }
+.pp-pending-review { font-size: 12px; color: #92400e; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 8px 10px; margin-top: 10px; }
+.dark .pp-confirm-flag, .dark .pp-pending-review { color: #fde68a; background: #78350f; border-color: #b45309; }
+.pp-root { font-size: 0.85rem; }
+.pp-grid { display: grid; gap: 0.75rem; }
+.pp-card { border: 1px solid #e5e7eb; border-radius: 0.6rem; padding: 0.6rem 0.75rem; margin-top: 0.5rem; }
+.dark .pp-card { border-color: #4b5563; }
+.pp-list { display: flex; flex-direction: column; gap: 4px; }
+.pp-item { display: grid; grid-template-columns: 18px 1fr 150px; gap: 8px; align-items: center; padding: 4px 6px; min-height: 44px; }
+.pp-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+.pp-table th, .pp-table td { border-bottom: 1px solid #e5e7eb; padding: 0.25rem 0.3rem; text-align: left; }
+.pp-table .num { text-align: right; }
+.pp-flag-box, .pp-unver { margin-top: 0.5rem; font-size: 0.75rem; }
+.pp-unver { background: #fffbeb; border: 1px solid #f59e0b; border-radius: 0.4rem; padding: 0.4rem 0.6rem; }
+.dark .pp-unver { background: #78350f; color: #fde68a; }
+
+.soil-rec-print { display: none; }
+.soil-print-inner { font-family: Inter, system-ui, sans-serif; color: #111; }
+.soil-print-inner h1 { font-size: 18px; margin: 0 0 4px; }
+.soil-print-meta { font-size: 12px; margin: 0 0 12px; }
+.soil-print-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0 14px; }
+.soil-print-table th, .soil-print-table td { border: 1px solid #d1d5db; padding: 4px 6px; text-align: left; }
+.soil-print-foot { font-size: 11px; margin-top: 16px; }
+
+@media print {
+  /* Hide the dashboard so only the one-page rec handout is printed.
+     #soilRecPrint is moved to be a direct child of body in printRec(). */
+  body.printing-soil-rec > *:not(#soilRecPrint) { display: none !important; }
+  body.printing-soil-rec #soilRecPrint,
+  body.printing-soil-rec #soilRecPrint * { visibility: visible !important; }
+  body.printing-soil-rec #soilRecPrint {
+    display: block !important;
+    position: static !important;
+    left: auto; top: auto; width: 100%;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0.4in !important;
+  }
+}
+
+.soil-resume { font-size: 0.8rem; background: #eff6ff; border: 1px solid #93c5fd; border-radius: 0.5rem; padding: 0.4rem 0.6rem; }
+.soil-legacy-h { font-size: 0.8rem; font-weight: 600; margin: 0.6rem 0 0.3rem; color: #6b7280; }
+
+/* ===== 4-step wizard (review copy). Logic/rates unchanged. ===== */
+body.soil-solo { background: #f4f5f7 !important; }
+body.soil-solo > div.bg-white.border-b { display: none !important; }
+body.soil-solo .price-only-header-btn { display: none !important; }
+body.soil-solo header button[onclick="window.print()"] { display: none !important; }
+body.soil-solo .dash-price-chrome,
+body.soil-solo #favoritesStrip,
+body.soil-solo #productsContainer,
+body.soil-solo #wzHideNotes,
+body.soil-solo #wzHideCta,
+body.soil-solo footer { display: none !important; }
+body.soil-solo .wz-tool-tabs { display: none !important; }
+body.soil-solo main { max-width: 760px; padding-top: 8px; padding-bottom: 96px; }
+body.soil-solo main > .bg-white.rounded-xl.shadow-sm { background: transparent; border: 0; box-shadow: none; }
+body.soil-solo #tool-soil,
+body.soil-solo #tool-soil.soil-wizard,
+body.soil-solo #tool-soil.dash-price-chrome { display: block !important; padding: 0 !important; background: transparent; }
+body.soil-solo .tool-panel:not(#tool-soil) { display: none !important; }
+body.soil-solo .soil-mobile-bar { display: none !important; }
+body.soil-solo .soil-review-flag,
+body.soil-solo .soil-oneline { display: none !important; }
+body.soil-solo #wzBackBtn { display: inline-flex !important; }
+
+#wzBackBtn { display: none; align-items: center; gap: 6px; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px; }
+#wzBackBtn:hover { background: rgba(255,255,255,.2); }
+
+.soil-wizard { font-size: 17px; color: #1a2332; }
+.wz-wrap { max-width: 760px; margin: 0 auto; padding: 0 0 16px; }
+.wz-steps { display: flex; gap: 6px; margin: 6px 0 18px; }
+.wz-steps div { flex: 1; text-align: center; font-size: 13px; color: #667; }
+.wz-steps div i { display: block; height: 6px; border-radius: 3px; background: #d7dbe2; margin-bottom: 6px; }
+.wz-steps div.on { color: #1a2332; font-weight: 700; }
+.wz-steps div.on i, .wz-steps div.done i { background: #C8102E; }
+
+.wz-card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 14px; }
+.wz-card h2 { margin: 0 0 4px; font-size: 24px; font-weight: 700; }
+.wz-sub { margin: 0 0 16px; color: #556; }
+.wz-big { display: block; width: 100%; padding: 22px; border: 2px dashed #C8102E; border-radius: 14px; background: #fff5f6; color: #C8102E; font-size: 19px; font-weight: 700; text-align: center; cursor: pointer; }
+.wz-or { text-align: center; color: #889; margin: 14px 0; font-size: 14px; }
+.wz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.wz-card label.wz-lab { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.wz-card input[type=number], .wz-card input[type=text] { width: 100%; padding: 13px; font-size: 18px; border: 1px solid #c9ced6; border-radius: 10px; min-height: 48px; }
+.wz-unit { font-weight: 400; color: #889; font-size: 12px; }
+.wz-read { background: #effaf2; border: 1px solid #9bd3ab; border-radius: 12px; padding: 14px; margin-top: 14px; }
+.wz-read b { color: #16723a; }
+.wz-read table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 16px; }
+.wz-read td { padding: 5px 2px; border-top: 1px solid #d6efdd; }
+.wz-read td:last-child { text-align: right; font-weight: 700; }
+.wz-read tr { cursor: pointer; }
+.wz-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.wz-chip { padding: 12px 16px; border: 1px solid #c9ced6; border-radius: 999px; background: #fff; font-size: 16px; cursor: pointer; min-height: 44px; }
+.wz-chip.sel { background: #1a2332; color: #fff; border-color: #1a2332; }
+.wz-adv { border-top: 1px solid #e3e6eb; margin-top: 16px; padding-top: 12px; }
+.wz-adv > summary { cursor: pointer; font-weight: 600; color: #556; font-size: 15px; }
+.wz-note { font-size: 13px; color: #667; margin: 8px 0; }
+
+.wz-recs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+.wz-rec { background: #f4f5f7; border-radius: 12px; padding: 12px; text-align: center; }
+.wz-rec b { display: block; font-size: 26px; }
+.wz-rec span { font-size: 13px; color: #556; }
+.wz-prod { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-top: 1px solid #eef0f3; }
+.wz-prod .n { flex: 1; }
+.wz-prod .n small { display: block; color: #667; font-size: 13px; }
+.wz-prod .r { font-weight: 800; font-size: 20px; white-space: nowrap; }
+.wz-prod select { padding: 10px; font-size: 15px; border-radius: 8px; border: 1px solid #c9ced6; background: #fff; min-height: 44px; }
+.wz-warn { background: #fff7e0; border: 1px solid #f0c95c; border-radius: 12px; padding: 12px 14px; font-size: 15px; margin-top: 12px; }
+
+.wz-sheet { border: 1px solid #d7dbe2; border-radius: 6px; padding: 22px; background: #fff; }
+.wz-sheet h3 { margin: 0 0 2px; }
+.wz-sheet .meta { color: #667; font-size: 13px; margin-bottom: 12px; }
+.wz-sheet table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.wz-sheet th, .wz-sheet td { text-align: left; padding: 7px 4px; border-bottom: 1px solid #eee; }
+.wz-sheet th { font-size: 12px; color: #667; text-transform: uppercase; }
+.wz-foot { font-size: 12px; color: #778; margin-top: 12px; }
+.wz-links { text-align: center; margin-top: 10px; }
+.wz-links a { color: #1a2332; }
+
+.wz-bar { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #dde; padding: 12px 16px; display: flex; gap: 10px; justify-content: center; z-index: 45; }
+.wz-bar button { flex: 0 1 360px; padding: 16px; font-size: 18px; font-weight: 700; border-radius: 12px; border: 0; cursor: pointer; min-height: 52px; }
+.wz-back { background: #eef0f3; color: #1a2332; flex: 0 1 140px !important; }
+.wz-next { background: #C8102E; color: #fff; }
+
+.wz-step { display: none; }
+.wz-step.on { display: block; }
+
+/* Parked original fields live in Advanced; hide leftover chrome headings */
+.wz-adv .soil-legacy-h { font-size: 0.8rem; }
+.wz-adv .soil-req-badge, .wz-adv .soil-opt-badge { display: none; }
+.soil-wizard .soil-req-badge, .soil-wizard .soil-opt-badge { display: none !important; }
+
+/* Hide the native file input; the big button is the label */
+body.soil-solo #soilPdfFile,
+#soilPdfFile.wz-file {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  pointer-events: none;
+}
+#soilPdfPanel .wz-pdf-legacy-p { display: none; }
+
+@media (max-width: 520px) {
+  .wz-recs { grid-template-columns: repeat(2, 1fr); }
+  .wz-card h2 { font-size: 21px; }
+  .wz-prod { flex-wrap: wrap; }
+}
+
+@media print {
+  body.printing-soil-rec .wz-bar,
+  body.printing-soil-rec .wz-steps,
+  body.printing-soil-rec #wzBackBtn { display: none !important; }
+}
+
+/* Hide leftover price-list chrome on the soil-only screen */
+body.soil-solo main > :not(.wz-tools-card):not(#tool-soil):not(:has(#tool-soil)):not(:has(#tool-npk)) { display: none !important; }
+body.soil-solo main > .wz-tools-card { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+/* Original PDF panel chrome — keep confirm + status only */
+body.soil-solo #soilPdfPanel { border: 0 !important; background: transparent !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+body.soil-solo #soilPdfPanel > h4,
+body.soil-solo #soilPdfPanel > p,
+body.soil-solo #soilPdfPanel > label { display: none !important; }
+.wz-wrap { padding-bottom: 24px; }
+#wzS4 .wz-card { margin-bottom: 24px; padding-bottom: 140px; }
+
+#soilPdfConfirm { margin-bottom: 96px; }
+
+/* Phone header wrap: keep the live header text, let the bar grow instead of overflowing. */
+@media (max-width: 640px) {
+  header.bg-dfc-navy > div > div.h-14 {
+    height: auto;
+    min-height: 3.5rem;
+    align-items: flex-start;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    gap: 0.5rem;
+  }
+  header.bg-dfc-navy h1 { font-size: 1rem; line-height: 1.25; }
+  header.bg-dfc-navy p.text-xs {
+    white-space: normal;
+    line-height: 1.35;
+    padding-right: 0.25rem;
+  }
+  header.bg-dfc-navy .flex.items-center.gap-2.no-print { flex-shrink: 0; }
+  .wz-dash-sub { display: block; font-weight: 500; font-size: 12px; opacity: .75; margin-top: 1px; }
+}
+@media (min-width: 641px) {
+  .wz-dash-sub { font-weight: 500; font-size: 13px; opacity: .75; margin-left: 0.4rem; }
+}
