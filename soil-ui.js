@@ -109,7 +109,7 @@
 
   function escapeHtml(s) {
     return String(s == null ? '' : s)
-      .replace(/&amp;/g, ('&amp;'+'amp;')).replace(/&lt;/g, ('&amp;'+'lt;')).replace(/&gt;/g, ('&amp;'+'gt;')).replace(/"/g, ('&amp;'+'quot;'));
+      .replace(/&/g, ('&'+'amp;')).replace(/</g, ('&'+'lt;')).replace(/>/g, ('&'+'gt;')).replace(/"/g, ('&'+'quot;'));
   }
 
   function readSoilForm() {
@@ -151,59 +151,59 @@
   }
 
   function nutCard(title, body, flags, extraClass) {
-    var flagsHtml = (flags &amp;&amp; flags.length)
-      ? '&lt;ul class="mt-2 text-xs text-amber-800 dark:text-amber-200 list-disc pl-5"&gt;' + flags.map(function (f) { return '&lt;li&gt;' + escapeHtml(f) + '&lt;/li&gt;'; }).join('') + '&lt;/ul&gt;'
+    var flagsHtml = (flags && flags.length)
+      ? '<ul class="mt-2 text-xs text-amber-800 dark:text-amber-200 list-disc pl-5">' + flags.map(function (f) { return '<li>' + escapeHtml(f) + '</li>'; }).join('') + '</ul>'
       : '';
-    return '&lt;div class="rounded-lg border border-gray-200 dark:border-gray-600 p-3 ' + (extraClass || '') + '"&gt;' +
-      '&lt;div class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400"&gt;' + escapeHtml(title) + '&lt;/div&gt;' +
-      '&lt;div class="mt-1 text-base font-semibold"&gt;' + body + '&lt;/div&gt;' + flagsHtml + '&lt;/div&gt;';
+    return '<div class="rounded-lg border border-gray-200 dark:border-gray-600 p-3 ' + (extraClass || '') + '">' +
+      '<div class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">' + escapeHtml(title) + '</div>' +
+      '<div class="mt-1 text-base font-semibold">' + body + '</div>' + flagsHtml + '</div>';
   }
 
   function linksHtml(links) {
     if (!links || !links.length) return '';
-    return '&lt;div class="text-xs mt-1"&gt;' + links.map(function (l) {
-      return '&lt;a class="text-blue-700 dark:text-blue-300 underline" href="' + escapeHtml(l.href) + '" target="_blank" rel="noopener"&gt;' + escapeHtml(l.label) + '&lt;/a&gt;';
-    }).join(' · ') + '&lt;/div&gt;';
+    return '<div class="text-xs mt-1">' + links.map(function (l) {
+      return '<a class="text-blue-700 dark:text-blue-300 underline" href="' + escapeHtml(l.href) + '" target="_blank" rel="noopener">' + escapeHtml(l.label) + '</a>';
+    }).join(' · ') + '</div>';
   }
 
   function renderSoilResults(out) {
     const box = document.getElementById('soilResults');
     if (!out) {
-      box.innerHTML = '&lt;p class="text-red-700"&gt;Could not compute.&lt;/p&gt;';
+      box.innerHTML = '<p class="text-red-700">Could not compute.</p>';
       return;
     }
     let html = '';
-    if (out.notes &amp;&amp; out.notes.length) {
-      html += '&lt;div class="rounded-lg border border-gray-200 dark:border-gray-600 p-3 text-xs text-gray-600 dark:text-gray-300"&gt;' +
-        out.notes.map(escapeHtml).join('&lt;br&gt;') + '&lt;/div&gt;';
+    if (out.notes && out.notes.length) {
+      html += '<div class="rounded-lg border border-gray-200 dark:border-gray-600 p-3 text-xs text-gray-600 dark:text-gray-300">' +
+        out.notes.map(escapeHtml).join('<br>') + '</div>';
     }
     // N
     const n = out.n || {};
     let nBody;
-    if (!n.ok &amp;&amp; n.reason) nBody = escapeHtml(n.reason);
-    else if (n.range &amp;&amp; n.n == null) nBody = fmtRange(n.range, 'lb N/acre');
-    else if (n.range) nBody = fmtRange(n.range, 'lb N/acre') + ' &lt;span class="text-sm font-normal text-gray-500"&gt;(' + (n.typical != null ? 'typical ' + n.typical : 'mid ' + n.n) + ')&lt;/span&gt;';
+    if (!n.ok && n.reason) nBody = escapeHtml(n.reason);
+    else if (n.range && n.n == null) nBody = fmtRange(n.range, 'lb N/acre');
+    else if (n.range) nBody = fmtRange(n.range, 'lb N/acre') + ' <span class="text-sm font-normal text-gray-500">(' + (n.typical != null ? 'typical ' + n.typical : 'mid ' + n.n) + ')</span>';
     else nBody = (n.n == null ? '—' : n.n + ' lb N/acre');
-    if (n.acceptable &amp;&amp; !n.range) nBody += ' &lt;span class="text-sm font-normal text-gray-500"&gt;acceptable ' + fmtRange(n.acceptable) + '&lt;/span&gt;';
-    if (n.table) nBody += ' &lt;span class="text-xs font-normal text-gray-500"&gt;(' + escapeHtml(n.table) + (n.cell || '') + ')&lt;/span&gt;';
-    if (n.priceLabel) nBody += ' &lt;span class="text-xs font-normal text-gray-500"&gt;(' + escapeHtml(n.priceLabel) + ')&lt;/span&gt;';
-    if (n.calcAlt) nBody += '&lt;div class="mt-1 text-sm font-normal text-gray-600 dark:text-gray-300"&gt;' + escapeHtml(n.calcAlt.label) + ': ' + n.calcAlt.n + ' lb N/acre' + (n.calcAlt.detail ? ' (' + escapeHtml(n.calcAlt.detail) + ')' : '') + '&lt;/div&gt;';
+    if (n.acceptable && !n.range) nBody += ' <span class="text-sm font-normal text-gray-500">acceptable ' + fmtRange(n.acceptable) + '</span>';
+    if (n.table) nBody += ' <span class="text-xs font-normal text-gray-500">(' + escapeHtml(n.table) + (n.cell || '') + ')</span>';
+    if (n.priceLabel) nBody += ' <span class="text-xs font-normal text-gray-500">(' + escapeHtml(n.priceLabel) + ')</span>';
+    if (n.calcAlt) nBody += '<div class="mt-1 text-sm font-normal text-gray-600 dark:text-gray-300">' + escapeHtml(n.calcAlt.label) + ': ' + n.calcAlt.n + ' lb N/acre' + (n.calcAlt.detail ? ' (' + escapeHtml(n.calcAlt.detail) + ')' : '') + '</div>';
     nBody += linksHtml(n.links);
-    html += nutCard('Nitrogen', nBody, (n.flags || []).concat(n.pending || []).concat(n.unver || []), (n.range &amp;&amp; n.n == null) ? 'bg-amber-50 dark:bg-amber-900/10' : '');
+    html += nutCard('Nitrogen', nBody, (n.flags || []).concat(n.pending || []).concat(n.unver || []), (n.range && n.n == null) ? 'bg-amber-50 dark:bg-amber-900/10' : '');
 
     const p = out.p || {};
     let pBody;
-    if (!p.ok &amp;&amp; p.reason) pBody = escapeHtml(p.reason);
+    if (!p.ok && p.reason) pBody = escapeHtml(p.reason);
     else if (p.range) pBody = fmtRange(p.range, 'lb P₂O₅/acre');
-    else pBody = (p.p == null ? '—' : p.p + ' lb P₂O₅/acre') + (p.table != null ? ' &lt;span class="text-xs font-normal text-gray-500"&gt;(table ' + p.table + ')&lt;/span&gt;' : '');
+    else pBody = (p.p == null ? '—' : p.p + ' lb P₂O₅/acre') + (p.table != null ? ' <span class="text-xs font-normal text-gray-500">(table ' + p.table + ')</span>' : '');
     html += nutCard('Phosphate', pBody, p.flags, p.range ? 'bg-amber-50 dark:bg-amber-900/10' : '');
 
     const k = out.k || {};
     let kBody;
-    if (!k.ok &amp;&amp; k.reason) kBody = escapeHtml(k.reason);
+    if (!k.ok && k.reason) kBody = escapeHtml(k.reason);
     else if (k.range) kBody = fmtRange(k.range, 'lb K₂O/acre');
-    else kBody = (k.k == null ? '—' : k.k + ' lb K₂O/acre') + (k.table != null ? ' &lt;span class="text-xs font-normal text-gray-500"&gt;(table ' + k.table + ')&lt;/span&gt;' : '');
-    if (k.priceLabel) kBody += ' &lt;span class="text-xs font-normal text-gray-500"&gt;(' + escapeHtml(k.priceLabel) + ')&lt;/span&gt;';
+    else kBody = (k.k == null ? '—' : k.k + ' lb K₂O/acre') + (k.table != null ? ' <span class="text-xs font-normal text-gray-500">(table ' + k.table + ')</span>' : '');
+    if (k.priceLabel) kBody += ' <span class="text-xs font-normal text-gray-500">(' + escapeHtml(k.priceLabel) + ')</span>';
     html += nutCard('Potash', kBody, k.flags, k.range ? 'bg-amber-50 dark:bg-amber-900/10' : '');
 
     const s = out.s || {};
@@ -213,98 +213,98 @@
     const ip = s.interp || {};
     function sClassLine(depth, lb, cls) {
       if (lb == null) return depth + ': —';
-      const lab = cls &amp;&amp; cls.label ? cls.label : 'not classified';
-      const band = cls &amp;&amp; cls.band ? (' (AGVISE bars ' + cls.band + ')') : '';
+      const lab = cls && cls.label ? cls.label : 'not classified';
+      const band = cls && cls.band ? (' (AGVISE bars ' + cls.band + ')') : '';
       return depth + ': ' + lb + ' lb/acre — ' + lab + band;
     }
-    sBody += '&lt;div class="mt-2 text-xs font-normal text-gray-700 dark:text-gray-300 space-y-0.5"&gt;';
-    sBody += '&lt;div&gt;' + escapeHtml(sClassLine('0–6"', ip.s06, ip.class06)) + '&lt;/div&gt;';
-    sBody += '&lt;div&gt;' + escapeHtml('6–24": ' + (ip.s624 == null ? '—' : (ip.s624 + ' lb/acre'))) + '&lt;/div&gt;';
-    sBody += '&lt;div&gt;' + escapeHtml(sClassLine('0–24" sum', ip.s024, ip.class024)) + '&lt;/div&gt;';
-    sBody += '&lt;div class="mt-1"&gt;' + escapeHtml(ip.note || 'S rate comes from the university crop rules, not this number.') + '&lt;/div&gt;';
-    sBody += '&lt;/div&gt;';
+    sBody += '<div class="mt-2 text-xs font-normal text-gray-700 dark:text-gray-300 space-y-0.5">';
+    sBody += '<div>' + escapeHtml(sClassLine('0–6"', ip.s06, ip.class06)) + '</div>';
+    sBody += '<div>' + escapeHtml('6–24": ' + (ip.s624 == null ? '—' : (ip.s624 + ' lb/acre'))) + '</div>';
+    sBody += '<div>' + escapeHtml(sClassLine('0–24" sum', ip.s024, ip.class024)) + '</div>';
+    sBody += '<div class="mt-1">' + escapeHtml(ip.note || 'S rate comes from the university crop rules, not this number.') + '</div>';
+    sBody += '</div>';
     html += nutCard('Sulfur', sBody, s.flags, s.range ? 'bg-amber-50 dark:bg-amber-900/10' : '');
 
     const lime = out.lime || {};
     let limeBody, limeFlags = lime.flags ? lime.flags.slice() : [];
-    if (!lime.ok &amp;&amp; lime.reason) limeBody = escapeHtml(lime.reason);
+    if (!lime.ok && lime.reason) limeBody = escapeHtml(lime.reason);
     else if (lime.needed === false) limeBody = 'No lime recommended';
     else if (lime.range) limeBody = fmtRange(lime.range, 'lb ENP/acre');
     else if (lime.enp != null) limeBody = lime.enp + ' lb ENP/acre';
     else limeBody = '—';
-    if (lime.products &amp;&amp; lime.products.length) {
+    if (lime.products && lime.products.length) {
       lime.products.forEach(function (pr) {
-        limeBody += '&lt;div class="mt-1 text-sm font-normal"&gt;Pell Lime (Calcium Products 98G, confirmed): ' + (Math.round(pr.pellLimeTons * 100) / 100) + ' t/acre at 1,800 lb ENP/ton&lt;/div&gt;';
+        limeBody += '<div class="mt-1 text-sm font-normal">Pell Lime (Calcium Products 98G, confirmed): ' + (Math.round(pr.pellLimeTons * 100) / 100) + ' t/acre at 1,800 lb ENP/ton</div>';
         limeFlags = limeFlags.concat(pr.flags || []);
       });
     }
-    if (lime.generic &amp;&amp; lime.generic.tons != null) {
-      limeBody += '&lt;div class="mt-1 text-sm font-normal"&gt;Entered lime material: ' + (Math.round(lime.generic.tons * 100) / 100) + ' t/acre (' + lime.generic.enpPerTon + ' lb ENP/ton).&lt;/div&gt;';
+    if (lime.generic && lime.generic.tons != null) {
+      limeBody += '<div class="mt-1 text-sm font-normal">Entered lime material: ' + (Math.round(lime.generic.tons * 100) / 100) + ' t/acre (' + lime.generic.enpPerTon + ' lb ENP/ton).</div>';
     }
     html += nutCard('Lime', limeBody, limeFlags, lime.range ? 'bg-amber-50 dark:bg-amber-900/10' : '');
 
     const cl = out.cl || {};
-    if (cl.ok || cl.reason || cl.range || (cl.flags &amp;&amp; cl.flags.length)) {
+    if (cl.ok || cl.reason || cl.range || (cl.flags && cl.flags.length)) {
       let clBody;
-      if (cl.range) clBody = fmtRange(cl.range, 'lb Cl/acre') + (cl.placement ? ' &lt;span class="text-sm font-normal text-gray-500"&gt;(' + escapeHtml(cl.placement) + ')&lt;/span&gt;' : '');
+      if (cl.range) clBody = fmtRange(cl.range, 'lb Cl/acre') + (cl.placement ? ' <span class="text-sm font-normal text-gray-500">(' + escapeHtml(cl.placement) + ')</span>' : '');
       else if (cl.cl == null) clBody = cl.reason ? escapeHtml(cl.reason) : '—';
       else clBody = cl.cl + ' lb Cl/acre';
-      if (cl.approved) clBody += ' &lt;span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-green-100 text-green-800"&gt;approved Nov 27&lt;/span&gt;';
-      if (cl.pendingCole) clBody += ' &lt;span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-amber-200 text-amber-900"&gt;pending Cole&lt;/span&gt;';
-      if (cl.arithmetic != null &amp;&amp; cl.cl == null) clBody += ' &lt;span class="text-xs font-normal text-gray-500"&gt;(SF882 arithmetic ' + cl.arithmetic + ')&lt;/span&gt;';
-      if (cl.kcl &amp;&amp; cl.kcl.at5) clBody += '&lt;div class="mt-1 text-sm font-normal"&gt;KCl credit (÷ 0.47): 5 lb Cl → ' + cl.kcl.at5.kcl + ' lb KCl / ' + cl.kcl.at5.k2o + ' lb K₂O; 10 lb Cl → ' + cl.kcl.at10.kcl + ' lb KCl / ' + cl.kcl.at10.k2o + ' lb K₂O.&lt;/div&gt;';
+      if (cl.approved) clBody += ' <span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-green-100 text-green-800">approved Nov 27</span>';
+      if (cl.pendingCole) clBody += ' <span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-amber-200 text-amber-900">pending Cole</span>';
+      if (cl.arithmetic != null && cl.cl == null) clBody += ' <span class="text-xs font-normal text-gray-500">(SF882 arithmetic ' + cl.arithmetic + ')</span>';
+      if (cl.kcl && cl.kcl.at5) clBody += '<div class="mt-1 text-sm font-normal">KCl credit (÷ 0.47): 5 lb Cl → ' + cl.kcl.at5.kcl + ' lb KCl / ' + cl.kcl.at5.k2o + ' lb K₂O; 10 lb Cl → ' + cl.kcl.at10.kcl + ' lb KCl / ' + cl.kcl.at10.k2o + ' lb K₂O.</div>';
       html += nutCard('Chloride', clBody, cl.flags, cl.pendingCole ? 'bg-amber-50 dark:bg-amber-900/10' : '');
     }
-    const zn = out.zn || (out.micros &amp;&amp; out.micros.zn) || {};
+    const zn = out.zn || (out.micros && out.micros.zn) || {};
     if (zn.ok || zn.zn != null || zn.flags) {
       let znBody;
-      if (zn.zn != null) znBody = zn.zn + ' lb Zn/acre' + (zn.placement ? ' &lt;span class="text-sm font-normal text-gray-500"&gt;(' + escapeHtml(zn.placement) + ')&lt;/span&gt;' : '');
+      if (zn.zn != null) znBody = zn.zn + ' lb Zn/acre' + (zn.placement ? ' <span class="text-sm font-normal text-gray-500">(' + escapeHtml(zn.placement) + ')</span>' : '');
       else if (zn.range) znBody = fmtRange(zn.range, 'lb Zn/acre');
-      else if (zn.options &amp;&amp; zn.options.chelateBand != null) znBody = zn.options.chelateBand + ' lb Zn a.i. chelate band, or ' + zn.options.sulfate36 + ' lb zinc sulfate 36% (' + zn.options.znFromSulfate + ' lb Zn)';
-      else if (zn.options &amp;&amp; zn.options.broadcast) znBody = fmtRange(zn.options.broadcast, 'lb Zn/acre broadcast') + (zn.options.starterChelate ? ', or ' + escapeHtml(zn.options.starterChelate) : '');
-      else if (zn.options &amp;&amp; zn.options.sulfateBroadcast) znBody = fmtRange(zn.options.sulfateBroadcast, 'lb Zn/acre as sulfate (fall preferred)') + (zn.options.chelateSideBand ? ', or ' + escapeHtml(zn.options.chelateSideBand) + ' chelate side-banded' : '');
+      else if (zn.options && zn.options.chelateBand != null) znBody = zn.options.chelateBand + ' lb Zn a.i. chelate band, or ' + zn.options.sulfate36 + ' lb zinc sulfate 36% (' + zn.options.znFromSulfate + ' lb Zn)';
+      else if (zn.options && zn.options.broadcast) znBody = fmtRange(zn.options.broadcast, 'lb Zn/acre broadcast') + (zn.options.starterChelate ? ', or ' + escapeHtml(zn.options.starterChelate) : '');
+      else if (zn.options && zn.options.sulfateBroadcast) znBody = fmtRange(zn.options.sulfateBroadcast, 'lb Zn/acre as sulfate (fall preferred)') + (zn.options.chelateSideBand ? ', or ' + escapeHtml(zn.options.chelateSideBand) + ' chelate side-banded' : '');
       else znBody = zn.reason ? escapeHtml(zn.reason) : '—';
-      if (zn.approved) znBody += ' &lt;span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-green-100 text-green-800"&gt;approved Nov 27&lt;/span&gt;';
-      if (zn.pendingCole) znBody += ' &lt;span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-amber-200 text-amber-900"&gt;pending Cole&lt;/span&gt;';
+      if (zn.approved) znBody += ' <span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-green-100 text-green-800">approved Nov 27</span>';
+      if (zn.pendingCole) znBody += ' <span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-amber-200 text-amber-900">pending Cole</span>';
       html += nutCard('Zinc', znBody, zn.flags, zn.pendingCole ? 'bg-amber-50 dark:bg-amber-900/10' : '');
     }
-    const b = out.b || (out.micros &amp;&amp; out.micros.b) || {};
-    if (b.flags &amp;&amp; b.flags.length) {
+    const b = out.b || (out.micros && out.micros.b) || {};
+    if (b.flags && b.flags.length) {
       html += nutCard('Boron', (b.b == null ? '0 lb B/acre (ND default; not computed for other cutoffs)' : b.b + ' lb B/acre'), b.flags);
     }
     const ec = out.ec || {};
-    if (ec.flag || (ec.flags &amp;&amp; ec.flags.length)) {
+    if (ec.flag || (ec.flags && ec.flags.length)) {
       html += nutCard('Salinity / EC', escapeHtml(ec.flag || 'See flags'), ec.flags, 'bg-amber-50 dark:bg-amber-900/10');
     }
     const man = out.manure || {};
-    const reviewBadge = ' &lt;span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-green-100 text-green-800"&gt;#17 manure credit approved Nov 27&lt;/span&gt;';
+    const reviewBadge = ' <span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-green-100 text-green-800">#17 manure credit approved Nov 27</span>';
     let manBody;
     if (man.error) manBody = escapeHtml(man.error) + reviewBadge;
     else if (!man.applied) manBody = 'Credits not applied' + reviewBadge;
-    else if (man.book &amp;&amp; man.runs &amp;&amp; man.runs.length &gt;= 3) {
+    else if (man.book && man.runs && man.runs.length >= 3) {
       manBody = 'Book-value N credit ' + man.runs[0].credit + '–' + man.runs[2].credit + ' lb/acre (typical ' + man.runs[1].credit + ')' + reviewBadge;
     } else {
       manBody = 'Year-one N credit ' + (man.n == null ? '—' : man.n) + ' lb/acre' + reviewBadge;
     }
-    if (man.applied &amp;&amp; (man.pAvail != null || man.kAvail != null)) {
-      manBody += '&lt;div class="mt-1 text-sm font-normal"&gt;Plant-available manure P₂O₅ ' + (man.pAvail == null ? '—' : man.pAvail) + ' and K₂O ' + (man.kAvail == null ? '—' : man.kAvail) + ' lb/acre (information; headline P and K stay the soil-test recs).&lt;/div&gt;';
+    if (man.applied && (man.pAvail != null || man.kAvail != null)) {
+      manBody += '<div class="mt-1 text-sm font-normal">Plant-available manure P₂O₅ ' + (man.pAvail == null ? '—' : man.pAvail) + ' and K₂O ' + (man.kAvail == null ? '—' : man.kAvail) + ' lb/acre (information; headline P and K stay the soil-test recs).</div>';
     }
-    if (man.applied &amp;&amp; man.pSurplus &gt; 0) manBody += '&lt;div class="mt-1 text-sm font-normal"&gt;Manure P exceeds the rec by ' + man.pSurplus + ' lb P₂O₅/acre.&lt;/div&gt;';
-    else if (man.applied &amp;&amp; man.pRemain &gt; 0) manBody += '&lt;div class="mt-1 text-sm font-normal"&gt;P remaining after manure: ' + man.pRemain + ' lb P₂O₅/acre.&lt;/div&gt;';
-    if (man.applied &amp;&amp; man.kSurplus &gt; 0) manBody += '&lt;div class="mt-1 text-sm font-normal"&gt;Manure K exceeds the rec by ' + man.kSurplus + ' lb K₂O/acre.&lt;/div&gt;';
-    else if (man.applied &amp;&amp; man.kRemain &gt; 0) manBody += '&lt;div class="mt-1 text-sm font-normal"&gt;K remaining after manure: ' + man.kRemain + ' lb K₂O/acre.&lt;/div&gt;';
-    if (man.fieldTotals &amp;&amp; man.fieldTotals.acres) {
-      manBody += '&lt;div class="mt-1 text-sm font-normal"&gt;Field (' + man.fieldTotals.acres + ' acres): manure N credit ' + Math.round(man.fieldTotals.creditN) + ' lb total.&lt;/div&gt;';
+    if (man.applied && man.pSurplus > 0) manBody += '<div class="mt-1 text-sm font-normal">Manure P exceeds the rec by ' + man.pSurplus + ' lb P₂O₅/acre.</div>';
+    else if (man.applied && man.pRemain > 0) manBody += '<div class="mt-1 text-sm font-normal">P remaining after manure: ' + man.pRemain + ' lb P₂O₅/acre.</div>';
+    if (man.applied && man.kSurplus > 0) manBody += '<div class="mt-1 text-sm font-normal">Manure K exceeds the rec by ' + man.kSurplus + ' lb K₂O/acre.</div>';
+    else if (man.applied && man.kRemain > 0) manBody += '<div class="mt-1 text-sm font-normal">K remaining after manure: ' + man.kRemain + ' lb K₂O/acre.</div>';
+    if (man.fieldTotals && man.fieldTotals.acres) {
+      manBody += '<div class="mt-1 text-sm font-normal">Field (' + man.fieldTotals.acres + ' acres): manure N credit ' + Math.round(man.fieldTotals.creditN) + ' lb total.</div>';
     }
     html += nutCard('Manure', manBody, man.flags, (man.applied || man.error) ? 'bg-amber-50 dark:bg-amber-900/10' : '');
 
-    box.innerHTML = '&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-3"&gt;' + html + '&lt;/div&gt;';
+    box.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + html + '</div>';
   }
 
   function onManureAppliedChange() {
     const applied = document.getElementById('soilManureApplied');
     const on = document.getElementById('soilManureOn');
-    if (applied &amp;&amp; on &amp;&amp; applied.value === 'yes') on.checked = true;
+    if (applied && on && applied.value === 'yes') on.checked = true;
     return calcSoilRates();
   }
 
@@ -331,9 +331,9 @@
     const b = document.getElementById('soilSO4624');
     const out = document.getElementById('soilSO4024Sum');
     if (!out) return;
-    const n1 = a &amp;&amp; a.value !== '' ? Number(a.value) : NaN;
-    const n2 = b &amp;&amp; b.value !== '' ? Number(b.value) : NaN;
-    if (!isNaN(n1) &amp;&amp; !isNaN(n2)) out.textContent = (Math.round((n1 + n2) * 10) / 10).toString();
+    const n1 = a && a.value !== '' ? Number(a.value) : NaN;
+    const n2 = b && b.value !== '' ? Number(b.value) : NaN;
+    if (!isNaN(n1) && !isNaN(n2)) out.textContent = (Math.round((n1 + n2) * 10) / 10).toString();
     else out.textContent = '—';
   }
 

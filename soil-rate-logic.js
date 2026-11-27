@@ -12,10 +12,10 @@
  * 8-20-5-4S S form confirmed by Cole Nov 27, 2026, 10:14 AM CT: primarily thiosulfate (ATS and/or KTS); a small sulfate fraction only if zinc sulfate is in the blend.
  */
 (function (root) {
-  const T = (root.DFCSoilNTables &amp;&amp; root.DFCSoilNTables.SOIL_N_TABLES)
+  const T = (root.DFCSoilNTables && root.DFCSoilNTables.SOIL_N_TABLES)
     || (typeof require === 'function' ? require('./soil-n-tables.js').SOIL_N_TABLES : null);
 
-  const LINKS = (T &amp;&amp; T.LINKS) || {
+  const LINKS = (T && T.LINKS) || {
     ndsu: 'https://lamp.ndsu.edu/soils/FourCropsNitrogenCalculatorWebApp/',
     umn_corn: 'https://www.cornnratecalc.org/'
   };
@@ -58,8 +58,8 @@
    */
   function formatPriceRatio(r) {
     if (r == null || !Number.isFinite(r)) return null;
-    if (Math.abs(r - 0.10) &lt; 1e-9) return '0.10';
-    if (Math.abs(r - 0.075) &lt; 1e-9) return '0.075';
+    if (Math.abs(r - 0.10) < 1e-9) return '0.10';
+    if (Math.abs(r - 0.075) < 1e-9) return '0.075';
     const t3 = Math.round(r * 1000) / 1000;
     const s = t3.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
     return s;
@@ -69,19 +69,19 @@
     const nCost = num(inp.soilNCost);
     const crop = inp.soilCrop;
     const state = inp.soilState;
-    if (cropP != null &amp;&amp; nCost != null &amp;&amp; cropP &gt; 0) {
+    if (cropP != null && nCost != null && cropP > 0) {
       const ratio = nCost / cropP;
       return { ok: true, source: 'user', cropPrice: cropP, nCost: nCost, ratio: ratio, label: 'your prices' };
     }
     const partial = (cropP != null) !== (nCost != null);
     const note = partial ? ' Both crop price and N cost are needed for “your prices”; using the university default until both are entered.' : '';
-    if (state === 'mn' &amp;&amp; (crop === 'corn' || crop === 'silage')) {
+    if (state === 'mn' && (crop === 'corn' || crop === 'silage')) {
       return { ok: true, source: 'university_default', cropPrice: 4, nCost: 0.40, ratio: 0.10, label: 'university default price ratio (0.10)', note: note };
     }
-    if (state === 'nd' &amp;&amp; crop === 'corn') {
+    if (state === 'nd' && crop === 'corn') {
       return { ok: true, source: 'university_default', cropPrice: 8, nCost: 0.60, ratio: 0.075, label: 'university default price ratio (0.075)', note: note };
     }
-    if (state === 'nd' &amp;&amp; crop === 'hrsw') {
+    if (state === 'nd' && crop === 'hrsw') {
       return { ok: true, source: 'university_default', cropPrice: 11, nCost: 0.60, ratio: 0.60 / 11, label: 'university default price ratio (0.055)', note: note };
     }
     return { ok: false, source: 'none', cropPrice: cropP, nCost: nCost, ratio: null, label: 'No published university default price ratio for this crop. Showing the agronomic rec without economics.' };
@@ -92,8 +92,8 @@
     out.priceSource = prices.source;
     out.priceRatio = prices.ratio;
     out.flags = (out.flags || []).slice();
-    if (prices.ok &amp;&amp; prices.label &amp;&amp; out.flags.indexOf(prices.label) &lt; 0) out.flags.push(prices.label);
-    if (prices.note &amp;&amp; out.flags.indexOf(prices.note.trim()) &lt; 0) out.flags.push(prices.note.trim());
+    if (prices.ok && prices.label && out.flags.indexOf(prices.label) < 0) out.flags.push(prices.label);
+    if (prices.note && out.flags.indexOf(prices.note.trim()) < 0) out.flags.push(prices.note.trim());
     return out;
   }
   function ndCornKRangeNoPrice(kppm, si) {
@@ -106,7 +106,7 @@
         if (r.rate != null) vals.push(r.rate);
         if (r.range) { vals.push(r.range[0]); vals.push(r.range[1]); }
         (r.flags || []).forEach(function (f) {
-          if (flags.indexOf(f) &lt; 0 &amp;&amp; /Smectite|SI exactly/.test(f)) flags.push(f);
+          if (flags.indexOf(f) < 0 && /Smectite|SI exactly/.test(f)) flags.push(f);
         });
       });
     });
@@ -123,15 +123,15 @@
     }
     const vs = values.slice().sort(function(a, b) { return a - b; });
     let clamped = false, outside = false, t = x;
-    if (t &lt; vs[0]) { t = vs[0]; clamped = true; outside = true; }
-    if (t &gt; vs[vs.length - 1]) { t = vs[vs.length - 1]; clamped = true; outside = true; }
+    if (t < vs[0]) { t = vs[0]; clamped = true; outside = true; }
+    if (t > vs[vs.length - 1]) { t = vs[vs.length - 1]; clamped = true; outside = true; }
     let best = vs[0], bestD = Math.abs(vs[0] - t), tie = false;
-    for (let i = 1; i &lt; vs.length; i++) {
+    for (let i = 1; i < vs.length; i++) {
       const d = Math.abs(vs[i] - t);
-      if (d &lt; bestD - 1e-12) { best = vs[i]; bestD = d; tie = false; }
-      else if (Math.abs(d - bestD) &lt; 1e-12) { tie = true; best = Math.min(best, vs[i]); }
+      if (d < bestD - 1e-12) { best = vs[i]; bestD = d; tie = false; }
+      else if (Math.abs(d - bestD) < 1e-12) { tie = true; best = Math.min(best, vs[i]); }
     }
-    return { value: best, tie: tie, exact: Math.abs(x - best) &lt; 1e-9, clamped: clamped, outside: outside };
+    return { value: best, tie: tie, exact: Math.abs(x - best) < 1e-9, clamped: clamped, outside: outside };
   }
 
   function lookupNTable(tableId, cropPrice, nCost) {
@@ -141,13 +141,13 @@
     const colPick = nearest(tab.colPrices, nCost);
     if (rowPick.value == null || colPick.value == null) return { ok: false, error: 'Price lookup failed' };
     const rowKey = String(Number.isInteger(rowPick.value) ? rowPick.value : rowPick.value);
-    const colIdx = tab.colPrices.findIndex(function(c) { return Math.abs(c - colPick.value) &lt; 1e-9; });
-    const cell = tab.rows[rowKey] &amp;&amp; tab.rows[rowKey][colIdx];
+    const colIdx = tab.colPrices.findIndex(function(c) { return Math.abs(c - colPick.value) < 1e-9; });
+    const cell = tab.rows[rowKey] && tab.rows[rowKey][colIdx];
     if (!cell) return { ok: false, error: 'Missing cell ' + tableId + ' ' + rowKey + '/' + colPick.value };
     const notes = (cell.notes || []).slice();
     if (rowPick.outside || colPick.outside) notes.push('Price outside NDSU table range — clamped to the edge.');
     if (rowPick.tie || colPick.tie) notes.push('Price fell halfway between table steps; used the lower N-cost / nearer row (flagged; Adam to confirm tie rule).');
-    if (tableId === '8-5' &amp;&amp; Math.abs(rowPick.value - 5) &lt; 1e-9 &amp;&amp; Math.abs(colPick.value - 0.6) &lt; 1e-9) {
+    if (tableId === '8-5' && Math.abs(rowPick.value - 5) < 1e-9 && Math.abs(colPick.value - 0.6) < 1e-9) {
       notes.push('Approved Nov 27 (item 4): Table 8-5 $5 / $0.60 is printed 120. Note: 8-4 − 40 would be 130.');
     }
     return { ok: true, tableId: tableId, title: tab.title, base: cell.use, pub: cell.pub, calc: cell.calc, row: rowPick.value, col: colPick.value, notes: notes };
@@ -156,7 +156,7 @@
   function ppmToLb(ppm, topIn, botIn) {
     if (ppm == null || topIn == null || botIn == null) return { ok: false, lb: null };
     const depth = botIn - topIn;
-    if (depth &lt;= 0) return { ok: false, lb: null };
+    if (depth <= 0) return { ok: false, lb: null };
     const lb = ppm * 2 * depth / 6;
     return { ok: true, lb: lb, rounded: Math.round(lb) };
   }
@@ -166,18 +166,18 @@
     const units = inp.soilNUnits || 'lb_a';
     let n06, n624, n2448;
     if (units === 'ppm') {
-      if (!isBlank(inp.soilDepth1Top) &amp;&amp; !isBlank(inp.soilDepth1Bot) &amp;&amp; !isBlank(inp.soilN06)) {
+      if (!isBlank(inp.soilDepth1Top) && !isBlank(inp.soilDepth1Bot) && !isBlank(inp.soilN06)) {
         const c = ppmToLb(num(inp.soilN06), num(inp.soilDepth1Top), num(inp.soilDepth1Bot));
         if (c.ok) n06 = c.rounded;
       }
-      if (!isBlank(inp.soilDepth2Top) &amp;&amp; !isBlank(inp.soilDepth2Bot) &amp;&amp; !isBlank(inp.soilN624)) {
+      if (!isBlank(inp.soilDepth2Top) && !isBlank(inp.soilDepth2Bot) && !isBlank(inp.soilN624)) {
         const c = ppmToLb(num(inp.soilN624), num(inp.soilDepth2Top), num(inp.soilDepth2Bot));
         if (c.ok) n624 = c.rounded;
       }
       if (n06 != null || n624 != null) {
         notes.push('ppm → lb/acre uses lb = ppm × 2 × (depth in) / 6 (NDSU SF990; assumes 2,000,000 lb per 6 in., about ±10%).');
       }
-      if ((num(inp.soilN06) != null || num(inp.soilN624) != null) &amp;&amp; (isBlank(inp.soilDepth1Bot) || isBlank(inp.soilDepth2Bot))) {
+      if ((num(inp.soilN06) != null || num(inp.soilN624) != null) && (isBlank(inp.soilDepth1Bot) || isBlank(inp.soilDepth2Bot))) {
         notes.push('Nitrate was entered in ppm but a depth is missing — no conversion and no N rate (Sam §1.3).');
       }
     } else {
@@ -185,7 +185,7 @@
       n624 = num(inp.soilN624);
     }
     n2448 = num(inp.soilN2448);
-    return { n06: n06, n624: n624, n024: (n06 != null &amp;&amp; n624 != null) ? n06 + n624 : null, n2448: n2448, notes: notes, missing24: (n06 == null || n624 == null) };
+    return { n06: n06, n624: n624, n024: (n06 != null && n624 != null) ? n06 + n624 : null, n2448: n2448, notes: notes, missing24: (n06 == null || n624 == null) };
   }
 
   function clLb(inp) {
@@ -256,13 +256,13 @@
   }
 
   function bookKey(state, species, form) {
-    if (state === 'nd' &amp;&amp; species === 'beef' &amp;&amp; form === 'solid') return 'nd_beef_solid';
+    if (state === 'nd' && species === 'beef' && form === 'solid') return 'nd_beef_solid';
     return (species || '') + '_' + (form || '');
   }
 
   function manureTiming(inp) {
     const md = inp.soilManureDate, sd = inp.soilSampleDate;
-    if (md &amp;&amp; sd) return (md &lt;= sd) ? 'before' : 'after';
+    if (md && sd) return (md <= sd) ? 'before' : 'after';
     if (inp.soilManureTiming === 'before_soil_sample') return 'before';
     if (inp.soilManureTiming === 'after_soil_sample') return 'after';
     return 'unknown';
@@ -302,21 +302,21 @@
     const pending = [];
     const flags = [];
     if (raw === 'surface') {
-      flags.push('surface (never incorporated) is mapped to the &gt;96 h column, the lowest factor (UNVERIFIED mapping; conservative).');
+      flags.push('surface (never incorporated) is mapped to the >96 h column, the lowest factor (UNVERIFIED mapping; conservative).');
     }
     if (form === 'compost') {
       const flag = sp !== 'beef' ? 'NDSU compost figure is for beef (UNVERIFIED for ' + sp + ').' : null;
       return { f: ND_COMPOST_BEEF, src: 'NM2007 p.4 (compost ~20%)', alt: null, flags: flags.concat(flag ? [flag] : []), pending: pending };
     }
-    if (sp === 'beef' &amp;&amp; m &amp;&amp; ND_BEEF_BC[m] != null) {
+    if (sp === 'beef' && m && ND_BEEF_BC[m] != null) {
       const nm1259 = ND_BEEF_BC[m];
       const f = Math.min(ND_FLAT, nm1259);
-      const alt = nm1259 !== f ? (nm1259 &lt; ND_FLAT ? ND_FLAT : nm1259) : (ND_FLAT !== f ? ND_FLAT : null);
+      const alt = nm1259 !== f ? (nm1259 < ND_FLAT ? ND_FLAT : nm1259) : (ND_FLAT !== f ? ND_FLAT : null);
       pending.push('N1');
       flags.push('Cole approved Nov 27 (N1): ND beef broadcast factor is the lower of NM1629’s 50% and NM1259 Table 1 (' + Math.round(nm1259 * 100) + '%). Using ' + Math.round(f * 100) + '%.' + (alt != null ? ' Alternate ' + Math.round(alt * 100) + '%.' : ''));
       return { f: f, src: 'min(NM1629 p.2 50%, NM1259 Table 1 ' + Math.round(nm1259 * 100) + '%) — interim, item N1', alt: alt, flags: flags, pending: pending };
     }
-    const umn = (UMN_T1[sp] &amp;&amp; m &amp;&amp; UMN_T1[sp][m] != null) ? UMN_T1[sp][m] : null;
+    const umn = (UMN_T1[sp] && m && UMN_T1[sp][m] != null) ? UMN_T1[sp][m] : null;
     flags.push('NDSU prints a flat 50% for this species/method (NM1629 p.2).' + (umn != null ? ' UMN Table 1 would use ' + Math.round(umn * 100) + '% (information only).' : ''));
     return { f: ND_FLAT, src: 'NM1629 p.2', alt: null, flags: flags, pending: pending, umn: umn };
   }
@@ -324,8 +324,8 @@
   function factorMN(inp) {
     const sp = inp.soilManureSpecies, raw = inp.soilManureMethod, m = manureMethodKey(raw);
     const flags = [];
-    if (raw === 'surface') flags.push('surface (never incorporated) is mapped to the &gt;96 h column, the lowest factor (UNVERIFIED mapping; conservative).');
-    if (sp === 'poultry' &amp;&amp; m &amp;&amp; String(m).indexOf('inj') === 0) return { error: 'UMN Table 1: injection is n/a for poultry.' };
+    if (raw === 'surface') flags.push('surface (never incorporated) is mapped to the >96 h column, the lowest factor (UNVERIFIED mapping; conservative).');
+    if (sp === 'poultry' && m && String(m).indexOf('inj') === 0) return { error: 'UMN Table 1: injection is n/a for poultry.' };
     if (!UMN_T1[sp]) return { f: null, usePAN: true, flags: flags, src: null };
     if (!m || UMN_T1[sp][m] == null) return { error: 'Pick a UMN Table 1 application method to compute first-year PAN.' };
     return { f: UMN_T1[sp][m], src: 'UMN Calculating manure application rates Table 1 (rev 2019)', flags: flags };
@@ -355,14 +355,14 @@
     if (crop === 'soybean' || crop === 'alfalfa' || crop === 'legume_forage') {
       return { type: 'legume', cap: null, flags: ['UMN: no N cap on legume crops; apply manure on a P basis (UMN-Rates-2026 PDF p.5).'], pending: pending };
     }
-    if (crop !== 'corn' &amp;&amp; crop !== 'silage') {
+    if (crop !== 'corn' && crop !== 'silage') {
       return { type: 'guideline', cap: null, flags: ['For this non-legume crop, the UMN N guideline is the maximum PAN (UMN-Rates-2026 PDF p.5).'], pending: pending };
     }
     if (isAlfalfa1yr(prev)) return { type: 'fixed', cap: 80, cor7: 80, flags: ['UMN-Rates-2026 p.4: crop before = alfalfa, 1-yr stand — max PAN 80.'], pending: pending };
     if (isAlfalfa2plus(prev)) return { type: 'fixed', cap: 40, cor7: 40, flags: ['UMN-Rates-2026 p.4: crop before = alfalfa, 2+ yr stand — max PAN 40.'], pending: pending };
-    if (prev === 'corn' &amp;&amp; isAlfalfa1yr(prev2)) return { type: 'fixed', cap: 120, cor7: 120, flags: ['UMN-Rates-2026 p.4: corn, alfalfa 1-yr stand 2 yr before — max PAN 120.'], pending: pending };
-    if (prev === 'corn' &amp;&amp; isAlfalfa2plus(prev2)) return { type: 'fixed', cap: 80, cor7: 80, flags: ['UMN-Rates-2026 p.4: corn, alfalfa 2+ yr stand 2 yr before — max PAN 80.'], pending: pending };
-    const irrigatedSandy = (inp.soilIrrigated === 'yes' || inp.soilIrrigated === true) &amp;&amp; ['sand', 'loamy_sand'].includes(inp.soilTexture);
+    if (prev === 'corn' && isAlfalfa1yr(prev2)) return { type: 'fixed', cap: 120, cor7: 120, flags: ['UMN-Rates-2026 p.4: corn, alfalfa 1-yr stand 2 yr before — max PAN 120.'], pending: pending };
+    if (prev === 'corn' && isAlfalfa2plus(prev2)) return { type: 'fixed', cap: 80, cor7: 80, flags: ['UMN-Rates-2026 p.4: corn, alfalfa 2+ yr stand 2 yr before — max PAN 80.'], pending: pending };
+    const irrigatedSandy = (inp.soilIrrigated === 'yes' || inp.soilIrrigated === true) && ['sand', 'loamy_sand'].includes(inp.soilTexture);
     if (irrigatedSandy) {
       const cap = prev === 'soybean' ? 205 : 235;
       flags.push('UMN-Rates-2026 p.4: irrigated corn on sandy soils — max PAN ' + cap + '.' + (prev === 'soybean' ? '' : ' (other previous crops).'));
@@ -397,22 +397,22 @@
       flags.push('Ammonium-N (NH4), if entered, is not used in the credit (no NDSU/UMN organic-N-only factor — UNVERIFIED).');
     }
     const yrs = num(inp.soilManureYearsAgo);
-    if (yrs != null &amp;&amp; yrs &gt;= 1) {
+    if (yrs != null && yrs >= 1) {
       pending.push('N5');
       flags.push('Cole approved Nov 27 (N5): second-year manure credit is not included in this update (credit 0). MN has sourced year-2 factors (0.15–0.25); ND has only NM1259’s beef-broadcast 25%. Leaving year-2 at 0 gives a higher fertilizer N than UMN would on a field manured last year.');
       return { n: 0, p: 0, k: 0, flags: flags, applied: true, reviewBuild: true, pending: pending, year2: true };
     }
     const form = inp.soilManureForm, unit = inp.soilManureUnit;
-    if (form === 'liquid' &amp;&amp; unit &amp;&amp; unit !== '1000gal') flags.push('Liquid manure should be in lb per 1,000 gal (rate in thousand gal/a).');
-    if ((form === 'solid' || form === 'compost') &amp;&amp; unit &amp;&amp; unit !== 'ton') flags.push('Solid and compost manure should be in lb per ton (rate in ton/a).');
-    if ((inp.soilManureMethod === 'inj_knife' || inp.soilManureMethod === 'inj_sweep') &amp;&amp; form &amp;&amp; form !== 'liquid') {
+    if (form === 'liquid' && unit && unit !== '1000gal') flags.push('Liquid manure should be in lb per 1,000 gal (rate in thousand gal/a).');
+    if ((form === 'solid' || form === 'compost') && unit && unit !== 'ton') flags.push('Solid and compost manure should be in lb per ton (rate in ton/a).');
+    if ((inp.soilManureMethod === 'inj_knife' || inp.soilManureMethod === 'inj_sweep') && form && form !== 'liquid') {
       return { n: 0, p: 0, k: 0, flags: flags.concat(['Injection requires liquid manure.']), applied: false, reviewBuild: true, error: true };
     }
     const rate = num(inp.soilManureRate);
     if (rate == null) return { n: 0, p: 0, k: 0, flags: flags.concat(['Enter a manure rate.']), applied: false, reviewBuild: true, error: true };
 
     const timing = manureTiming(inp);
-    const isMNcorn = state === 'mn' &amp;&amp; (inp.soilCrop === 'corn' || inp.soilCrop === 'silage');
+    const isMNcorn = state === 'mn' && (inp.soilCrop === 'corn' || inp.soilCrop === 'silage');
     const source = inp.soilManureSource || 'lab';
     let book = null;
     if (source === 'book') {
@@ -421,7 +421,7 @@
       if (!book) {
         return { n: 0, p: 0, k: 0, flags: flags.concat(['No book value for this species/form (compost, other, solid swine, and liquid poultry require an analysis). No credit.']), applied: false, reviewBuild: true, error: true };
       }
-      flags.push('Conditional on manure analysis — book-value estimate, not a recommendation. Test the manure (NM1259; UMN Manure characteristics). Source: ' + book.src + (state === 'nd' &amp;&amp; bk !== 'nd_beef_solid' ? ' (MN lab data).' : ''));
+      flags.push('Conditional on manure analysis — book-value estimate, not a recommendation. Test the manure (NM1259; UMN Manure characteristics). Source: ' + book.src + (state === 'nd' && bk !== 'nd_beef_solid' ? ' (MN lab data).' : ''));
     }
 
     function oneRun(Nasis, Pasis, Kasis, label) {
@@ -472,7 +472,7 @@
     if (runs.some(function (r) { return r.error; })) {
       return { n: 0, p: 0, k: 0, flags: flags.concat(runs.filter(function (r) { return r.error; }).map(function (r) { return r.error; })), applied: false, reviewBuild: true, error: true };
     }
-    runs.forEach(function (r) { flags.push.apply(flags, r.flags); if (r.fx &amp;&amp; r.fx.pending) pending.push.apply(pending, r.fx.pending); });
+    runs.forEach(function (r) { flags.push.apply(flags, r.flags); if (r.fx && r.fx.pending) pending.push.apply(pending, r.fx.pending); });
 
     // Primary credit before #12 / cap
     const typRun = runs.filter(function (r) { return r.label === 'typ' || r.label === 'lab'; })[0] || runs[0];
@@ -509,7 +509,7 @@
       pending: pending.filter(function (v, i, a) { return a.indexOf(v) === i; }),
       timing: timing,
       factor: typRun.fx,
-      source: typRun.fx &amp;&amp; typRun.fx.src,
+      source: typRun.fx && typRun.fx.src,
       runs: runs,
       book: !!book,
       isMNcorn: isMNcorn,
@@ -535,10 +535,10 @@
     const rate = manure.rate || 0;
 
     function springFloor(fert) {
-      if (state === 'nd' &amp;&amp; inp.soilManureSeason === 'spring' &amp;&amp; SHORT_SEASON.indexOf(inp.soilCrop) &gt;= 0) {
+      if (state === 'nd' && inp.soilManureSeason === 'spring' && SHORT_SEASON.indexOf(inp.soilCrop) >= 0) {
         const floored = Math.max(fert, 20);
         const msg = 'ND spring manure on a short-season high-N crop (NM1629 p.2): display 20–40 lb N/a at planting; fertilizer N is floored at 20 lb (barley and oat included as “other short-season” — UNVERIFIED list).';
-        if (flags.indexOf(msg) &lt; 0) flags.push(msg);
+        if (flags.indexOf(msg) < 0) flags.push(msg);
         return floored;
       }
       return fert;
@@ -556,7 +556,7 @@
         return Object.assign({}, n0, { flags: flags, manureApplied: true });
       }
       const pending = (manure.pending || []).concat(c.pending || []);
-      const typCredit = (manure.timing === 'before' || manure.timing === 'unknown') &amp;&amp; !manure.isMNcorn ? 0 : manure.fullCredit;
+      const typCredit = (manure.timing === 'before' || manure.timing === 'unknown') && !manure.isMNcorn ? 0 : manure.fullCredit;
       // MN corn always keeps credit (N2)
       const credit = manure.fullCredit;
       const leg = legumeCreditMN(inp);
@@ -567,33 +567,33 @@
       if (c.type === 'guideline') {
         // use existing UMN guideline as the max, subtract manure PAN
         const base = n0.n;
-        if (base == null &amp;&amp; n0.range) {
+        if (base == null && n0.range) {
           return Object.assign({}, n0, { flags: flags, manureApplied: true });
         }
         const fert = springFloor(Math.max(0, Math.round((base || 0) - credit)));
         const excess = Math.max(0, credit - (base || 0));
-        if (excess &gt; 0) flags.push('Manure PAN exceeds the UMN guideline by ' + Math.round(excess) + ' lb/a.');
+        if (excess > 0) flags.push('Manure PAN exceeds the UMN guideline by ' + Math.round(excess) + ' lb/a.');
         return Object.assign({}, n0, { n: fert, flags: flags, manureApplied: true, manureCredit: credit, excess: excess });
       }
       const cap = c.cap;
       let fert = Math.max(0, cap - inside);
       const excess = Math.max(0, inside - cap);
       if (c.cor7 != null) flags.push('2025 circular (COR-7) cross-check: ' + c.cor7 + ' lb PAN.');
-      if (excess &gt; 0) {
+      if (excess > 0) {
         flags.push('Manure PAN exceeds the UMN maximum by ' + Math.round(excess) + ' lb/a.');
-        const totN = manure.runs &amp;&amp; manure.runs[0] &amp;&amp; manure.runs[0].Nasis;
-        const f = manure.factor &amp;&amp; manure.factor.f;
-        if (f &amp;&amp; totN) flags.push('A rate that would just meet the cap is ' + (cap / (f * totN)).toFixed(1) + ' thousand gal or tons per acre (same units as entered).');
+        const totN = manure.runs && manure.runs[0] && manure.runs[0].Nasis;
+        const f = manure.factor && manure.factor.f;
+        if (f && totN) flags.push('A rate that would just meet the cap is ' + (cap / (f * totN)).toFixed(1) + ' thousand gal or tons per acre (same units as entered).');
       }
       // N3: west fall PPNT + manure after sample
       const after = manure.timing === 'after';
-      const westPPNT = inp.soilAreaMN === 'ppnt_fall_west' || (mnCountyInfo(inp.soilCountyMN) &amp;&amp; mnCountyInfo(inp.soilCountyMN).ppntFall);
-      if (after &amp;&amp; westPPNT &amp;&amp; nit &amp;&amp; nit.n024 != null) {
+      const westPPNT = inp.soilAreaMN === 'ppnt_fall_west' || (mnCountyInfo(inp.soilCountyMN) && mnCountyInfo(inp.soilCountyMN).ppntFall);
+      if (after && westPPNT && nit && nit.n024 != null) {
         pending.push('N3');
         const alt = Math.max(0, cap - 0.60 * nit.n024 - (leg.n || 0) - starter);
         flags.push('Cole approved Nov 27 (N3): west MN fall-PPNT field with manure applied after the sample — the cap path has no soil-nitrate term (no 0.60 × STN subtraction). Alternate: cap − 0.60 × STN would be ' + Math.round(alt) + ' lb N/a.');
       }
-      if (inp.soilManureSeason === 'fall' &amp;&amp; ['sand', 'loamy_sand'].includes(inp.soilTexture)) {
+      if (inp.soilManureSeason === 'fall' && ['sand', 'loamy_sand'].includes(inp.soilTexture)) {
         flags.push('UMN: we do not recommend fall manure application on sandy soils (UMN-Rates-2026 PDF p.4).');
       }
       const out = {
@@ -630,13 +630,13 @@
     // when timing after, use full credits; when before/unknown primary is 0 (already in manure.n)
     const primaryCredit = manure.n; // already 0 if before/unknown (non-MN-corn)
 
-    if (manure.book &amp;&amp; n0.n != null &amp;&amp; manure.timing === 'after') {
+    if (manure.book && n0.n != null && manure.timing === 'after') {
       const ferts = manure.runs.map(function (r) { return springFloor(Math.max(0, (n0.n + (/* n0 already has no manure */ 0)) - r.credit)); });
       // runs are lo, typ, hi of book N → fertilizer is hi, typ, lo
       const lo = Math.min.apply(null, ferts), hi = Math.max.apply(null, ferts);
       const typ = ferts[1];
       const excessHi = Math.max(0, manure.runs[2].credit - n0.n);
-      if (n0.n - manure.runs[2].credit &lt; 0) flags.push('Manure N exceeds the NDSU N need by ' + Math.round(manure.runs[2].credit - n0.n) + ' lb N/a at the high book value (information).');
+      if (n0.n - manure.runs[2].credit < 0) flags.push('Manure N exceeds the NDSU N need by ' + Math.round(manure.runs[2].credit - n0.n) + ' lb N/a at the high book value (information).');
       flags.push('Book-value fertilizer N is a range (high book N gives the low fertilizer N). Typical is shown beside the range.');
       const typR = Math.round(typ), loR = Math.round(lo), hiR = Math.round(hi);
       return Object.assign({}, n0, { n: typR, range: [loR, hiR], typical: typR, flags: (n0.flags || []).concat(flags), manureApplied: true, manureCredit: Math.round(manure.runs[1].credit) });
@@ -644,12 +644,12 @@
 
     if (n0.n == null) {
       // keep existing range result; note the credit
-      flags.push('Manure year-one credit would be ' + Math.round(manure.fullCredit) + ' lb N/a' + (primaryCredit === 0 &amp;&amp; manure.fullCredit ? ' (not subtracted on the primary result because of timing).' : '.'));
+      flags.push('Manure year-one credit would be ' + Math.round(manure.fullCredit) + ' lb N/a' + (primaryCredit === 0 && manure.fullCredit ? ' (not subtracted on the primary result because of timing).' : '.'));
       return Object.assign({}, n0, { flags: (n0.flags || []).concat(flags), manureApplied: true });
     }
     const need = n0.n;
     const raw = need - primaryCredit;
-    if (raw &lt; 0) flags.push('Manure N exceeds the NDSU N need by ' + Math.round(-raw) + ' lb N/a (information).');
+    if (raw < 0) flags.push('Manure N exceeds the NDSU N need by ' + Math.round(-raw) + ' lb N/a (information).');
     const fert = springFloor(Math.max(0, raw));
     return Object.assign({}, n0, { n: Math.round(fert), flags: (n0.flags || []).concat(flags), manureApplied: true, manureCredit: Math.round(primaryCredit), nBeforeManure: need });
   }
@@ -657,27 +657,27 @@
   function manurePKNotes(inp, manure, p, k) {
     if (!manure || !manure.applied) return manure;
     const flags = manure.flags || [];
-    const recP = p &amp;&amp; p.ok ? (p.p != null ? p.p : null) : null;
-    const recK = k &amp;&amp; k.ok ? (k.k != null ? k.k : null) : null;
+    const recP = p && p.ok ? (p.p != null ? p.p : null) : null;
+    const recK = k && k.ok ? (k.k != null ? k.k : null) : null;
     manure.recP = recP;
     manure.recK = recK;
-    if (manure.pAvail != null &amp;&amp; recP != null) {
+    if (manure.pAvail != null && recP != null) {
       manure.pRemain = Math.max(0, recP - manure.pAvail);
       manure.pSurplus = Math.max(0, manure.pAvail - recP);
     }
-    if (manure.kAvail != null &amp;&amp; recK != null) {
+    if (manure.kAvail != null && recK != null) {
       manure.kRemain = Math.max(0, recK - manure.kAvail);
       manure.kSurplus = Math.max(0, manure.kAvail - recK);
     }
     if (inp.soilState === 'mn') {
       const bray = num(inp.soilBrayP), olsen = num(inp.soilOlsenP);
-      if ((bray != null &amp;&amp; bray &gt; 21) || (olsen != null &amp;&amp; olsen &gt; 16)) flags.push('UMN: soil P above 21 ppm Bray-P or 16 ppm Olsen-P — not likely to see a yield benefit from manure P (UMN-Rates-2026 PDF p.5).');
-      if ((bray != null &amp;&amp; bray &gt; 50) || (olsen != null &amp;&amp; olsen &gt; 30)) flags.push('UMN: soil P above 50 ppm Bray-P or 30 ppm Olsen-P — UMN does not recommend applying manure (UMN-Rates-2026 PDF p.5).');
+      if ((bray != null && bray > 21) || (olsen != null && olsen > 16)) flags.push('UMN: soil P above 21 ppm Bray-P or 16 ppm Olsen-P — not likely to see a yield benefit from manure P (UMN-Rates-2026 PDF p.5).');
+      if ((bray != null && bray > 50) || (olsen != null && olsen > 30)) flags.push('UMN: soil P above 50 ppm Bray-P or 30 ppm Olsen-P — UMN does not recommend applying manure (UMN-Rates-2026 PDF p.5).');
     }
     const cap = num(inp.soilPermitPCap);
-    if (inp.soilState === 'nd' &amp;&amp; cap != null) {
+    if (inp.soilState === 'nd' && cap != null) {
       const ppm = num(inp.soilOlsenP) != null ? num(inp.soilOlsenP) : num(inp.soilBrayP);
-      if (ppm != null &amp;&amp; ppm &gt; cap) flags.push('Entered permit soil-P cap is ' + cap + ' ppm; the soil test is ' + ppm + ' ppm.');
+      if (ppm != null && ppm > cap) flags.push('Entered permit soil-P cap is ' + cap + ' ppm; the soil test is ' + ppm + ' ppm.');
     }
     if (manure.acres) {
       const fertN = null; // filled by caller if needed
@@ -695,7 +695,7 @@
 
   function tillageInfo(inp) {
     const y = num(inp.soilNoTillYears);
-    if (y == null &amp;&amp; inp.soilTillage) {
+    if (y == null && inp.soilTillage) {
       const till = inp.soilTillage;
       return {
         years: null,
@@ -709,10 +709,10 @@
     const years = y == null ? 0 : y;
     return {
       years: years,
-      cornLT: years &gt;= 6,
-      cornST: years &gt;= 1 &amp;&amp; years &lt;= 5,
-      wheatST: years &gt;= 1 &amp;&amp; years &lt;= 4,
-      wheatLT: years &gt;= 5,
+      cornLT: years >= 6,
+      cornST: years >= 1 && years <= 5,
+      wheatST: years >= 1 && years <= 4,
+      wheatLT: years >= 5,
       fromLegacy: false
     };
   }
@@ -745,10 +745,10 @@
     if (!c || !MN_KNOWN[c]) return null;
     return {
       key: c,
-      ppntFall: MN_PPNT_FALL.indexOf(c) &gt;= 0,
-      lime: MN_LIME_SPLIT.indexOf(c) &gt;= 0 ? 'split' : (MN_LIME_AREA2.indexOf(c) &gt;= 0 ? 'area2' : 'area1'),
-      rrv: MN_RRV_CORE.indexOf(c) &gt;= 0 ? 'core' : (MN_RRV_UNCERTAIN.indexOf(c) &gt;= 0 ? 'uncertain' : null),
-      northI94: MN_NORTH_I94.indexOf(c) &gt;= 0
+      ppntFall: MN_PPNT_FALL.indexOf(c) >= 0,
+      lime: MN_LIME_SPLIT.indexOf(c) >= 0 ? 'split' : (MN_LIME_AREA2.indexOf(c) >= 0 ? 'area2' : 'area1'),
+      rrv: MN_RRV_CORE.indexOf(c) >= 0 ? 'core' : (MN_RRV_UNCERTAIN.indexOf(c) >= 0 ? 'uncertain' : null),
+      northI94: MN_NORTH_I94.indexOf(c) >= 0
     };
   }
 
@@ -766,13 +766,13 @@
     } else if (explicit === 'irrigated') {
       flags.push('“Irrigated” is not a wheat N region. NDSU publishes no irrigated wheat N table (F3). Use the field’s Western, Eastern or Langdon region, or a county.');
     }
-    if (!regions.length &amp;&amp; county) {
-      if (WHEAT_WEST.indexOf(county) &gt;= 0) regions = ['west'];
-      else if (WHEAT_EAST.indexOf(county) &gt;= 0) regions = ['east'];
-      else if (WHEAT_LANGDON.indexOf(county) &gt;= 0) regions = ['langdon'];
+    if (!regions.length && county) {
+      if (WHEAT_WEST.indexOf(county) >= 0) regions = ['west'];
+      else if (WHEAT_EAST.indexOf(county) >= 0) regions = ['east'];
+      else if (WHEAT_LANGDON.indexOf(county) >= 0) regions = ['langdon'];
       else if (WHEAT_SPLIT[county]) {
         const sides = WHEAT_SPLIT[county];
-        if (line &amp;&amp; sides.indexOf(line) &gt;= 0) regions = [line];
+        if (line && sides.indexOf(line) >= 0) regions = [line];
         else {
           regions = sides.slice();
           flags.push(county + ' is split by the SF712 Fig. 1 line — showing both regions until you pick which side of the line (F3).');
@@ -791,9 +791,9 @@
   function isLangdonSide(inp) {
     const wr = resolveWheatRegion(inp);
     if (!wr.ok) return { all: false, some: false, both: false, flags: wr.flags, regions: [] };
-    const some = wr.regions.indexOf('langdon') &gt;= 0;
-    const all = some &amp;&amp; wr.regions.length === 1;
-    return { all: all, some: some, both: some &amp;&amp; wr.regions.length &gt; 1, flags: wr.flags, regions: wr.regions };
+    const some = wr.regions.indexOf('langdon') >= 0;
+    const all = some && wr.regions.length === 1;
+    return { all: all, some: some, both: some && wr.regions.length > 1, flags: wr.flags, regions: wr.regions };
   }
 
 
@@ -813,11 +813,11 @@
       }
       return { tables: ['8-4'], flags: flags, partner: null };
     }
-    if (region === 'central' &amp;&amp; till.cornLT) {
+    if (region === 'central' && till.cornLT) {
       flags.push('Approved Nov 27 (item 5, Adam’s pick): SF882 Table 8-2 for central long-term no-till. Note: the calculator uses 8-3 minus 50.');
       return { tables: ['8-2'], flags: flags, partner: null };
     }
-    if (region === 'east' &amp;&amp; till.cornLT) return { tables: ['8-2'], flags: flags, partner: null };
+    if (region === 'east' && till.cornLT) return { tables: ['8-2'], flags: flags, partner: null };
     if (region === 'central') return { tables: ['8-3'], flags: flags, partner: null };
     if (region === 'east') {
       const highClay = tex === 'high_clay_35';
@@ -825,8 +825,8 @@
         flags.push('Early N-loss risk is blank — showing both the low-risk and high-risk (150 cap) tables as a range (Sam §0.4).');
         return { tables: highClay ? ['8-6', '8-7'] : ['8-8', '8-9'], flags: flags, partner: highClay ? { '8-7': '8-6' } : { '8-9': '8-8' } };
       }
-      if (highClay &amp;&amp; risk === 'low') return { tables: ['8-6'], flags: flags, partner: null };
-      if (highClay &amp;&amp; risk === 'high') return { tables: ['8-7'], flags: flags, partner: { '8-7': '8-6' } };
+      if (highClay && risk === 'low') return { tables: ['8-6'], flags: flags, partner: null };
+      if (highClay && risk === 'high') return { tables: ['8-7'], flags: flags, partner: { '8-7': '8-6' } };
       if (risk === 'low') return { tables: ['8-8'], flags: flags, partner: null };
       return { tables: ['8-9'], flags: flags, partner: { '8-9': '8-8' } };
     }
@@ -834,7 +834,7 @@
   }
 
   function ndWheatTable(region, prod) {
-    if (region !== 'west' &amp;&amp; region !== 'langdon' &amp;&amp; region !== 'east') {
+    if (region !== 'west' && region !== 'langdon' && region !== 'east') {
       return { ok: false, error: 'Wheat N tables are Western, Eastern, or Langdon only (SF712 Fig. 1).' };
     }
     const p = prod === 'low' ? 0 : prod === 'high' ? 2 : 1;
@@ -844,11 +844,11 @@
 
   function olsenPClass(ppm) {
     if (ppm == null) return null;
-    if (ppm &lt;= 3) return 'VL'; if (ppm &lt;= 7) return 'L'; if (ppm &lt;= 11) return 'M'; if (ppm &lt;= 15) return 'H'; return 'VH';
+    if (ppm <= 3) return 'VL'; if (ppm <= 7) return 'L'; if (ppm <= 11) return 'M'; if (ppm <= 15) return 'H'; return 'VH';
   }
   function brayPClass(ppm) {
     if (ppm == null) return null;
-    if (ppm &lt;= 5) return 'VL'; if (ppm &lt;= 10) return 'L'; if (ppm &lt;= 15) return 'M'; if (ppm &lt;= 20) return 'H'; return 'VH';
+    if (ppm <= 5) return 'VL'; if (ppm <= 10) return 'L'; if (ppm <= 15) return 'M'; if (ppm <= 20) return 'H'; return 'VH';
   }
   const ND_P = {
     corn_west:    { VL: 78, L: 52, M: 39, H: 26, VH: 10 },
@@ -878,8 +878,8 @@
   };
   function cor8Credit(ppm024) {
     if (ppm024 == null) return null;
-    if (ppm024 &lt;= 6.0) return 0; if (ppm024 &lt;= 9.0) return 35; if (ppm024 &lt;= 12.0) return 65;
-    if (ppm024 &lt;= 15.0) return 95; if (ppm024 &lt;= 18.0) return 125; return 155;
+    if (ppm024 <= 6.0) return 0; if (ppm024 <= 9.0) return 35; if (ppm024 <= 12.0) return 65;
+    if (ppm024 <= 15.0) return 95; if (ppm024 <= 18.0) return 125; return 155;
   }
   const COR10_P = {
     '151-175': [90, 60, 35, 10, 0], '176-200': [110, 75, 45, 15, 0],
@@ -891,8 +891,8 @@
   };
   function mnYieldBand(y) {
     if (y == null) return null;
-    if (y &lt;= 175) return '151-175'; if (y &lt;= 200) return '176-200';
-    if (y &lt;= 225) return '201-225'; if (y &lt;= 250) return '226-250'; return '250+';
+    if (y <= 175) return '151-175'; if (y <= 200) return '176-200';
+    if (y <= 225) return '201-225'; if (y <= 250) return '226-250'; return '250+';
   }
   function classIndex(cls) { return { VL: 0, L: 1, M: 2, H: 3, VH: 4 }[cls]; }
 
@@ -917,7 +917,7 @@
     if (si === 'high' || si === 'gt3.5') return 'high';
     if (si === 'low' || si === 'lt3.5' || si === 'lte3.5' || si === '3.5') return 'low';
     const n = num(si);
-    if (n != null) return n &gt; 3.5 ? 'high' : 'low';
+    if (n != null) return n > 3.5 ? 'high' : 'low';
     return 'unknown';
   }
 
@@ -927,23 +927,23 @@
     const colP = nearest(K_PRICE_COLS, kCost);
     const row = rowP.value, col = colP.value;
     if (row == null || col == null) return { rate: null, range: null, flags: flags.concat(['Need corn price and K₂O cost.']) };
-    const ci = K_PRICE_COLS.findIndex(function(c) { return Math.abs(c - col) &lt; 1e-9; });
+    const ci = K_PRICE_COLS.findIndex(function(c) { return Math.abs(c - col) < 1e-9; });
     const lowVal = K_LOW[row][ci], midVal = K_MID[row][ci];
     function band(high) {
       if (high) {
-        if (kppm &lt;= 150) return { band: 'low', rate: lowVal };
-        if (kppm &lt;= 199) return { band: 'mid', rate: midVal };
+        if (kppm <= 150) return { band: 'low', rate: lowVal };
+        if (kppm <= 199) return { band: 'mid', rate: midVal };
         return { band: 'zero', rate: 0 };
       }
-      if (kppm &lt;= 100) return { band: 'low', rate: lowVal };
-      if (kppm &lt;= 149) return { band: 'mid', rate: midVal };
+      if (kppm <= 100) return { band: 'low', rate: lowVal };
+      if (kppm <= 149) return { band: 'mid', rate: midVal };
       return { band: 'zero', rate: 0 };
     }
     const cls = siClass(si);
     if (cls === 'unknown') {
       const a = band(true), b = band(false);
       const lo = Math.min(a.rate, b.rate), hi = Math.max(a.rate, b.rate);
-      flags.push('Smectite:illite class not selected — showing both the 200 ppm (high SI, &gt; 3.5) and 150 ppm (low SI, ≤ 3.5) outcomes. Select a class from SF722 Fig. 2 or field history. A county default is UNVERIFIED (§12).');
+      flags.push('Smectite:illite class not selected — showing both the 200 ppm (high SI, > 3.5) and 150 ppm (low SI, ≤ 3.5) outcomes. Select a class from SF722 Fig. 2 or field history. A county default is UNVERIFIED (§12).');
       return { rate: null, range: [lo, hi], flags: flags, low: b.rate, high: a.rate };
     }
     if (si === '3.5' || num(si) === 3.5) {
@@ -960,17 +960,17 @@
     const flags = [];
     if (state === 'nd') {
       if (olsen == null) return { ok: false, flags: ['NDSU P tables are Olsen; enter Olsen P (Sam §4.1).'] };
-      if (method &amp;&amp; method !== 'olsen' &amp;&amp; method !== '') flags.push('ND recommendation uses Olsen P even if the ticket also has another method.');
+      if (method && method !== 'olsen' && method !== '') flags.push('ND recommendation uses Olsen P even if the ticket also has another method.');
       return { ok: true, method: 'olsen', ppm: olsen, cls: olsenPClass(olsen), flags: flags };
     }
-    if (ph != null &amp;&amp; ph &gt;= 7.4) {
+    if (ph != null && ph >= 7.4) {
       if (olsen == null) return { ok: false, flags: ['pH ≥ 7.4: Bray is unreliable; enter Olsen P (UMN corn print p.8).'] };
       flags.push('pH ≥ 7.4 — using Olsen (UMN).');
       return { ok: true, method: 'olsen', ppm: olsen, cls: olsenPClass(olsen), flags: flags };
     }
     if (bray != null) return { ok: true, method: 'bray', ppm: bray, cls: brayPClass(bray), flags: flags };
-    if (method === 'm3_color' &amp;&amp; num(inp.soilM3P) != null) {
-      flags.push('Colorimetric Mehlich-3 is read as Bray (UMN), and only when pH is not &gt; 7.4.');
+    if (method === 'm3_color' && num(inp.soilM3P) != null) {
+      flags.push('Colorimetric Mehlich-3 is read as Bray (UMN), and only when pH is not > 7.4.');
       return { ok: true, method: 'bray', ppm: num(inp.soilM3P), cls: brayPClass(num(inp.soilM3P)), flags: flags };
     }
     if (method === 'm3_icp' || method === 'h3a') {
@@ -1003,19 +1003,19 @@
     const explicit = inp.soilLimeAreaMN;
     const c = mnCountyInfo(inp.soilCountyMN);
     if (explicit === 'area1' || explicit === 'area2') {
-      if (c &amp;&amp; c.lime === 'split' &amp;&amp; !explicit) { /* kept for structure */ }
-      if (c &amp;&amp; c.lime === 'split') flags.push(c.key + ' is split by the UMN lime Area 1/2 line (F6). Using the area you selected.');
+      if (c && c.lime === 'split' && !explicit) { /* kept for structure */ }
+      if (c && c.lime === 'split') flags.push(c.key + ' is split by the UMN lime Area 1/2 line (F6). Using the area you selected.');
       return { area: explicit, both: false, flags: flags };
     }
-    if (c &amp;&amp; c.lime === 'area2') {
+    if (c && c.lime === 'area2') {
       flags.push(c.key + ' is in UMN lime Area 2 (entire county, Sam F6).');
       return { area: 'area2', both: false, flags: flags };
     }
-    if (c &amp;&amp; c.lime === 'split') {
+    if (c && c.lime === 'split') {
       flags.push(c.key + ' is split by the UMN lime Area 1/2 line (Sam F6). Showing both until you pick Area 1 or Area 2.');
       return { area: null, both: true, flags: flags };
     }
-    if (c &amp;&amp; c.lime === 'area1') {
+    if (c && c.lime === 'area1') {
       flags.push(c.key + ' is treated as lime Area 1 (not on the Area 2 entire-county list; F6).');
       return { area: 'area1', both: false, flags: flags };
     }
@@ -1030,23 +1030,23 @@
     const crop = inp.soilCrop;
     if (ph == null) return { ok: false, flags: ['Enter water pH for lime.'] };
     if (cropGroup === 3) {
-      if ((crop === 'potato' || crop === 'grass_sod') &amp;&amp; ph &lt; 4.9) {
+      if ((crop === 'potato' || crop === 'grass_sod') && ph < 4.9) {
         return { ok: true, enp: 2000, flags: ['Group 3 (F5): potato or grass sod below pH 4.9 — 2,000 lb ENP/a.'] };
       }
       return { ok: true, enp: 0, flags: ['Group 3 (F5): no lime, except potato or grass sod below pH 4.9 (2,000 lb ENP/a).'] };
     }
-    if (cropGroup === 2 &amp;&amp; ph &gt;= 6.0) {
+    if (cropGroup === 2 && ph >= 6.0) {
       return { ok: true, enp: 0, flags: ['Group 2 (F5): target pH 6.0 using Table 1 6.0 columns. Water pH ≥ 6.0 — no lime.'] };
     }
-    if (ph &gt;= 6.5) return { ok: true, enp: 0, flags: ['Water pH ≥ 6.5 (Group 1 target) — no lime.'] };
-    if (method &amp;&amp; method !== 'sikora' &amp;&amp; method !== '') {
+    if (ph >= 6.5) return { ok: true, enp: 0, flags: ['Water pH ≥ 6.5 (Group 1 target) — no lime.'] };
+    if (method && method !== 'sikora' && method !== '') {
       return { ok: false, flags: ['UMN lime table is for the Sikora buffer only. Buffer method is not Sikora — no rate (Sam §6.2). AGVISE buffer method is UNVERIFIED (§12).'] };
     }
     const la = resolveLimeArea(inp);
     flags.push.apply(flags, la.flags);
     const area = la.area;
-    if (ph &lt; 6.0) {
-      if (buf == null) return { ok: false, flags: ['Water pH &lt; 6.0 — enter the Sikora buffer index.'] };
+    if (ph < 6.0) {
+      if (buf == null) return { ok: false, flags: ['Water pH < 6.0 — enter the Sikora buffer index.'] };
       const key = Math.round(buf * 10) / 10;
       if (!LIME_T1[key]) return { ok: false, flags: ['Sikora buffer ' + buf + ' is outside the UMN table (5.6–6.8). Link out; no row (Sam §6.2).'] };
       const row = LIME_T1[key];
@@ -1074,7 +1074,7 @@
     const FI = 0.2 * (fiCoarse || 0) + 0.6 * (fiMid || 0) + 1.0 * (fiFine || 0);
     const pctENP = (cce || 0) * FI / 100;
     const enpPerTon = 2000 * (pctENP / 100) * ((dm == null ? 100 : dm) / 100);
-    if (enpPerTon &lt;= 0) return null;
+    if (enpPerTon <= 0) return null;
     return { enpPerTon: enpPerTon, tons: enpNeeded / enpPerTon, FI: FI, pctENP: pctENP };
   }
 
@@ -1083,27 +1083,27 @@
   // Do not invent a class. These classes never change the fertilizer S rate.
   function agviseSClass06(lb) {
     if (lb == null || isNaN(lb)) return null;
-    if (lb &lt;= 6) return { label: 'very low', band: '≤6', open: false };
-    if (lb &lt; 7) return { label: 'between very low and low', band: '6–7', open: true };
-    if (lb &lt;= 14) return { label: 'low', band: '7–14', open: false };
-    if (lb &lt; 15) return { label: 'between low and medium', band: '14–15', open: true };
-    if (lb &lt;= 30) return { label: 'medium', band: '15–30', open: false };
-    return { label: 'not classified (no class was given above 30)', band: '&gt;30', open: true };
+    if (lb <= 6) return { label: 'very low', band: '≤6', open: false };
+    if (lb < 7) return { label: 'between very low and low', band: '6–7', open: true };
+    if (lb <= 14) return { label: 'low', band: '7–14', open: false };
+    if (lb < 15) return { label: 'between low and medium', band: '14–15', open: true };
+    if (lb <= 30) return { label: 'medium', band: '15–30', open: false };
+    return { label: 'not classified (no class was given above 30)', band: '>30', open: true };
   }
   function agviseSClass024(lb) {
     if (lb == null || isNaN(lb)) return null;
-    if (lb &lt;= 25) return { label: 'very low', band: '≤25', open: false };
-    if (lb &lt; 26) return { label: 'between very low and low', band: '25–26', open: true };
-    if (lb &lt;= 56) return { label: 'low', band: '26–56', open: false };
-    if (lb &lt;= 60) return { label: 'between low and medium', band: '57–60', open: true };
-    if (lb &lt;= 120) return { label: 'medium', band: '61–120', open: false };
-    return { label: 'not classified (no class was given above 120)', band: '&gt;120', open: true };
+    if (lb <= 25) return { label: 'very low', band: '≤25', open: false };
+    if (lb < 26) return { label: 'between very low and low', band: '25–26', open: true };
+    if (lb <= 56) return { label: 'low', band: '26–56', open: false };
+    if (lb <= 60) return { label: 'between low and medium', band: '57–60', open: true };
+    if (lb <= 120) return { label: 'medium', band: '61–120', open: false };
+    return { label: 'not classified (no class was given above 120)', band: '>120', open: true };
   }
   function sulfurTestInterp(inp) {
     let s06 = num(inp.soilSO406);
     if (s06 == null) s06 = num(inp.soilSO4);
     const s624 = num(inp.soilSO4624);
-    const s024 = (s06 != null &amp;&amp; s624 != null) ? (s06 + s624) : (s06 != null &amp;&amp; s624 == null ? null : null);
+    const s024 = (s06 != null && s624 != null) ? (s06 + s624) : (s06 != null && s624 == null ? null : null);
     const RATE_NOTE = 'S rate comes from the university crop rules, not this number.';
     return {
       s06: s06,
@@ -1128,16 +1128,16 @@
       flags.push('NDSU: the S soil test is not diagnostic and is not used (SF882 Table 1 note).');
       if (crop === 'corn' || crop === 'silage') {
         if (wet) return { rate: null, range: [10, 20], flags: flags.concat(['Wet-year rule: SF882 10–20 lb S for corn regardless of landscape, texture, or OM.']) };
-        if (mediumOrCoarser &amp;&amp; om != null &amp;&amp; om &lt;= 3) return { rate: 10, range: null, flags: flags.concat(['SF722: at least 10 lb S as sulfate or thiosulfate on medium or coarser soils with OM ≤ 3%.']), source: 'SF722 p.11' };
-        return { rate: 0, range: null, flags: flags.concat(['Adam’s corn S risk rule is not met (OM &gt; 3 and no wet-year flag). Rate 0, or 10–20 if a wet year is flagged.']) };
+        if (mediumOrCoarser && om != null && om <= 3) return { rate: 10, range: null, flags: flags.concat(['SF722: at least 10 lb S as sulfate or thiosulfate on medium or coarser soils with OM ≤ 3%.']), source: 'SF722 p.11' };
+        return { rate: 0, range: null, flags: flags.concat(['Adam’s corn S risk rule is not met (OM > 3 and no wet-year flag). Rate 0, or 10–20 if a wet year is flagged.']) };
       }
       if (crop === 'hrsw' || crop === 'winter_wheat') return { rate: 10, range: null, flags: flags.concat(['SF712 / SF1448: about 10 lb S as AMS, or 20 as gypsum. Not with the seed if ATS.']), alt: '20 as gypsum' };
       if (crop === 'barley') return wet ? { rate: 10, flags: flags.concat(['SF723: 10 lb S when the prior season was wet.']) } : { rate: 0, flags: flags.concat(['Barley S is tied to a wet prior season (SF723). No wet-year flag — 0, or 10 if flagged.']) };
       if (crop === 'soybean') {
-        if (om != null &amp;&amp; om &lt; 2 &amp;&amp; sandy &amp;&amp; wet) return { rate: 10, flags: flags };
-        return { rate: 0, flags: flags.concat(['SF1164: soybean S only under extreme conditions (OM &lt; 2%, coarse texture, and excess precip).']) };
+        if (om != null && om < 2 && sandy && wet) return { rate: 10, flags: flags };
+        return { rate: 0, flags: flags.concat(['SF1164: soybean S only under extreme conditions (OM < 2%, coarse texture, and excess precip).']) };
       }
-      if (crop === 'sunflower') return (wet &amp;&amp; mediumOrCoarser) ? { rate: 10, flags: flags } : { rate: 0, flags: flags };
+      if (crop === 'sunflower') return (wet && mediumOrCoarser) ? { rate: 10, flags: flags } : { rate: 0, flags: flags };
       if (crop === 'sugarbeet') return { rate: null, range: [10, 20], flags: flags.concat(['SF714: 10–20 lb sulfate-S if S is confirmed by tissue. Not auto-applied as a hard value without that confirmation.']) };
       return { rate: null, flags: flags.concat(['No official ND S rate encoded for this crop (Sam/Adam: do not invent one).']) };
     }
@@ -1145,15 +1145,15 @@
     if (crop === 'corn' || crop === 'silage') {
       if (crop === 'silage') flags.push('UNVERIFIED: no separate UMN silage S table; using corn COR-14 and labeling it.');
       if (sandy) {
-        const row = (om != null &amp;&amp; om &gt; 4) ? [15, 25] : [25, 25];
+        const row = (om != null && om > 4) ? [15, 25] : [25, 25];
         return { rate: row[0] === row[1] ? 25 : null, range: row[0] === row[1] ? null : row, flags: flags.concat(['COR-14 sandy-soil row.']), source: 'UMN COR-14' };
       }
-      const omBand = (om == null) ? null : (om &lt;= 2 ? '0-2' : om &lt;= 4 ? '2-4' : '4+');
+      const omBand = (om == null) ? null : (om <= 2 ? '0-2' : om <= 4 ? '2-4' : '4+');
       if (omBand == null) return { rate: null, range: [0, 25], flags: flags.concat(['OM blank — showing the COR-14 range across OM classes.']), source: 'UMN COR-14' };
       const soy = isSoybeanPrev(inp.soilPrev) || inp.soilPrev === 'small_grain' || inp.soilPrev === 'hrsw' || inp.soilPrev === 'winter_wheat';
       let range;
-      if (soy &amp;&amp; drain !== 'poor') range = { '0-2': [10, 25], '2-4': [10, 15], '4+': [0, 0] }[omBand];
-      else if (soy &amp;&amp; drain === 'poor') range = { '0-2': [15, 25], '2-4': [10, 15], '4+': [5, 15] }[omBand];
+      if (soy && drain !== 'poor') range = { '0-2': [10, 25], '2-4': [10, 15], '4+': [0, 0] }[omBand];
+      else if (soy && drain === 'poor') range = { '0-2': [15, 25], '2-4': [10, 15], '4+': [5, 15] }[omBand];
       else range = { '0-2': [15, 25], '2-4': [10, 15], '4+': [5, 15] }[omBand];
       if (range[0] === range[1]) return { rate: range[0], flags: flags, source: 'UMN COR-14' };
       return { rate: null, range: range, flags: flags, source: 'UMN COR-14' };
@@ -1161,12 +1161,12 @@
     if (crop === 'hrsw' || crop === 'winter_wheat') {
       if (sandy) return { rate: null, range: [10, 25], flags: flags.concat(['UMN wheat: 25 broadcast or 10–15 with the drill on sandy soils.']), source: 'UMN wheat 2024' };
       if (fine) return { rate: 0, flags: flags.concat(['UMN: no S needed on fine-textured soils for wheat yield or protein.']) };
-      if (om != null &amp;&amp; om &lt; 3) return { rate: null, range: [10, 15], flags: flags.concat(['Medium texture, OM &lt; 3%: 10–15 lb S on a trial basis.']) };
+      if (om != null && om < 3) return { rate: null, range: [10, 15], flags: flags.concat(['Medium texture, OM < 3%: 10–15 lb S on a trial basis.']) };
       return { rate: 0, flags: flags };
     }
     if (crop === 'soybean') return { rate: 0, flags: flags.concat(['UMN soybean: S only under narrow conditions. Default 0.']) };
     if (crop === 'sugarbeet') {
-      if (sandy &amp;&amp; om != null &amp;&amp; om &lt;= 3) return { rate: null, range: [10, 25], flags: flags.concat(['UMN: 10–25 lb sulfate-S on a trial basis if a deficiency is suspected.']) };
+      if (sandy && om != null && om <= 3) return { rate: null, range: [10, 25], flags: flags.concat(['UMN: 10–25 lb sulfate-S on a trial basis if a deficiency is suspected.']) };
       return { rate: 0, flags: flags };
     }
     if (crop === 'barley') return sandy ? { rate: null, range: [10, 25], flags: flags } : { rate: 0, flags: flags };
@@ -1186,11 +1186,11 @@
     const row = EC_ROWS[inp.soilCrop] || EC_ROWS.hrsw;
     const thr = row[0], l10 = row[1], l25 = row[2], l50 = row[3], l100 = row[4];
     let msg = null;
-    if (ec &lt; thr) msg = null;
-    else if (ec &lt; l10) msg = 'above salt threshold — yield loss beginning (&lt; 10%)';
-    else if (ec &lt; l25) msg = '10–25% yield loss expected';
-    else if (ec &lt; l50) msg = '25–50% yield loss';
-    else if (ec &lt; l100) msg = '50–100% yield loss — consider a more tolerant crop';
+    if (ec < thr) msg = null;
+    else if (ec < l10) msg = 'above salt threshold — yield loss beginning (< 10%)';
+    else if (ec < l25) msg = '10–25% yield loss expected';
+    else if (ec < l50) msg = '25–50% yield loss';
+    else if (ec < l100) msg = '50–100% yield loss — consider a more tolerant crop';
     else msg = 'crop failure expected';
     return { flag: msg, ec11: ec, threshold: thr, notes: ['EC flags from NDSU SF1087 Table 1 (1:1, dS/m).'] };
   }
@@ -1208,7 +1208,7 @@
       const m = String(inp.soilAppDate).match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (m) {
         const y = +m[1], mo = +m[2];
-        const fy = (mo &gt;= 2) ? y + 1 : y;
+        const fy = (mo >= 2) ? y + 1 : y;
         notes.push('A ' + inp.soilAppDate + ' application falls in DFC FY' + fy + ' (FY ends Jan 31 and is named by its end year) (Sam §0.8).');
       }
     }
@@ -1228,15 +1228,15 @@
     if (prev.note) flags.push(prev.note);
     const results = [];
     const cellNotes = [];
-    for (let i = 0; i &lt; sel.tables.length; i++) {
+    for (let i = 0; i < sel.tables.length; i++) {
       const tid = sel.tables[i];
       let useTid = tid;
-      if (sel.partner &amp;&amp; sel.partner[tid] &amp;&amp; inp.soilSidedress) useTid = sel.partner[tid];
+      if (sel.partner && sel.partner[tid] && inp.soilSidedress) useTid = sel.partner[tid];
       const lu = lookupNTable(useTid, prices.cropPrice, prices.nCost);
       if (!lu.ok) { flags.push(lu.error); continue; }
       cellNotes.push.apply(cellNotes, lu.notes);
       let base = lu.base;
-      if ((tid === '8-7' || tid === '8-9' || useTid === '8-7' || useTid === '8-9') &amp;&amp; !inp.soilSidedress) base = Math.min(base, 150);
+      if ((tid === '8-7' || tid === '8-9' || useTid === '8-7' || useTid === '8-9') && !inp.soilSidedress) base = Math.min(base, 150);
       const credit = prev.credit != null ? prev.credit : 0;
       const n = Math.max(0, Math.round(base - nit.n024 - credit - deepAdj(nit.n2448) - (manure.n || 0)));
       results.push({ table: useTid, title: lu.title, base: base, n: n, lookup: lu });
@@ -1246,8 +1246,8 @@
     let calcAdj = 0;
     const calcBits = [];
     if (tillC.cornST) { calcAdj += 20; calcBits.push('+20 short-term no-till'); }
-    if (om != null &amp;&amp; om &gt;= 6.0) {
-      const cred = om &gt;= 7.0 ? 100 : 50;
+    if (om != null && om >= 6.0) {
+      const cred = om >= 7.0 ? 100 : 50;
       calcAdj -= cred;
       calcBits.push('−' + cred + ' lb OM credit');
     }
@@ -1260,7 +1260,7 @@
       flags.push('Approved Nov 27 (item 2, Adam’s pick): primary N is the SF722/SF882 publication number (no corn OM credit, no short-term no-till +20). Note: NDSU online calculator, not in SF722, would be ' + out.calcAlt.n + ' lb N (' + out.calcAlt.detail + ').');
       out.flags = flags.concat(cellNotes, nit.notes);
     }
-    if (prev.range &amp;&amp; results[0]) {
+    if (prev.range && results[0]) {
       const extra = prev.range.map(function(c) { return Math.max(0, Math.round(results[0].base - nit.n024 - c - deepAdj(nit.n2448) - (manure.n || 0))); });
       out.n = null;
       out.range = [Math.min(lo, extra[0], extra[1]), Math.max(hi, extra[0], extra[1])];
@@ -1282,17 +1282,17 @@
     const flags = [];
     const explicit = inp.soilAreaMN;
     const c = mnCountyInfo(inp.soilCountyMN);
-    if (c &amp;&amp; c.northI94 &amp;&amp; !(c.rrv)) {
+    if (c && c.northI94 && !(c.rrv)) {
       flags.push(c.key + ' is north of I-94 and outside the RRV core list. UMN MRTN trials are south of I-94 — treat the rate as off-trial (F6).');
     }
-    const rrvHit = (explicit === 'rrv_use_ndsu') || (c &amp;&amp; c.rrv &amp;&amp; (explicit === '' || explicit == null || explicit === 'rrv_use_ndsu'));
-    if (!inp._skipRrvBoth &amp;&amp; (explicit === 'rrv_use_ndsu' || (c &amp;&amp; c.rrv &amp;&amp; (isBlank(explicit) || explicit === 'rrv_use_ndsu')))) {
-      const kind = (c &amp;&amp; c.rrv) ? c.rrv : 'selected';
+    const rrvHit = (explicit === 'rrv_use_ndsu') || (c && c.rrv && (explicit === '' || explicit == null || explicit === 'rrv_use_ndsu'));
+    if (!inp._skipRrvBoth && (explicit === 'rrv_use_ndsu' || (c && c.rrv && (isBlank(explicit) || explicit === 'rrv_use_ndsu')))) {
+      const kind = (c && c.rrv) ? c.rrv : 'selected';
       flags.push('Approved Nov 27 (item 23): UMN Crop News (Sept 26, 2025) points Red River Valley growers to NDSU but gives no county list. Showing both UMN COR-1 and NDSU; no auto-route. This county is flagged as RRV ' + kind + '.');
       return { showBoth: true, flags: flags };
     }
     let area = explicit;
-    if ((isBlank(area) || area === 'other_mn') &amp;&amp; c &amp;&amp; c.ppntFall &amp;&amp; area !== 'ppnt_spring_sc_se_ec') {
+    if ((isBlank(area) || area === 'other_mn') && c && c.ppntFall && area !== 'ppnt_spring_sc_se_ec') {
       if (isBlank(explicit)) {
         area = 'ppnt_fall_west';
         flags.push(c.key + ' is on the UMN 36-county fall-PPNT list (Fig. COR-1 maroon; F6). Applying the west fall PPNT subtraction.');
@@ -1309,24 +1309,24 @@
     const areaInfo = resolveMnNArea(inp);
     flags.push.apply(flags, areaInfo.flags);
     if (areaInfo.showBoth) {
-      const umnInp = Object.assign({}, inp, { _skipRrvBoth: true, soilAreaMN: (inp.soilAreaMN === 'rrv_use_ndsu' || isBlank(inp.soilAreaMN)) ? (mnCountyInfo(inp.soilCountyMN) &amp;&amp; mnCountyInfo(inp.soilCountyMN).ppntFall ? 'ppnt_fall_west' : 'other_mn') : inp.soilAreaMN });
+      const umnInp = Object.assign({}, inp, { _skipRrvBoth: true, soilAreaMN: (inp.soilAreaMN === 'rrv_use_ndsu' || isBlank(inp.soilAreaMN)) ? (mnCountyInfo(inp.soilCountyMN) && mnCountyInfo(inp.soilCountyMN).ppntFall ? 'ppnt_fall_west' : 'other_mn') : inp.soilAreaMN });
       const umn = mnCornN(umnInp, nit, manure);
       const ndInp = Object.assign({}, inp, { soilState: 'nd', soilRegionND: inp.soilRegionND || 'east' });
       const nd = ndCornN(ndInp, nit, manure);
       const ns = [];
-      if (umn &amp;&amp; umn.ok &amp;&amp; umn.n != null) ns.push(umn.n);
-      if (umn &amp;&amp; umn.ok &amp;&amp; umn.range) { ns.push(umn.range[0]); ns.push(umn.range[1]); }
-      if (nd &amp;&amp; nd.ok &amp;&amp; nd.n != null) ns.push(nd.n);
-      if (nd &amp;&amp; nd.ok &amp;&amp; nd.range) { ns.push(nd.range[0]); ns.push(nd.range[1]); }
-      const outFlags = flags.concat(umn &amp;&amp; umn.flags ? umn.flags : [], nd &amp;&amp; nd.flags ? nd.flags : []);
-      const outLinks = links.concat((umn &amp;&amp; umn.links) || [], (nd &amp;&amp; nd.links) || []);
+      if (umn && umn.ok && umn.n != null) ns.push(umn.n);
+      if (umn && umn.ok && umn.range) { ns.push(umn.range[0]); ns.push(umn.range[1]); }
+      if (nd && nd.ok && nd.n != null) ns.push(nd.n);
+      if (nd && nd.ok && nd.range) { ns.push(nd.range[0]); ns.push(nd.range[1]); }
+      const outFlags = flags.concat(umn && umn.flags ? umn.flags : [], nd && nd.flags ? nd.flags : []);
+      const outLinks = links.concat((umn && umn.links) || [], (nd && nd.links) || []);
       if (!ns.length) {
         return { ok: false, flags: outFlags.concat(['Could not compute both the UMN and NDSU RRV results. Check nitrate and other required inputs.']), links: outLinks, umn: umn, ndsu: nd };
       }
       const lo = Math.min.apply(null, ns), hi = Math.max.apply(null, ns);
       return { ok: true, n: (lo === hi ? lo : null), range: (lo === hi ? null : [lo, hi]), flags: outFlags, links: outLinks, umn: umn, ndsu: nd, table: 'UMN + NDSU (item 23)' };
     }
-    if (areaInfo.area &amp;&amp; areaInfo.area !== inp.soilAreaMN) inp = Object.assign({}, inp, { soilAreaMN: areaInfo.area });
+    if (areaInfo.area && areaInfo.area !== inp.soilAreaMN) inp = Object.assign({}, inp, { soilAreaMN: areaInfo.area });
 
     const prices = resolveNPrices(inp);
     if (!prices.ok) return attachPriceLabel({ ok: true, n: null, flags: flags.concat([prices.label]), links: links }, prices);
@@ -1334,8 +1334,8 @@
     const tex = inp.soilTexture, om = num(inp.soilOM);
     let table = 'COR-1';
     const sandy = ['sand', 'loamy_sand'].includes(tex);
-    if (inp.soilIrrigated &amp;&amp; sandy) table = 'COR-2';
-    else if (tex === 'loamy_sand' &amp;&amp; om != null &amp;&amp; om &lt; 3 &amp;&amp; !inp.soilIrrigated) table = 'COR-3';
+    if (inp.soilIrrigated && sandy) table = 'COR-2';
+    else if (tex === 'loamy_sand' && om != null && om < 3 && !inp.soilIrrigated) table = 'COR-3';
     let mrtn, lo, hi, rowUsed, soyCross = null;
     if (table === 'COR-1') {
       const pick = nearest([0.075, 0.100, 0.125, 0.150], ratio);
@@ -1415,7 +1415,7 @@
       flags.push('Approved Nov 27 (item 7, Adam’s pick): HRSW no-till 5+ years, −50 lb N (SF882 p.19).' + (region === 'langdon' ? ' Note: the NDSU calculator uses −30 for Langdon.' : ''));
     }
     const om = num(inp.soilOM);
-    if (om != null &amp;&amp; om &gt; 5.9) {
+    if (om != null && om > 5.9) {
       const steps = Math.floor(om - 5);
       base -= 50 * steps;
       flags.push('Approved Nov 27 (item 6, Adam’s pick): OM credit −' + (50 * steps) + ' lb (SF882 p.19, each full percent above 5%; publication is uncapped).');
@@ -1455,8 +1455,8 @@
     parts.forEach(function (r) {
       const a = (r.range ? r.range[0] : r.n);
       const b = (r.range ? r.range[1] : r.n);
-      if (a != null &amp;&amp; a &lt; lo) lo = a;
-      if (b != null &amp;&amp; b &gt; hi) hi = b;
+      if (a != null && a < lo) lo = a;
+      if (b != null && b > hi) hi = b;
     });
     return attachPriceLabel({
       ok: true, n: (lo === hi ? lo : null), range: [lo, hi],
@@ -1476,31 +1476,31 @@
 
   function computeN(inp, nit, manure) {
     const crop = inp.soilCrop, state = inp.soilState;
-    if (crop === 'soybean' &amp;&amp; state === 'nd') return { ok: true, n: 0, flags: ['ND soybean fertilizer N is 0 (SF882 Table 22).'], links: [{ label: 'NDSU N calculator', href: LINKS.ndsu }] };
-    if (crop === 'soybean' &amp;&amp; state === 'mn') {
+    if (crop === 'soybean' && state === 'nd') return { ok: true, n: 0, flags: ['ND soybean fertilizer N is 0 (SF882 Table 22).'], links: [{ label: 'NDSU N calculator', href: LINKS.ndsu }] };
+    if (crop === 'soybean' && state === 'mn') {
       const flags = ['UMN soybean fertilizer N is 0 by default.'];
-      if (nit.n024 != null &amp;&amp; nit.n024 &lt; 75) flags.push('RRV exception (not auto-applied): 50–75 lb N may help where nodulation is poor and 0–24" NO₃-N &lt; 75 lb/a, and the field is not IDC-prone.');
+      if (nit.n024 != null && nit.n024 < 75) flags.push('RRV exception (not auto-applied): 50–75 lb N may help where nodulation is poor and 0–24" NO₃-N < 75 lb/a, and the field is not IDC-prone.');
       return { ok: true, n: 0, flags: flags, links: [{ label: 'UMN corn N calculator (for rotations)', href: LINKS.umn_corn }] };
     }
     if (crop === 'sunflower') return { ok: false, flags: ['Sunflower N is not encoded in v1. Use the NDSU calculator.'], links: [{ label: 'NDSU N calculator', href: LINKS.ndsu }] };
-    if (state === 'nd' &amp;&amp; crop === 'corn') return ndCornN(inp, nit, manure);
-    if (state === 'nd' &amp;&amp; crop === 'silage') return ndSilageN(inp, nit, manure);
-    if (state === 'mn' &amp;&amp; (crop === 'corn' || crop === 'silage')) {
+    if (state === 'nd' && crop === 'corn') return ndCornN(inp, nit, manure);
+    if (state === 'nd' && crop === 'silage') return ndSilageN(inp, nit, manure);
+    if (state === 'mn' && (crop === 'corn' || crop === 'silage')) {
       const r = mnCornN(inp, nit, manure);
       if (crop === 'silage') r.flags = ['Approved Nov 27 (item 11, Adam’s pick): no UMN silage N table — using the grain MRTN, labeled “no UMN silage table.” P/K are removal-based when a silage yield is entered.'].concat(r.flags || []);
       return r;
     }
-    if (state === 'nd' &amp;&amp; crop === 'hrsw') return ndWheatN(inp, nit, manure);
-    if (state === 'nd' &amp;&amp; crop === 'winter_wheat') {
+    if (state === 'nd' && crop === 'hrsw') return ndWheatN(inp, nit, manure);
+    if (state === 'nd' && crop === 'winter_wheat') {
       const prod = inp.soilWheatProd;
       const total = prod === 'low' ? 100 : prod === 'high' ? 200 : prod === 'medium' ? 150 : null;
-      if (total == null) return { ok: false, flags: ['Pick a winter wheat productivity class (&lt;40 / 40–60 / &gt;60 bu).'], links: [{ label: 'NDSU N calculator', href: LINKS.ndsu }] };
-      const flags = ['SF882 p.23: winter wheat total N 100 / 150 / 200 by productivity (&lt;40 / 40–60 / &gt;60 bu). Approved Nov 27 (item 24): winter wheat uses SF882. SF1448 uses 40–70 / &gt;70 where they differ; that difference is noted only.'];
+      if (total == null) return { ok: false, flags: ['Pick a winter wheat productivity class (<40 / 40–60 / >60 bu).'], links: [{ label: 'NDSU N calculator', href: LINKS.ndsu }] };
+      const flags = ['SF882 p.23: winter wheat total N 100 / 150 / 200 by productivity (<40 / 40–60 / >60 bu). Approved Nov 27 (item 24): winter wheat uses SF882. SF1448 uses 40–70 / >70 where they differ; that difference is noted only.'];
       const tillWW = tillageInfo(inp);
       const years = tillWW.years == null ? (tillWW.cornLT ? 6 : 0) : tillWW.years;
       let tillAdj = 0;
-      if (years &gt;= 6) { tillAdj = -50; flags.push('Winter wheat long-term no-till is 6+ years, −50 lb N (F2 / SF1448). No +20 for 1–5 years.'); }
-      else if (years &gt;= 1 &amp;&amp; years &lt;= 5) flags.push('Winter wheat has no short-term no-till +20 (F2). 1–5 years stays at the conventional total.');
+      if (years >= 6) { tillAdj = -50; flags.push('Winter wheat long-term no-till is 6+ years, −50 lb N (F2 / SF1448). No +20 for 1–5 years.'); }
+      else if (years >= 1 && years <= 5) flags.push('Winter wheat has no short-term no-till +20 (F2). 1–5 years stays at the conventional total.');
       const lg = isLangdonSide(inp);
       flags.push.apply(flags, lg.flags);
       const totals = [];
@@ -1521,23 +1521,23 @@
       const lo = Math.min(a.n, b.n), hi = Math.max(a.n, b.n);
       return { ok: true, n: null, range: [lo, hi], flags: a.flags, links: a.links, prev: a.prev };
     }
-    if (state === 'nd' &amp;&amp; crop === 'sugarbeet') {
+    if (state === 'nd' && crop === 'sugarbeet') {
       const four = num(inp.soilN2448) != null;
       const r = simpleNDN(inp, nit, manure, four ? 130 : 100, [four ? 'Sugarbeet 4-ft total N 130 (SF882 Table 23).' : 'Sugarbeet 2-ft total N 100 (SF882 Table 23). Enter 24–48" nitrate to use the 4-ft column.']);
-      if (nit.n06 != null &amp;&amp; nit.n06 &lt; 65) {
+      if (nit.n06 != null && nit.n06 < 65) {
         const bump = 65 - nit.n06;
         r.flags.push('0–6" N is below 65 lb/a: apply enough to reach 65 in the 0–6" layer regardless of deeper N (SF990 p.3). That surface need is ' + bump + ' lb/a.');
         r.surfaceFloor = bump;
       }
       return r;
     }
-    if (state === 'nd' &amp;&amp; crop === 'barley') {
+    if (state === 'nd' && crop === 'barley') {
       const tillB = tillageInfo(inp);
       const years = tillB.years == null ? (tillB.cornLT ? 6 : (tillB.cornST ? 3 : 0)) : tillB.years;
       const flags = ['Malting barley: use the NDSU calculator (SF723). Barley Cl stays 30 lb / 10–20 (SF723; Cole D2).'];
       let conv = 150;
-      if (years &gt;= 6) { conv = 120; flags.push('Feed barley long-term no-till (6+ years): 120 lb total N (SF723 p.3; F1).'); }
-      else if (years &gt;= 1 &amp;&amp; years &lt;= 5) { conv = 170; flags.push('Feed barley 1–5 years no-till (transitioning): 150 + 20 = 170 lb total N (SF723 p.3; F1).'); }
+      if (years >= 6) { conv = 120; flags.push('Feed barley long-term no-till (6+ years): 120 lb total N (SF723 p.3; F1).'); }
+      else if (years >= 1 && years <= 5) { conv = 170; flags.push('Feed barley 1–5 years no-till (transitioning): 150 + 20 = 170 lb total N (SF723 p.3; F1).'); }
       else flags.push('Feed barley conventional: 150 lb total N (SF723 p.3; F1).');
       const lg = isLangdonSide(inp);
       flags.push.apply(flags, lg.flags);
@@ -1559,7 +1559,7 @@
       const lo = Math.min(a.n, b.n), hi = Math.max(a.n, b.n);
       return { ok: true, n: null, range: [lo, hi], flags: a.flags, links: a.links, prev: a.prev };
     }
-    if (state === 'mn' &amp;&amp; crop === 'hrsw') {
+    if (state === 'mn' && crop === 'hrsw') {
       const yg = num(inp.soilYieldExp);
       const href = 'https://extension.umn.edu/agriculture/crop-production/nutrient-management-for-minnesota-crops/fertilizing-wheat-in-minnesota';
       if (yg == null) return { ok: false, flags: ['UMN western-MN wheat N uses N = 2.5 × expected yield − STN(0–24") − previous-crop credit. Enter expected yield. Elsewhere, link out; not encoded in v1.'], links: [{ label: 'UMN wheat page', href: href }] };
@@ -1568,7 +1568,7 @@
       const n = Math.max(0, Math.round(2.5 * yg - nit.n024 - (prev.credit != null ? prev.credit : 0)));
       return { ok: true, n: n, flags: ['UMN western MN with a nitrate test (printed yield-goal formula).'].concat(prev.note ? [prev.note] : []), links: [{ label: 'UMN wheat page', href: href }] };
     }
-    if (state === 'mn' &amp;&amp; crop === 'sugarbeet') {
+    if (state === 'mn' && crop === 'sugarbeet') {
       return { ok: true, n: null, range: [100, 130], flags: ['Follow the processor guideline. American Crystal / Minn-Dak: 130 lb (4-ft) or 100 lb (2-ft) total. SMBSC: 110–150 (4-ft) or 80–120 (2-ft). Don’t use the soil N test after alfalfa or manure. Showing the ACSC/Minn-Dak 100–130 total-N window, not a single invented rate.'], links: [{ label: 'UMN sugarbeet page', href: 'https://extension.umn.edu/agriculture/crop-production/nutrient-management-for-minnesota-crops/sugarbeet-fertilizer-guidelines' }] };
     }
     return { ok: false, flags: ['No N engine for this state/crop combination in v1.'] };
@@ -1594,10 +1594,10 @@
       else if (crop === 'barley') key = 'barley';
       else return { ok: false, flags: flags.concat(['No ND P table for this crop.']) };
       const p = ND_P[key][pPick.cls];
-      if ((crop === 'hrsw' || crop === 'winter_wheat') &amp;&amp; (pPick.cls === 'H' || pPick.cls === 'VH')) {
+      if ((crop === 'hrsw' || crop === 'winter_wheat') && (pPick.cls === 'H' || pPick.cls === 'VH')) {
         flags.push('Wheat H/VH 15 lb is a starter band; if no starter is banded the rate is 0 (SF882 p.23). Primary value assumes a starter band is used.');
       }
-      if (crop === 'winter_wheat' &amp;&amp; pPick.cls === 'H') {
+      if (crop === 'winter_wheat' && pPick.cls === 'H') {
         flags.push('Approved Nov 27 (item 24): SF882 H-class P is 15 lb (the approved rate). SF1448 prints 25 lb; that difference is noted only.');
       }
       return { ok: true, p: p, cls: pPick.cls, method: pPick.method, ppm: pPick.ppm, flags: flags, source: 'SF882' };
@@ -1622,8 +1622,8 @@
     let p;
     if (crop === 'corn') {
       p = (pPick.method === 'bray') ? (0.700 - 0.035 * pPick.ppm) * y : (0.700 - 0.044 * pPick.ppm) * y;
-      if (pPick.method === 'bray' &amp;&amp; pPick.ppm &gt; 25) p = 0;
-      if (pPick.method === 'olsen' &amp;&amp; pPick.ppm &gt; 20) p = 0;
+      if (pPick.method === 'bray' && pPick.ppm > 25) p = 0;
+      if (pPick.method === 'olsen' && pPick.ppm > 20) p = 0;
       p = Math.max(0, p);
       const band = mnYieldBand(y);
       const tbl = band ? COR10_P[band][classIndex(pPick.cls)] : null;
@@ -1632,14 +1632,14 @@
     }
     if (crop === 'hrsw' || crop === 'winter_wheat') {
       p = (pPick.method === 'bray') ? (1.071 - 0.054 * pPick.ppm) * y : (1.071 - 0.067 * pPick.ppm) * y;
-      if ((pPick.method === 'bray' &amp;&amp; pPick.ppm &gt;= 21) || (pPick.method === 'olsen' &amp;&amp; pPick.ppm &gt;= 16)) p = 0;
+      if ((pPick.method === 'bray' && pPick.ppm >= 21) || (pPick.method === 'olsen' && pPick.ppm >= 16)) p = 0;
       p = Math.max(0, p);
-      if (num(inp.soilPH) != null &amp;&amp; num(inp.soilPH) &gt; 7.5) flags.push('On pH &gt; 7.5, UMN suggests about 10 lb P₂O₅ banded even at H/VH.');
+      if (num(inp.soilPH) != null && num(inp.soilPH) > 7.5) flags.push('On pH > 7.5, UMN suggests about 10 lb P₂O₅ banded even at H/VH.');
       return { ok: true, p: Math.round(p), flags: flags, source: 'UMN wheat page 2024' };
     }
     if (crop === 'soybean') {
       p = (pPick.method === 'bray') ? (1.752 - 0.0991 * pPick.ppm) * y : (1.752 - 0.1321 * pPick.ppm) * y;
-      if ((pPick.method === 'bray' &amp;&amp; pPick.ppm &gt; 15) || (pPick.method === 'olsen' &amp;&amp; pPick.ppm &gt; 11)) p = 0;
+      if ((pPick.method === 'bray' && pPick.ppm > 15) || (pPick.method === 'olsen' && pPick.ppm > 11)) p = 0;
       return { ok: true, p: Math.max(0, Math.round(p)), flags: flags, source: 'UMN soybean page 2026' };
     }
     return { ok: false, flags: flags.concat(['No MN P equation for this crop in v1.']) };
@@ -1661,37 +1661,37 @@
         return { ok: true, k: r.rate, range: r.range, flags: flags, source: 'SF882 Tables 8-11 to 8-14', priceLabel: 'your prices' };
       }
       if (crop === 'hrsw' || crop === 'winter_wheat') {
-        const rateHigh = (ppm &lt;= 150) ? 30 : 0, rateLow = (ppm &lt;= 100) ? 30 : 0;
+        const rateHigh = (ppm <= 150) ? 30 : 0, rateLow = (ppm <= 100) ? 30 : 0;
         if (siClass(inp.soilSmectite) === 'unknown') {
           const lo = Math.min(rateLow, rateHigh), hi = Math.max(rateLow, rateHigh);
           if (lo === hi) return { ok: true, k: lo, flags: flags.concat(['SI class not selected, but both SI outcomes are ' + lo + ' lb K₂O at this test (SF882 Table 25-10).']) };
-          return { ok: true, k: null, range: [lo, hi], flags: flags.concat(['SI class blank — wheat K is 30 lb if (SI &gt; 3.5 and K ≤ 150) or (SI ≤ 3.5 and K ≤ 100), else 0 (SF882 Table 25-10).']) };
+          return { ok: true, k: null, range: [lo, hi], flags: flags.concat(['SI class blank — wheat K is 30 lb if (SI > 3.5 and K ≤ 150) or (SI ≤ 3.5 and K ≤ 100), else 0 (SF882 Table 25-10).']) };
         }
         return { ok: true, k: siClass(inp.soilSmectite) === 'high' ? rateHigh : rateLow, flags: flags, source: 'SF882 Table 25-10' };
       }
       if (crop === 'soybean') {
         const cuts = [40, 80, 120, 150, 200, 9999];
         const ratesLow = [90, 60, 60, 30, 0, 0], ratesHigh = [90, 90, 60, 60, 60, 0];
-        function rate(arr) { for (let i = 0; i &lt; cuts.length; i++) if (ppm &lt;= cuts[i]) return arr[i]; return 0; }
+        function rate(arr) { for (let i = 0; i < cuts.length; i++) if (ppm <= cuts[i]) return arr[i]; return 0; }
         if (siClass(inp.soilSmectite) === 'unknown') {
           return { ok: true, k: null, range: [Math.min(rate(ratesLow), rate(ratesHigh)), Math.max(rate(ratesLow), rate(ratesHigh))], flags: flags.concat(['SI class blank — showing both soybean K tables (SF882 Table 22).']) };
         }
         return { ok: true, k: rate(siClass(inp.soilSmectite) === 'high' ? ratesHigh : ratesLow), flags: flags, source: 'SF882 Table 22' };
       }
       if (crop === 'silage') {
-        const cls = ppm &lt;= 40 ? 'VL' : ppm &lt;= 80 ? 'L' : ppm &lt;= 120 ? 'M' : ppm &lt;= 150 ? 'H' : 'VH';
+        const cls = ppm <= 40 ? 'VL' : ppm <= 80 ? 'L' : ppm <= 120 ? 'M' : ppm <= 150 ? 'H' : 'VH';
         return { ok: true, k: { VL: 120, L: 120, M: 90, H: 60, VH: 0 }[cls], flags: flags.concat(['Silage K uses SF882 Table 7 (VH = 151+ → 0).']) };
       }
       if (crop === 'barley') {
-        const cls = ppm &lt;= 40 ? 'VL' : ppm &lt;= 80 ? 'L' : ppm &lt;= 120 ? 'M' : ppm &lt;= 150 ? 'H' : 'VH';
+        const cls = ppm <= 40 ? 'VL' : ppm <= 80 ? 'L' : ppm <= 120 ? 'M' : ppm <= 150 ? 'H' : 'VH';
         return { ok: true, k: { VL: 90, L: 60, M: 45, H: 30, VH: 0 }[cls], flags: flags, source: 'SF882 Tables 3-1 to 3-3' };
       }
-      if (crop === 'sunflower') return { ok: true, k: ppm &lt; 150 ? 60 : 0, flags: flags.concat(['SF882 p.19: if K &lt; 150 ppm, 100 lb 0-0-60 (= 60 lb K₂O).']) };
+      if (crop === 'sunflower') return { ok: true, k: ppm < 150 ? 60 : 0, flags: flags.concat(['SF882 p.19: if K < 150 ppm, 100 lb 0-0-60 (= 60 lb K₂O).']) };
       if (crop === 'sugarbeet') {
         const low = [120, 90, 50, 0, 0], high = [120, 120, 90, 60, 0];
-        const cls = ppm &lt;= 40 ? 0 : ppm &lt;= 80 ? 1 : ppm &lt;= 120 ? 2 : ppm &lt;= 160 ? 3 : 4;
-        const bandNote = 'Sugarbeet K classes (F4): VL 0–40, L 41–80, M 81–120, H 121–160, VH 161+. SI ≤ 3.5 uses critical 120 (rates 120/90/50/0/0); SI &gt; 3.5 uses critical 160 (120/120/90/60/0).';
-        if (siClass(inp.soilSmectite) === 'high' &amp;&amp; ppm &gt; 150 &amp;&amp; ppm &lt;= 160) {
+        const cls = ppm <= 40 ? 0 : ppm <= 80 ? 1 : ppm <= 120 ? 2 : ppm <= 160 ? 3 : 4;
+        const bandNote = 'Sugarbeet K classes (F4): VL 0–40, L 41–80, M 81–120, H 121–160, VH 161+. SI ≤ 3.5 uses critical 120 (rates 120/90/50/0/0); SI > 3.5 uses critical 160 (120/120/90/60/0).';
+        if (siClass(inp.soilSmectite) === 'high' && ppm > 150 && ppm <= 160) {
           flags.push('Approved Nov 27 (item 22): SF882 high-SI critical K is 160 ppm (60 lb in the 121–160 class). SF714 prints 150 ppm (0 lb at 151–160); that difference is noted only.');
         }
         if (siClass(inp.soilSmectite) === 'unknown') {
@@ -1702,9 +1702,9 @@
       return { ok: false, flags: flags.concat(['No ND K table for this crop.']) };
     }
     const y = num(inp.soilYieldExp);
-    const sandyLowCEC = inp.soilLowCEC &amp;&amp; ['sand', 'loamy_sand', 'sandy_loam'].includes(inp.soilTexture);
+    const sandyLowCEC = inp.soilLowCEC && ['sand', 'loamy_sand', 'sandy_loam'].includes(inp.soilTexture);
     if (crop === 'corn') {
-      const idx = ppm &lt;= 50 ? 0 : ppm &lt;= 100 ? 1 : ppm &lt;= 150 ? 2 : ppm &lt; 200 ? 3 : 4;
+      const idx = ppm <= 50 ? 0 : ppm <= 100 ? 1 : ppm <= 150 ? 2 : ppm < 200 ? 3 : 4;
       if (y == null) {
         flags.push('Expected yield is blank — showing the COR-11 broadcast range for 151–250+ bu.');
         const vals = Object.keys(COR11_K).map(function(b) { return COR11_K[b][idx]; });
@@ -1712,7 +1712,7 @@
       }
       let k;
       if (sandyLowCEC) { k = (1.08 - 0.0084 * ppm) * y; flags.push('Low-CEC sandy K equation (trial basis). Do not build K above 120 ppm (UMN print p.11).'); }
-      else { k = (1.12 - 0.0056 * ppm) * y; if (ppm &gt;= 200) k = 0; }
+      else { k = (1.12 - 0.0056 * ppm) * y; if (ppm >= 200) k = 0; }
       k = Math.max(0, k);
       const band = mnYieldBand(y);
       const tbl = band ? COR11_K[band][idx] : null;
@@ -1722,7 +1722,7 @@
     if (crop === 'hrsw' || crop === 'winter_wheat') {
       if (y == null) return { ok: false, flags: flags.concat(['Enter expected yield for the UMN wheat K equation.']) };
       let k = (2.710 - 0.017 * ppm) * y;
-      if (ppm &gt;= 161) k = 0;
+      if (ppm >= 161) k = 0;
       flags.push('No broadcast K at K ≥ 121 (UMN wheat). Drill rates can be about half.');
       return { ok: true, k: Math.max(0, Math.round(k)), flags: flags };
     }
@@ -1748,19 +1748,19 @@
     if (state === 'nd') {
       const out = { ok: true, flags: flags, ec: ec, state: 'nd' };
       if (ph == null) return { ok: false, flags: ['Enter pH for the ND lime flag.'], ec: ec };
-      if ((cce != null &amp;&amp; cce &gt; 0) || ph &gt; 7.3 || (ec.ec11 != null &amp;&amp; ec.flag)) {
-        out.flags.push('Calcareous / saline — no lime (EC at or above threshold, CCE &gt; 0, or pH &gt; 7.3). Do not lime to change base saturation or a Ca:Mg ratio (SF722 p.10).');
+      if ((cce != null && cce > 0) || ph > 7.3 || (ec.ec11 != null && ec.flag)) {
+        out.flags.push('Calcareous / saline — no lime (EC at or above threshold, CCE > 0, or pH > 7.3). Do not lime to change base saturation or a Ca:Mg ratio (SF722 p.10).');
         out.needed = false; return out;
       }
-      if (ph &gt;= 6.5) { out.needed = false; out.flags.push('Lime not needed. Much of ND is above pH 7.0; above 6.5, lime is not necessary for most practices (NDSU Ag Hub, Soil pH).'); return out; }
-      if (ph &gt;= 5.6) { out.needed = false; out.flags.push('No NDSU rate. Monitor. Lime may benefit pH-sensitive crops such as alfalfa. SF1164: no soybean yield gain from lime at pH as low as 5.7.'); return out; }
+      if (ph >= 6.5) { out.needed = false; out.flags.push('Lime not needed. Much of ND is above pH 7.0; above 6.5, lime is not necessary for most practices (NDSU Ag Hub, Soil pH).'); return out; }
+      if (ph >= 5.6) { out.needed = false; out.flags.push('No NDSU rate. Monitor. Lime may benefit pH-sensitive crops such as alfalfa. SF1164: no soybean yield gain from lime at pH as low as 5.7.'); return out; }
       out.needed = true;
       out.rangeTons = [1, 2];
       out.flags.push('Lime recommended: keep surface pH above 5.6. Published range: 1–2 tons/a of sugarbeet-factory lime or good limestone (SF1164 p.9). There is no ND lime-rate or buffer-pH table (Sam §6.1 / §12).');
-      if (ph &lt; 5.5 &amp;&amp; (inp.soilCrop === 'hrsw' || inp.soilCrop === 'winter_wheat')) out.flags.push('Wheat on pH &lt; 5.5: tolerant varieties plus about 60 lb P₂O₅ in-furrow have helped yields (Buetow 2023).');
+      if (ph < 5.5 && (inp.soilCrop === 'hrsw' || inp.soilCrop === 'winter_wheat')) out.flags.push('Wheat on pH < 5.5: tolerant varieties plus about 60 lb P₂O₅ in-furrow have helped yields (Buetow 2023).');
       return out;
     }
-    if ((cce != null &amp;&amp; cce &gt; 0) || (ph != null &amp;&amp; ph &gt; 7.3) || (ec.ec11 != null &amp;&amp; ec.flag)) {
+    if ((cce != null && cce > 0) || (ph != null && ph > 7.3) || (ec.ec11 != null && ec.flag)) {
       return { ok: true, needed: false, flags: ['Calcareous / saline — no lime.'], ec: ec };
     }
     const grp = cropGroupMN(inp.soilCrop);
@@ -1768,25 +1768,25 @@
     const out = { ok: need.ok, flags: (need.flags || []).concat(flags), ec: ec, state: 'mn', group: grp };
     if (!need.ok) return out;
     out.enp = need.enp; out.range = need.range; out.area1 = need.area1; out.area2 = need.area2;
-    out.needed = (need.enp == null ? (need.range &amp;&amp; need.range[1] &gt; 0) : need.enp &gt; 0);
+    out.needed = (need.enp == null ? (need.range && need.range[1] > 0) : need.enp > 0);
     const manual = num(inp.soilLimeENP);
     const catalogENP = 1800;
     out.products = [];
     const enps = (need.enp != null) ? [need.enp] : (need.range || []);
-    for (let i = 0; i &lt; enps.length; i++) {
+    for (let i = 0; i < enps.length; i++) {
       const enp = enps[i];
       const entry = { enpNeeded: enp, pellLimeTons: enp / catalogENP, pellLimeUnconfirmed: false, umnAverageTons: enp / 1000 };
-      if (manual != null &amp;&amp; manual &gt; 0) { entry.manualTons = enp / manual; entry.manualENP = manual; }
+      if (manual != null && manual > 0) { entry.manualTons = enp / manual; entry.manualENP = manual; }
       out.products.push(entry);
     }
     out.flags.push('Pell Lime is Calcium Products 98G, confirmed by Cole on Nov 27, 2026 (9:21 AM CT): 1,800 lb ENP/ton (36% Ca, 94% CCE, 91% ECCE). A manual ENP entry still overrides the conversion if a different material is used.');
     if (manual != null) out.flags.push('Using the manual ENP entry of ' + manual + ' lb ENP/ton for the product conversion.');
-    if (num(inp.soilLimeCCE) != null &amp;&amp; num(inp.soilLimeFine) != null) {
+    if (num(inp.soilLimeCCE) != null && num(inp.soilLimeFine) != null) {
       const gEnp = need.enp != null ? need.enp : (need.range ? need.range[0] : 0);
       const g = genericLimeTons(gEnp, num(inp.soilLimeCCE), num(inp.soilLimeCoarse), num(inp.soilLimeMid), num(inp.soilLimeFine), num(inp.soilLimeDM));
       if (g) {
         out.generic = g;
-        if (need.range &amp;&amp; need.range[1] !== need.range[0]) {
+        if (need.range && need.range[1] !== need.range[0]) {
           const g2 = genericLimeTons(need.range[1], num(inp.soilLimeCCE), num(inp.soilLimeCoarse), num(inp.soilLimeMid), num(inp.soilLimeFine), num(inp.soilLimeDM));
           if (g2) out.genericHi = g2;
         }
@@ -1802,13 +1802,13 @@
       return { ok: true, cl: 0, flags: flags };
     }
     const crop = inp.soilCrop;
-    if (crop !== 'hrsw' &amp;&amp; crop !== 'winter_wheat' &amp;&amp; crop !== 'barley') {
+    if (crop !== 'hrsw' && crop !== 'winter_wheat' && crop !== 'barley') {
       return { ok: true, cl: null, flags: ['NDSU Cl is calibrated only for small grains (SF882 p.3). No Cl rate.'] };
     }
     const c = clLb(inp);
     if (c.lb == null) return { ok: false, cl: null, flags: ['Enter 0–24" chloride (lb/a, or ppm + depth).'] };
     if (crop === 'barley') {
-      if (c.lb &lt; 30) {
+      if (c.lb < 30) {
         return { ok: true, cl: null, range: [10, 20], test: c.lb, flags: ['Cole-approved (Nov 27, 2026, D2): SF723 critical level is 30 lb Cl/acre in 0–2 ft. Below 30, apply 10–20 lb Cl/acre. SF882’s generic small-grain critical value is 40 lb — not used for barley.'] };
       }
       return { ok: true, cl: 0, test: c.lb, flags: ['2-ft Cl is at or above the SF723 30 lb critical level — no Cl (Cole D2).'] };
@@ -1819,7 +1819,7 @@
       const k2o = kcl * 0.60;
       return { kcl: Math.round(kcl * 10) / 10, k2o: Math.round(k2o * 10) / 10 };
     }
-    if (c.lb &lt; 40) {
+    if (c.lb < 40) {
       const lo = kclCredit(5), hi = kclCredit(10);
       const circ = crop === 'winter_wheat' ? 'SF1448' : 'SF712';
       return {
@@ -1848,52 +1848,52 @@
     const band = isBandPlacement(inp);
     const seed = inp.soilPlacement === 'seed_placed';
 
-    if (state === 'nd' &amp;&amp; (crop === 'corn' || crop === 'silage')) {
+    if (state === 'nd' && (crop === 'corn' || crop === 'silage')) {
       if (zn == null) return { ok: false, zn: null, flags: ['Enter DTPA Zn (ppm) for the ND corn zinc rate (SF722 p.11; Cole D1).'] };
-      if (zn &lt; 1.0) {
+      if (zn < 1.0) {
         return { ok: true, zn: 10, flags: ['Cole-approved (Nov 27, 2026, D1): SF722 critical level is 1 ppm DTPA. Below 1 ppm, apply 10 lb Zn/acre broadcast (about 30 lb zinc sulfate 36% as source math only — zinc sulfate is not on the DFC price list or catalog) or a starter chelate. SF882 tables list a fertilizer rate only at 0.50 ppm or below.'] };
       }
       return { ok: true, zn: 0, flags: ['DTPA Zn is at or above the SF722 1 ppm critical level — no Zn (Cole D1).'] };
     }
 
-    if (state === 'mn' &amp;&amp; (crop === 'corn' || crop === 'silage' || crop === 'sweet_corn' || crop === 'dry_bean')) {
+    if (state === 'mn' && (crop === 'corn' || crop === 'silage' || crop === 'sweet_corn' || crop === 'dry_bean')) {
       if (zn == null) return { ok: false, zn: null, flags: ['Enter DTPA Zn (ppm) for the UMN zinc table (COR-16 / DEB-5).'] };
-      if (crop === 'dry_bean' &amp;&amp; seed) {
+      if (crop === 'dry_bean' && seed) {
         return { ok: true, zn: 0, rejected: 'seed_placed', flags: ['UMN dry edible bean: do not apply any fertilizer in contact with the seed (DEB-5 / BU-06240-8). No seed-placed Zn.'] };
       }
       let rate, cls;
-      if (zn &lt;= 0.50) { rate = band ? 2 : 10; cls = 'Low (0–0.50 ppm; 0.50 counts as Low)'; }
-      else if (zn &lt;= 0.75) { rate = band ? 1 : 5; cls = 'Medium (0.51–0.75)'; }
+      if (zn <= 0.50) { rate = band ? 2 : 10; cls = 'Low (0–0.50 ppm; 0.50 counts as Low)'; }
+      else if (zn <= 0.75) { rate = band ? 1 : 5; cls = 'Medium (0.51–0.75)'; }
       else { rate = 0; cls = 'High / VH (0.76+)'; }
       return { ok: true, zn: rate, placement: band ? 'band' : 'broadcast', flags: [
         'UMN COR-16 / Zinc for crop production / DEB-5, encoded as published (2025 corn print). ' + cls + ': ' + (band ? 'band ' : 'broadcast ') + rate + ' lb Zn/acre. The 2024 zinc-page HTML “0.5–0.75” medium row is a typo; 0.50 stays Low.'
       ] };
     }
 
-    if (state === 'mn' &amp;&amp; crop === 'potato') {
+    if (state === 'mn' && crop === 'potato') {
       if (zn == null) return { ok: false, zn: null, flags: ['Enter DTPA Zn (ppm) for the UMN irrigated-potato zinc table.'] };
       let rate, cls;
-      if (zn &lt;= 0.50) { rate = band ? 2 : 10; cls = 'Low (0–0.50)'; }
-      else if (zn &lt;= 1.0) { rate = band ? 1 : 5; cls = 'Medium (0.51–1.0; printed 0.6–1.0 gap at 0.51–0.59 closed as medium)'; }
+      if (zn <= 0.50) { rate = band ? 2 : 10; cls = 'Low (0–0.50)'; }
+      else if (zn <= 1.0) { rate = band ? 1 : 5; cls = 'Medium (0.51–1.0; printed 0.6–1.0 gap at 0.51–0.59 closed as medium)'; }
       else { rate = 0; cls = 'High (above 1.0; printed 1.1+ gap at 1.01–1.09 closed as high)'; }
       return { ok: true, zn: rate, placement: band ? 'band' : 'broadcast', flags: [
         'UMN irrigated potato (Rosen, 2024), encoded as published. ' + cls + ': ' + (band ? 'row/band ' : 'broadcast ') + rate + ' lb Zn/acre. This table is for irrigated potato, not COR-16.'
       ] };
     }
 
-    if (state === 'nd' &amp;&amp; crop === 'potato') {
+    if (state === 'nd' && crop === 'potato') {
       if (zn == null) return { ok: false, zn: null, flags: ['Enter DTPA Zn (ppm) for the ND potato zinc rate (SF715 p.5).'] };
-      if (zn &gt; 1.0) {
+      if (zn > 1.0) {
         return { ok: true, zn: 0, approved: 'Nov 27', flags: ['Approved Nov 27 (item 19, Adam’s pick, SF715 p.5): DTPA Zn over 1 ppm — no Zn. SF882 would also be no Zn at this test (it only lists a rate at ≤0.50 ppm).'] };
       }
-      const mid = zn &gt;= 0.6;
+      const mid = zn >= 0.6;
       const options = mid
         ? { chelateBand: 0.25, sulfate36: 15, znFromSulfate: 5.4 }
         : { chelateBand: 0.50, sulfate36: 30, znFromSulfate: 10.8 };
       const band = mid ? '0.6–1 ppm (1.0 uses the mid rate)' : 'under 0.6 ppm';
       const sf882 = mid
         ? 'SF882 would apply no Zn at this test (rate only at ≤0.50 ppm, 10 lb broadcast or about one-third in a band).'
-        : (zn &lt;= 0.50
+        : (zn <= 0.50
           ? 'SF882 at this test would be 10 lb Zn broadcast or about 3.3 lb in a band (VL/L, ≤0.50 ppm) — not the SF715 chelate / 30 lb sulfate options.'
           : 'At 0.51–0.59 ppm SF715 applies the high rate; SF882 would apply no Zn (rate only at ≤0.50 ppm).');
       return { ok: true, zn: null, approved: 'Nov 27', options: options, flags: [
@@ -1902,9 +1902,9 @@
       ] };
     }
 
-    if (state === 'nd' &amp;&amp; crop === 'dry_bean') {
+    if (state === 'nd' && crop === 'dry_bean') {
       if (zn == null) return { ok: false, zn: null, flags: ['Enter DTPA Zn (ppm) for the ND dry-bean zinc rate (SF720 p.4).'] };
-      if (zn &lt; 1.0) {
+      if (zn < 1.0) {
         const flags = [
           'Approved Nov 27 (item 20, Adam’s pick, SF720 p.4): DTPA Zn under 1.0 ppm — apply 3–5 lb actual Zn/acre broadcast as a soluble dry product, or 1 pint/acre zinc chelate / ammoniated Zn in a 2×2 starter. At exactly 1.0 ppm, no Zn.',
           'SF882 would apply Zn only at ≤0.50 ppm and at 10 lb Zn broadcast. At 0.51–0.99 ppm this SF720 default differs from SF882.'
@@ -1916,9 +1916,9 @@
       return { ok: true, zn: 0, approved: 'Nov 27', flags: ['Approved Nov 27 (item 20, Adam’s pick, SF720 p.4): DTPA Zn is 1.0 ppm or higher — no Zn. SF882 would also be no Zn at this test.'] };
     }
 
-    if (state === 'nd' &amp;&amp; crop === 'flax') {
+    if (state === 'nd' && crop === 'flax') {
       if (zn == null) return { ok: false, zn: null, flags: ['Enter DTPA Zn (ppm) for the ND flax zinc rate (SF717 p.3).'] };
-      if (zn &lt; 1.0) {
+      if (zn < 1.0) {
         return { ok: true, zn: null, range: band ? null : [5, 10], approved: 'Nov 27',
           options: { sulfateBroadcast: [5, 10], chelateSideBand: '1 qt/ac', fineGranular: [3, 5] },
           flags: [
@@ -1943,9 +1943,9 @@
 
   function applyBand(nut, inp, unit) {
     if (!nut || !nut.ok) return nut;
-    if (inp.soilPlacement !== 'band' &amp;&amp; inp.soilPlacement !== 'band_2x2' &amp;&amp; inp.soilPlacement !== 'seed_placed') return nut;
+    if (inp.soilPlacement !== 'band' && inp.soilPlacement !== 'band_2x2' && inp.soilPlacement !== 'seed_placed') return nut;
     const val = nut.p != null ? nut.p : nut.k;
-    if (val == null &amp;&amp; !nut.range) return nut;
+    if (val == null && !nut.range) return nut;
     const hi = val != null ? val : nut.range[1];
     const twoThirds = Math.round(hi * 2 / 3);
     const half = Math.round(hi / 2);
@@ -1968,27 +1968,27 @@
     const s = sulfurRate(inp);
     s.interp = sulfurTestInterp(inp);
     s.flags = (s.flags || []).slice();
-    if (s.flags.indexOf(s.interp.note) &lt; 0) s.flags.push(s.interp.note);
+    if (s.flags.indexOf(s.interp.note) < 0) s.flags.push(s.interp.note);
     const texS = inp.soilTexture;
     const sandyS = ['sand', 'loamy_sand', 'sandy_loam'].includes(texS);
     const omS = num(inp.soilOM);
-    if (inp.soilState === 'mn' &amp;&amp; sandyS &amp;&amp; (omS == null || omS &lt;= 4)) {
+    if (inp.soilState === 'mn' && sandyS && (omS == null || omS <= 4)) {
       s.flags.push('UMN: SO₄-S is only considered on sandy, low-OM soils. This build shows a flag only — the 0–6" and 0–24" lb/acre totals are not converted into UMN ppm classes and do not change the S rate.');
     }
     const lime = computeLime(inp);
     applyBand(p, inp, 'lb P₂O₅/acre');
     applyBand(k, inp, 'lb K₂O/acre');
     const cl = computeChloride(inp);
-    if (cl &amp;&amp; cl.k2oCredit &amp;&amp; k &amp;&amp; k.ok) {
+    if (cl && cl.k2oCredit && k && k.ok) {
       k.flags = (k.flags || []).concat(['If the wheat/durum Cl rate is supplied as KCl (Cl ÷ 0.47), credit ' + cl.k2oCredit.lo + '–' + cl.k2oCredit.hi + ' lb K₂O against this K recommendation (approved Nov 27, item 18). The primary K number is not auto-reduced.']);
     }
     manurePKNotes(inp, manure, p, k);
-    if (manure &amp;&amp; manure.fieldTotals &amp;&amp; n &amp;&amp; n.n != null) manure.fieldTotals.fertN = n.n * manure.acres;
+    if (manure && manure.fieldTotals && n && n.n != null) manure.fieldTotals.fertN = n.n * manure.acres;
     const zn = computeZinc(inp);
     const b = computeBoron(inp);
     const ec = lime.ec || ecFlag(inp);
     const micros = { zn: zn, b: b, flags: ['Cu, Mn, and Fe stay out of the default engine (Adam §4 / §5.5).'] };
-    return { ok: true, version: (T &amp;&amp; T.version) || '2026-11-27.11', sourceEdition: T &amp;&amp; T.SOURCE_EDITION, calculatorEdition: T &amp;&amp; T.CALCULATOR_EDITION, notes: notes, nit: nit, manure: manure, n: n, p: p, k: k, s: s, lime: lime, cl: cl, zn: zn, b: b, ec: ec, micros: micros, pPick: pPick };
+    return { ok: true, version: (T && T.version) || '2026-11-27.11', sourceEdition: T && T.SOURCE_EDITION, calculatorEdition: T && T.CALCULATOR_EDITION, notes: notes, nit: nit, manure: manure, n: n, p: p, k: k, s: s, lime: lime, cl: cl, zn: zn, b: b, ec: ec, micros: micros, pPick: pPick };
   }
 
   const api = {
@@ -1997,6 +1997,6 @@
     sulfurRate: sulfurRate, computeLime: computeLime, computeN: computeN, computeP: computeP,
     computeK: computeK, computeZinc: computeZinc, computeChloride: computeChloride, tillageInfo: tillageInfo, resolveWheatRegion: resolveWheatRegion, mnCountyInfo: mnCountyInfo, cropGroupMN: cropGroupMN, manureCredit: manureCredit, manureTiming: manureTiming, LINKS: LINKS, T: T
   };
-  if (typeof module !== 'undefined' &amp;&amp; module.exports) module.exports = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DFCSoilRates = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

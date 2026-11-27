@@ -1339,7 +1339,7 @@
     },
     "8-2": {
       "id": "8-2",
-      "title": "SF882 Table 8-2 \u2014 East &amp; Central, long-term no-till",
+      "title": "SF882 Table 8-2 \u2014 East & Central, long-term no-till",
       "colPrices": [
         0.2,
         0.3,
@@ -6607,7 +6607,7 @@
     },
     "8-6": {
       "id": "8-6",
-      "title": "SF882 Table 8-6 \u2014 East, high-clay (&gt;35% clay), low N-loss risk",
+      "title": "SF882 Table 8-6 \u2014 East, high-clay (>35% clay), low N-loss risk",
       "colPrices": [
         0.2,
         0.3,
@@ -27185,6 +27185,6 @@
     note: 'Year-one N credit factors and book values live in soil-rate-logic.js. N1–N5 and item 17 approved by Cole Nov 27, 2026 (year-one credit; year-2 = 0 per N5).'
   };
   const api = { SOIL_N_TABLES };
-  if (typeof module !== 'undefined' &amp;&amp; module.exports) module.exports = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DFCSoilNTables = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

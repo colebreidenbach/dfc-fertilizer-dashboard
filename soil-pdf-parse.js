@@ -20,15 +20,15 @@
   function isImageOnly(text, pageCount) {
     const t = String(text || '').replace(/\s+/g, ' ').trim();
     const letters = (t.match(/[A-Za-z]/g) || []).length;
-    if ((pageCount == null || pageCount &gt; 0) &amp;&amp; letters &lt; 30) return true;
-    if (t.length &lt; 40) return true;
+    if ((pageCount == null || pageCount > 0) && letters < 30) return true;
+    if (t.length < 40) return true;
     return false;
   }
 
   function detectLab(text) {
     const t = norm(text);
-    for (let i = 0; i &lt; LABS.length; i++) {
-      if (LABS[i].detect &amp;&amp; LABS[i].detect(t)) return LABS[i];
+    for (let i = 0; i < LABS.length; i++) {
+      if (LABS[i].detect && LABS[i].detect(t)) return LABS[i];
     }
     return null;
   }
@@ -48,7 +48,7 @@
     const m = String(s).trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
     if (!m) return null;
     let y = parseInt(m[3], 10);
-    if (y &lt; 100) y += 2000;
+    if (y < 100) y += 2000;
     const mo = String(m[1]).padStart(2, '0');
     const d = String(m[2]).padStart(2, '0');
     // AGVISE prints M/D/YYYY
@@ -70,7 +70,7 @@
   }
 
   function high(key, label, value, raw, unit, extra) {
-    const f = field(Object.assign({ key: key, label: label, value: value, raw: raw, unit: unit, confidence: 'high', apply: value != null &amp;&amp; value !== '' }, extra));
+    const f = field(Object.assign({ key: key, label: label, value: value, raw: raw, unit: unit, confidence: 'high', apply: value != null && value !== '' }, extra));
     return f;
   }
 
@@ -90,9 +90,9 @@
     while ((m = re.exec(t))) idxs.push(m.index);
     if (!idxs.length) return t.trim() ? [t] : [];
     const chunks = [];
-    for (let i = 0; i &lt; idxs.length; i++) {
+    for (let i = 0; i < idxs.length; i++) {
       const chunk = t.slice(idxs[i], idxs[i + 1] || t.length).trim();
-      if (chunk.length &gt; 40) chunks.push(chunk);
+      if (chunk.length > 40) chunks.push(chunk);
     }
     return chunks;
   }
@@ -104,10 +104,10 @@
     if (!m) return null;
     let v = String(m[1]).trim();
     const nl = v.search(/\n/);
-    if (nl &gt;= 0) v = v.slice(0, nl).trim();
+    if (nl >= 0) v = v.slice(0, nl).trim();
     const cut = v.search(NEXT_LABEL);
-    if (cut &gt;= 0) v = v.slice(0, cut).trim();
-    if (/\b(?:Township|Range|Quarter|Acres|Section|Legal)\b/i.test(v) &amp;&amp; /:/.test(v)) {
+    if (cut >= 0) v = v.slice(0, cut).trim();
+    if (/\b(?:Township|Range|Quarter|Acres|Section|Legal)\b/i.test(v) && /:/.test(v)) {
       // Captured the next column label; not a real value.
       const before = v.split(/\b(?:Township|Range|Quarter|Acres|Section)\b/i)[0].trim();
       v = before.replace(/[:\-]+$/,'').trim();
@@ -117,7 +117,7 @@
 
   function allMatches(text, re) {
     const out = [];
-    const r = new RegExp(re.source, re.flags.indexOf('g') &gt;= 0 ? re.flags : re.flags + 'g');
+    const r = new RegExp(re.source, re.flags.indexOf('g') >= 0 ? re.flags : re.flags + 'g');
     let m;
     while ((m = r.exec(text))) out.push(m);
     return out;
@@ -125,7 +125,7 @@
 
   function depthInches(a, b) {
     const lo = parseInt(a, 10), hi = parseInt(b, 10);
-    if (isNaN(lo) || isNaN(hi) || hi &lt;= lo) return null;
+    if (isNaN(lo) || isNaN(hi) || hi <= lo) return null;
     return { top: lo, bot: hi, inches: hi - lo, key: lo + '-' + hi };
   }
 
@@ -147,9 +147,9 @@
       if (name) headers.push({ name: name, index: m.index });
     }
     let prev = null, next = null;
-    for (let i = 0; i &lt; headers.length; i++) {
-      if (headers[i].index &lt;= index) prev = headers[i];
-      if (headers[i].index &gt; index &amp;&amp; !next) next = headers[i];
+    for (let i = 0; i < headers.length; i++) {
+      if (headers[i].index <= index) prev = headers[i];
+      if (headers[i].index > index && !next) next = headers[i];
     }
     if (prev) return prev.name;
     if (next) return next.name;
@@ -193,7 +193,7 @@
     // Don't treat fertilizer guideline blocks as soil-test numbers
     let work = chunk;
     const commentsAt = work.search(/General Comments:/i);
-    if (commentsAt &gt;= 0) work = work.slice(0, commentsAt);
+    if (commentsAt >= 0) work = work.slice(0, commentsAt);
     // Do not swallow the following 800 characters — on printed AGVISE pages the
     // "SUGGESTED GUIDELINES" heading sits in the right column beside the nitrate
     // values and the "Nitrate" label. Only remove the heading words themselves.
@@ -212,9 +212,9 @@
       labNo: labNo || null,
       label: null
     };
-    if (meta.county &amp;&amp; /^(section|township|range|acres)/i.test(meta.county)) meta.county = null;
-    if (meta.sampleId &amp;&amp; /\b(?:Township|Range|Quarter|Section|Acres|Legal)\b/i.test(meta.sampleId)) meta.sampleId = null;
-    if (meta.fieldName &amp;&amp; /\b(?:Township|Range|Quarter|Section|Acres|Legal)\b/i.test(meta.fieldName)) meta.fieldName = null;
+    if (meta.county && /^(section|township|range|acres)/i.test(meta.county)) meta.county = null;
+    if (meta.sampleId && /\b(?:Township|Range|Quarter|Section|Acres|Legal)\b/i.test(meta.sampleId)) meta.sampleId = null;
+    if (meta.fieldName && /\b(?:Township|Range|Quarter|Section|Acres|Legal)\b/i.test(meta.fieldName)) meta.fieldName = null;
     meta.label = [meta.fieldId, meta.fieldName, meta.sampleId].filter(Boolean).join(' · ') || ('Sample ' + (idx + 1));
 
     fields.push(meta.fieldId
@@ -272,22 +272,22 @@
     headers.forEach(function (H, i) {
       const prev = i ? headers[i - 1].index : 0;
       const next = headers[i + 1] ? headers[i + 1].index : work.length;
-      const afterHits = packed.filter(function (h) { return h.index &gt;= H.index &amp;&amp; h.index &lt; next; });
-      const beforeHits = packed.filter(function (h) { return h.index &gt;= prev &amp;&amp; h.index &lt; H.index; });
+      const afterHits = packed.filter(function (h) { return h.index >= H.index && h.index < next; });
+      const beforeHits = packed.filter(function (h) { return h.index >= prev && h.index < H.index; });
       if (afterHits.length) afterVotes++;
       else if (beforeHits.length) beforeVotes++;
     });
-    const useAfter = afterVotes &gt; beforeVotes;
+    const useAfter = afterVotes > beforeVotes;
     packed.forEach(function (hit) {
       if (useAfter) {
-        for (let i = 0; i &lt; headers.length; i++) {
+        for (let i = 0; i < headers.length; i++) {
           const lo = headers[i].index;
           const hi = headers[i + 1] ? headers[i + 1].index : work.length;
-          if (hit.index &gt;= lo &amp;&amp; hit.index &lt; hi) { hit.kind = headers[i].name; break; }
+          if (hit.index >= lo && hit.index < hi) { hit.kind = headers[i].name; break; }
         }
       } else {
-        for (let i = 0; i &lt; headers.length; i++) {
-          if (headers[i].index &gt; hit.index) { hit.kind = headers[i].name; break; }
+        for (let i = 0; i < headers.length; i++) {
+          if (headers[i].index > hit.index) { hit.kind = headers[i].name; break; }
         }
       }
     });
@@ -316,7 +316,7 @@
     }
 
     // 0-24 nitrate is a 2-ft SUM on AGVISE tickets, not a 24-48" depth — never put it in soilN2448
-    if (depths.nitrate['0-24'] &amp;&amp; !depths.nitrate['0-6'] &amp;&amp; !depths.nitrate['6-24']) {
+    if (depths.nitrate['0-24'] && !depths.nitrate['0-6'] && !depths.nitrate['6-24']) {
       notes.push('Only a 0–24" nitrate total was found. That is not split into 0–6 and 6–24, and it is not a 24–48" depth.');
     }
 
@@ -332,7 +332,7 @@
     const nUnitSet = Array.from(new Set(nUnits.map(function (u) { return u.indexOf('lb') === 0 ? 'lb_a' : (u === 'ppm' ? 'ppm' : u); })));
     if (nUnitSet.length === 1) {
       fields.push(high('soilNUnits', 'Nitrate units as printed', nUnitSet[0], nUnits[0], null, { conversion: nUnitSet[0] === 'lb_a' ? 'AGVISE typically prints nitrate as lb/acre (UNVERIFIED default for this layout).' : 'Ticket printed nitrate as ppm; the form will match that and the confirm table shows the lb/acre equivalent.' }));
-    } else if (nUnitSet.length &gt; 1) {
+    } else if (nUnitSet.length > 1) {
       fields.push(uncertain('soilNUnits', 'Nitrate units as printed', null, nUnits.join(', '), null, 'Mixed nitrate units on one ticket. Confirm before applying.'));
     } else {
       fields.push(missing('soilNUnits', 'Nitrate units as printed'));
@@ -352,7 +352,7 @@
       if (name.indexOf('bray') === 0) pMethod = 'bray1';
       else if (name.indexOf('olsen') === 0) pMethod = 'olsen';
     }
-    const bothP = /Olsen/i.test(work) &amp;&amp; /Bray/i.test(work);
+    const bothP = /Olsen/i.test(work) && /Bray/i.test(work);
     if (bothP) {
       const o = work.match(/Olsen\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i);
       const b = work.match(/Bray-?P?1?\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i);
@@ -361,7 +361,7 @@
       if (b) fields.push(high('soilBrayP', 'Bray P (0–6")', parseFloat(b[1]), b[0], 'ppm'));
       else fields.push(missing('soilBrayP', 'Bray P (0–6")'));
       fields.push(uncertain('soilPMethod', 'P method on ticket', null, 'Olsen and Bray both appear', null, 'Both P methods are on the ticket. Pick which one to use; neither is applied as the headline method until you choose.'));
-    } else if (pMethod &amp;&amp; pVal != null) {
+    } else if (pMethod && pVal != null) {
       fields.push(high('soilPMethod', 'P method on ticket', pMethod, pRaw, null));
       if (pMethod === 'olsen') {
         fields.push(high('soilOlsenP', 'Olsen P (0–6")', pVal, pRaw, 'ppm'));
@@ -403,7 +403,7 @@
     function sulfurAsLb(hit, inches) {
       if (!hit) return null;
       if (hit.plus) return { plus: true, raw: hit.raw, unit: hit.unit, value: hit.value, inches: inches };
-      if (hit.unit &amp;&amp; hit.unit.indexOf('lb') === 0) {
+      if (hit.unit && hit.unit.indexOf('lb') === 0) {
         return { plus: false, raw: hit.raw, unit: 'lb/acre', value: hit.value, inches: inches, conversion: hit.value + ' lb/acre as printed (no conversion).' };
       }
       if (hit.unit === 'ppm') {
@@ -414,14 +414,14 @@
     }
     const s06 = sulfurAsLb(depths.sulfur['0-6'], 6);
     const s624 = sulfurAsLb(depths.sulfur['6-24'], 18);
-    if (s06 &amp;&amp; s06.plus) {
+    if (s06 && s06.plus) {
       fields.push(uncertain('soilSO406', 'Sulfate-S 0–6" (lb/acre)', s06.value, s06.raw, s06.unit, 'Ticket prints a “+”. Not applied until you confirm.'));
     } else if (s06) {
       fields.push(high('soilSO406', 'Sulfate-S 0–6" (lb/acre)', s06.value, s06.raw, s06.unit, { conversion: s06.conversion, note: 'The S fertilizer rate comes from the university crop rules, not this number. ND does not use the S test for the rate (SF882 Table 1 footnote).' }));
     } else {
       fields.push(missing('soilSO406', 'Sulfate-S 0–6" (lb/acre)', 'No 0–6" sulfate-S row (or it could not be tied to the Sulfur label).'));
     }
-    if (s624 &amp;&amp; s624.plus) {
+    if (s624 && s624.plus) {
       fields.push(uncertain('soilSO4624', 'Sulfate-S 6–24" (lb/acre)', s624.value, s624.raw, s624.unit, 'Ticket prints a “+”. Not applied until you confirm.'));
     } else if (s624) {
       fields.push(high('soilSO4624', 'Sulfate-S 6–24" (lb/acre)', s624.value, s624.raw, s624.unit, { conversion: s624.conversion, note: 'The form also shows a 0–24" sum = 0–6" + 6–24".' }));
@@ -440,28 +440,28 @@
     const cce = work.match(/Carbonate\s*\(CCE\)\s+([0-9]+(?:\.[0-9]+)?)\s*%/i);
     fields.push(cce ? high('soilCCE', 'Carbonate CCE', parseFloat(cce[1]), cce[0].replace(/\s+/g, ' '), '%') : missing('soilCCE', 'Carbonate CCE'));
 
-    const ph06 = (depths.ph['0-6'] &amp;&amp; (depths.ph['0-6'].unit !== 'lb/acre')) ? depths.ph['0-6'] : null;
+    const ph06 = (depths.ph['0-6'] && (depths.ph['0-6'].unit !== 'lb/acre')) ? depths.ph['0-6'] : null;
     let phVal = null, phRaw = null, phNote = '0–6" pH is applied. A 6–24" pH, if printed, is shown only as a note and is not a form box.';
     const notUnit = '(?!\\s*(?:lb\\/acre|lb\\/ac|ppm|mmho))';
     const phM = work.match(new RegExp('Soil pH[\\s\\S]{0,800}?0\\s*[-–]\\s*6\\s*["\'′]{1,2}\\s+([0-9]+(?:\\.[0-9]+)?)' + notUnit, 'i'))
       || work.match(/Soil pH\s+0\s*[-–]\s*6["''′]{1,2}\s+([0-9]+(?:\.[0-9]+)?)/i);
-    if (ph06 &amp;&amp; ph06.value &gt; 3 &amp;&amp; ph06.value &lt; 12 &amp;&amp; ph06.unit !== 'mmho/cm') {
+    if (ph06 && ph06.value > 3 && ph06.value < 12 && ph06.unit !== 'mmho/cm') {
       phVal = ph06.value; phRaw = ph06.raw;
     } else if (phM) {
       const v = parseFloat(phM[1]);
-      if (v &gt; 3 &amp;&amp; v &lt; 12) { phVal = v; phRaw = ('Soil pH 0-6" ' + v).replace(/\s+/g, ' '); }
+      if (v > 3 && v < 12) { phVal = v; phRaw = ('Soil pH 0-6" ' + v).replace(/\s+/g, ' '); }
     }
     const ph624m = work.match(new RegExp('Soil pH[\\s\\S]{0,900}?6\\s*[-–]\\s*24\\s*["\'′]{1,2}\\s+([0-9]+(?:\\.[0-9]+)?)' + notUnit, 'i'));
     if (ph624m) {
       const v624 = parseFloat(ph624m[1]);
-      if (v624 &gt; 3 &amp;&amp; v624 &lt; 12) phNote = '0–6" pH is applied. 6–24" pH was ' + ph624m[1] + ' (not a form box).';
+      if (v624 > 3 && v624 < 12) phNote = '0–6" pH is applied. 6–24" pH was ' + ph624m[1] + ' (not a form box).';
     }
     fields.push(phVal != null ? high('soilPH', 'Water pH (0–6")', phVal, phRaw, null, { note: phNote }) : missing('soilPH', 'Water pH (0–6")'));
 
     const buf = work.match(/Buffer pH[:\s]+([0-9]+(?:\.[0-9]+)?)/i) || work.match(/Buf(?:fer)?\.?\s*pH[:\s]+([0-9]+(?:\.[0-9]+)?)/i);
     if (buf) {
       const v = parseFloat(buf[1]);
-      if (v &gt;= 4 &amp;&amp; v &lt;= 8) fields.push(high('soilBufPH', 'Buffer pH', v, buf[0].replace(/\s+/g, ' '), null, { note: 'Buffer pH method (Sikora vs SMP) is not read from this layout and is left for you to set.' }));
+      if (v >= 4 && v <= 8) fields.push(high('soilBufPH', 'Buffer pH', v, buf[0].replace(/\s+/g, ' '), null, { note: 'Buffer pH method (Sikora vs SMP) is not read from this layout and is left for you to set.' }));
       else fields.push(uncertain('soilBufPH', 'Buffer pH', v, buf[0], null, 'Value is outside the usual buffer-pH range — confirm.'));
     } else {
       fields.push(missing('soilBufPH', 'Buffer pH', 'No buffer pH number was found (common on high-pH soils). Not filled silently.'));
@@ -511,9 +511,9 @@
         if (!/AGVISE|Field ID:|Nitrate|SOIL TEST REPORT/i.test(c)) return;
         samples.push(parseAgviseSample(c, i));
       });
-      if (!samples.length &amp;&amp; /AGVISE/i.test(text)) samples.push(parseAgviseSample(text, 0));
+      if (!samples.length && /AGVISE/i.test(text)) samples.push(parseAgviseSample(text, 0));
       return {
-        ok: samples.length &gt; 0,
+        ok: samples.length > 0,
         lab: 'agvise',
         labName: 'AGVISE Laboratories',
         unverifiedLayout: true,
@@ -596,6 +596,6 @@
     parseDate: parseDate
   };
 
-  if (typeof module !== 'undefined' &amp;&amp; module.exports) module.exports = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DFCSoilPdf = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
