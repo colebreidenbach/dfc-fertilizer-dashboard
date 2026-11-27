@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- DFC_CATALOG_MARKER 2026-11-27
-     DFC_SOIL 2026-11-27.6
+     DFC_SOIL 2026-11-27.8
      Prices effective Nov 16, 2026. -->
 <html lang="en">
 <head>
@@ -573,7 +573,7 @@
       <div id="tool-soil" class="tool-panel p-5 hidden">
         <div class="rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 p-3 text-sm text-amber-900 dark:text-amber-200 mb-4">
           <p class="font-semibold mb-1">Internal DFC staff use only. Based on NDSU/UMN guidance; see linked official calculators.</p>
-          <p>N and P/K figures are a convenience copy of published NDSU and UMN tables, always with a link to the official calculator. Cole approved internal staff-only use with those links (item 16, Nov 27, 2026, 10:25 AM CT). Manure fields are shown; no manure credit is applied (item 17). Tables: NDSU SF882, Revised Oct 2023; NDSU calculator data Feb 11, 2025. Made-up example tickets only — not real fields.</p>
+          <p>N and P/K figures are a convenience copy of published NDSU and UMN tables, always with a link to the official calculator. Cole approved internal staff-only use with those links (item 16, Nov 27, 2026, 10:25 AM CT). Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final; logic 2026-11-27.8). Item 17 is manure credit approved Nov 27 (year-one; year-2 = 0 per N5). Tables: NDSU SF882, Revised Oct 2023; NDSU calculator data Feb 11, 2025. Made-up example tickets only — not real fields.</p>
         </div>
         <div class="flex flex-wrap gap-2 mb-4 text-xs">
           <button type="button" onclick="loadSoilExample(1)" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">Example 1 · ND corn after soybean</button>
@@ -586,6 +586,9 @@
           <button type="button" onclick="loadSoilExample(13)" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">Example 13 · Winter wheat 6+ no-till</button>
           <button type="button" onclick="loadSoilExample(14)" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">Example 14 · Sugarbeet K at SI 3.5 / 3.6</button>
           <button type="button" onclick="loadSoilExample(15)" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">Example 15 · MN Group 2 lime</button>
+          <button type="button" onclick="loadSoilExample(16)" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">Example 16 · ND liquid beef</button>
+          <button type="button" onclick="loadSoilExample(17)" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">Example 17 · ND solid beef book</button>
+          <button type="button" onclick="loadSoilExample(18)" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">Example 18 · MN swine cap</button>
         </div>
 
         <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Crop, year, and lab</h4>
@@ -618,6 +621,8 @@
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Previous crop</label>
             <select id="soilPrev" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
               <option value="none">None / other (incl. corn, small grain)</option>
+              <option value="corn">Corn</option>
+              <option value="small_grain">Small grain</option>
               <option value="soybean">Soybean</option>
               <option value="edible_bean">Edible / dry bean</option>
               <option value="field_pea">Field pea / grain legume</option>
@@ -1057,17 +1062,64 @@
           </div>
         </div>
 
-        <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Manure (fields shown; no credit applied — approved Nov 27, item 17)</h4>
+        <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Manure <span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-green-100 text-green-800">#17 manure credit approved Nov 27</span></h4>
+        <div class="mb-3 rounded-lg border border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-800 p-3 text-xs text-gray-800 dark:text-gray-100 space-y-1">
+          <p class="font-semibold">Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final; logic 2026-11-27.8). Year-2 credit is 0 (N5). Book values stay “Conditional on manure analysis” and show a range plus typical.</p>
+          <ul class="list-disc pl-5 space-y-0.5">
+            <li>N1. ND beef broadcast factor: lower of NM1629’s flat 50% and NM1259 Table 1 (25/45/60) → 25/45/50, with the other shown. <em>Cole approved Nov 27 (N1).</em></li>
+            <li>N2. MN corn keeps the manure credit regardless of timing; drop PPNT after manure, not the manure credit. The cap path has no soil-nitrate term. <em>Cole approved Nov 27 (N2).</em></li>
+            <li>N3. West MN fall-PPNT + manure after the sample: no 0.60×STN subtraction in the cap path; show an alternate “cap − 0.60 × STN would be X.” <em>Cole approved Nov 27 (N3).</em></li>
+            <li>N4. MN cap when previous crop isn’t corn/soybean/alfalfa: headline 0.9 × yield, show a 0.7–0.9 range. <em>Cole approved Nov 27 (N4).</em></li>
+            <li>N5. Second-year manure credits = 0 this update (flag that MN is sourced; ND has only NM1259 beef-broadcast 25%). <em>Cole approved Nov 27 (N5).</em></li>
+          </ul>
+        </div>
+        <div class="mb-3 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 p-3 text-xs text-amber-950 dark:text-amber-100 space-y-1">
+          <p class="font-semibold">Still unverified (flagged, not treated as settled):</p>
+          <ul class="list-disc pl-5 space-y-0.5">
+            <li>Irrigation-water N is not counted (no input in this build).</li>
+            <li>Ammonium-N (NH4) is collected but not used in the credit (no NDSU/UMN organic-N-only factor).</li>
+            <li>Surface application (never incorporated) is mapped to the &gt;96 h column, the lowest factor.</li>
+            <li>Barley and oat are included in the ND 20-lb spring-manure floor as “other short-season” crops.</li>
+          </ul>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
           <div class="md:col-span-3">
-            <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" id="soilManureOn" class="rounded border-gray-300" onchange="calcSoilRates()" /> Include manure credit (off by default)</label>
+            <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" id="soilManureOn" class="rounded border-gray-300" onchange="calcSoilRates()" /> Include manure credit (auto-checked when Applied = yes; uncheck to exclude)</label>
           </div>
           <div>
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Manure applied?</label>
-            <select id="soilManureApplied" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
+            <select id="soilManureApplied" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="onManureAppliedChange()">
               <option value="">—</option>
               <option value="yes">Yes</option>
               <option value="no">No</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Species</label>
+            <select id="soilManureSpecies" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
+              <option value="">—</option>
+              <option value="beef">Beef</option>
+              <option value="dairy">Dairy</option>
+              <option value="swine">Swine</option>
+              <option value="poultry">Poultry</option>
+              <option value="compost">Compost</option>
+              <option value="mixed">Mixed / other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Form</label>
+            <select id="soilManureForm" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
+              <option value="">—</option>
+              <option value="liquid">Liquid</option>
+              <option value="solid">Solid</option>
+              <option value="compost">Compost</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Analysis source</label>
+            <select id="soilManureSource" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
+              <option value="lab">Lab analysis (preferred)</option>
+              <option value="book">Book value (range + typical; never a single headline)</option>
             </select>
           </div>
           <div>
@@ -1082,23 +1134,42 @@
             <input type="number" id="soilManureRate" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Total manure N (lb/unit)</label>
-            <input type="number" id="soilManureTotN" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Acres (field totals; optional)</label>
+            <input type="number" id="soilManureAcres" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Manure P₂O₅ (lb/unit)</label>
-            <input type="number" id="soilManureP2O5" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Application method</label>
+            <select id="soilManureMethod" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
+              <option value="">—</option>
+              <option value="inj_knife">Injected (knife)</option>
+              <option value="inj_sweep">Injected (sweep)</option>
+              <option value="inj_other">Injected (other)</option>
+              <option value="bc_lt12">Incorporated &lt;12 hours (incl. double disk)</option>
+              <option value="bc_12_96">Incorporated 12–96 hours</option>
+              <option value="bc_gt96">Broadcast, incorporated &gt;96 hours</option>
+              <option value="surface">Surface, never incorporated</option>
+            </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Manure K₂O (lb/unit)</label>
-            <input type="number" id="soilManureK2O" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Season applied</label>
+            <select id="soilManureSeason" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
+              <option value="">—</option>
+              <option value="fall">Fall</option>
+              <option value="spring">Spring</option>
+              <option value="summer">Summer</option>
+              <option value="winter">Winter</option>
+            </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Manure PAN (lb/unit, MN)</label>
-            <input type="number" id="soilManurePAN" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Manure date</label>
+            <input type="date" id="soilManureDate" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Timing vs soil sample</label>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Soil-sample date</label>
+            <input type="date" id="soilSampleDate" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Timing vs soil sample (used if dates blank)</label>
             <select id="soilManureTiming" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
               <option value="">—</option>
               <option value="after_soil_sample">After the sample</option>
@@ -1108,9 +1179,76 @@
           <div>
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Years ago</label>
             <select id="soilManureYearsAgo" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
-              <option value="0">This year (0)</option>
-              <option value="1">1</option>
-              <option value="2">2</option>
+              <option value="0">This year (0) — year-one credit</option>
+              <option value="1">1 year ago (second-year credit = 0 this update)</option>
+              <option value="2">2+ years ago (no credit)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Total manure N (lb/unit, as-is)</label>
+            <input type="number" id="soilManureTotN" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Ammonium-N (lb/unit, as-is; optional — collected, not used in the credit)</label>
+            <input type="number" id="soilManureNH4" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Lab PAN (lb/unit, MN cross-check; optional)</label>
+            <input type="number" id="soilManurePAN" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Manure P₂O₅ (lb/unit, as-is)</label>
+            <input type="number" id="soilManureP2O5" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Manure K₂O (lb/unit, as-is)</label>
+            <input type="number" id="soilManureK2O" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">P/K reported as</label>
+            <select id="soilManurePKForm" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
+              <option value="oxide">Oxide (P₂O₅ / K₂O)</option>
+              <option value="elemental">Elemental P / K (×2.29 / ×1.20)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Result basis</label>
+            <select id="soilManureBasis" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
+              <option value="as_is">As-is (lb/unit)</option>
+              <option value="dry">Dry-matter basis</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Dry matter % (if dry basis)</label>
+            <input type="number" id="soilManureDM" min="0" max="100" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+          </div>
+          <div class="md:col-span-3">
+            <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" id="soilManurePctAsIs" class="rounded border-gray-300" onchange="calcSoilRates()" /> Results entered as % as-is (solid only; × 20 → lb/ton)</label>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Starter / planned fertilizer N inside the MN cap (lb/a; blank = 0)</label>
+            <input type="number" id="soilNInBlend" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Previous crop two years back (MN cap legumes)</label>
+            <select id="soilPrev2" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
+              <option value="">—</option>
+              <option value="none">None / other</option>
+              <option value="corn">Corn</option>
+              <option value="small_grain">Small grain</option>
+              <option value="soybean">Soybean</option>
+              <option value="edible_bean">Edible / dry bean</option>
+              <option value="field_pea">Field pea / grain legume</option>
+              <option value="alfalfa_gt5">Alfalfa / sweet clover, &gt;5 plants/ft² (1st year)</option>
+              <option value="alfalfa_3to4">Alfalfa / sweet clover, 3–4 plants/ft² (1st year)</option>
+              <option value="alfalfa_1to2">Alfalfa / sweet clover, 1–2 plants/ft² (1st year)</option>
+              <option value="alfalfa_lt1">Alfalfa / sweet clover, &lt;1 plant/ft² (1st year)</option>
+              <option value="alfalfa_2nd_gt5">Alfalfa, 2nd year (was &gt;5)</option>
+              <option value="alfalfa_2nd_3to4">Alfalfa, 2nd year (was 3–4)</option>
+              <option value="alfalfa_2nd_1to2">Alfalfa, 2nd year (was 1–2)</option>
+              <option value="alfalfa_2nd_lt1">Alfalfa, 2nd year (was &lt;1)</option>
+              <option value="mn_group1_forage">MN Group 1 forage / fallow (75 lb, first year)</option>
+              <option value="red_clover_2yr">Red clover two years back (MN 35)</option>
             </select>
           </div>
           <div>
@@ -1593,10 +1731,11 @@
             <li>• Supercal Gypsum confirmed as Calcium Products SuperCal SO4 (17S-21Ca, unchanged)</li>
             <li>• Pell Lime is Calcium Products 98G, confirmed by Cole Nov 27, 2026, 9:21 AM CT (36% Ca, 94% CCE, 91% ECCE, 1,800 lb ENP/ton). The unconfirmed-SKU flag is removed.</li>
             <li>• Densities confirmed: Optistart Gold 11.0 lb/gal, 7-23-5 11.1 lb/gal, 8-20-5-4S 11.4 lb/gal. Crystal Green remains 7-33-0-9Mg</li>
-            <li>• Soil-test tab computes N, P, K, S, EC flags, MN lime, Cole-approved ND corn Zn (1 ppm / 10 lb) and ND barley Cl (30 lb / 10–20), from Sam’s tables plus Cole-approved decision-sheet defaults. Official calculator links on every N result. Manure fields are shown; no manure credit is applied. Pell Lime 98G confirmed.</li>
+            <li>• Soil-test tab computes N, P, K, S, EC flags, MN lime, Cole-approved ND corn Zn (1 ppm / 10 lb) and ND barley Cl (30 lb / 10–20), from Sam’s tables plus Cole-approved decision-sheet defaults. Official calculator links on every N result. Year-one manure credit approved Nov 27 (N1–N5 final; year-2 = 0 per N5). Pell Lime 98G confirmed.</li>
             <li>• Nov 27 afternoon: MN corn / sweet corn / dry bean Zn and MN irrigated potato Zn encoded as published UMN tables. Interim pending-Cole defaults for wheat/durum Cl (SF712 5–10, KCl ÷ 0.47) and ND potato / dry bean / flax Zn (crop circulars, with SF882 difference noted). Zinc sulfate still not added to the catalog.</li>
             <li>• Nov 27, 10:11 AM CT: Cole approved all decision-sheet cutoffs using Adam’s picks (items 1–15 and 18–21; SI exactly 3.5 is low). “Pending Cole” badges dropped on approved rows, replaced with “approved Nov 27.” Items #16 and #17 were approved later the same morning (10:25 AM CT).</li>
             <li>• Nov 27, 10:14 AM CT: Cole confirmed 8-20-5-4S S form is primarily thiosulfate (from ATS and/or KTS), with a small sulfate fraction only if zinc sulfate is in the blend. Catalog sForm set to thiosulfate (primary); the possible minor sulfate from ZnSO4 is noted; the unconfirmed flag is cleared. Zinc sulfate was not added to the catalog (Cole: micronutrient products stay off the price list).</li>
+            <li>• Nov 27, 10:49 AM CT: Cole said “Yes to all” on N1–N5. Year-one manure N credit published (logic 2026-11-27.8). Item 17 is manure credit approved Nov 27 (year-one; year-2 = 0 per N5). Book values stay conditional on manure analysis and show a range plus typical. Unverified flags remain for irrigation-water N (not counted), NH4 (collected, not used), surface→&gt;96 h, and barley/oat in the 20-lb spring floor. Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
             <li>• Nov 27, 10:25 AM CT: Cole said take and publish, and approved as final #16 (internal staff-only with NDSU/UMN links), #17 (manure fields shown, no credit), #22 sugarbeet K 160, #23 RRV shows both, and #24 winter wheat SF882. Soil-test tab added (logic 2026-11-27.6). Pell Lime 98G confirmed and 8-20-5-4S S form tagged thiosulfate (Cole 10:14 AM CT). Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
             <li>• Sam F1–F6 folded in — barley no-till totals (Langdon −30; 1–5 years +20; 6+ years 120), winter wheat −50 only at 6+ with no +20 and Langdon −40, wheat regions by SF712 Fig. 1 county lists (no central region; irrigated uses the geographic table plus a warning), sugarbeet K classes with H at 121–160, MN lime Group 2 target 6.0 / Group 3 potato or grass sod, and encoded PPNT / lime Area 2 / RRV county lists (Becker and Otter Tail flagged uncertain; no RRV auto-route).</li>
             <li>• Optistart Gold S form is thiosulfate (WinField CDMS label, derived from ammonium thiosulfate). Zinc sulfate was not added (Cole: micronutrient products stay off the price list and catalog).</li>
@@ -3930,7 +4069,7 @@
   </script>
 
   <script>
-/* inlined soil-n-tables.js */
+/* inlined soil-n-tables.js — 2026-11-27.8 */
 /* DFC soil N tables — versioned convenience copy of published NDSU SF882 tables.
  * SOURCE_EDITION and CALCULATOR_EDITION must stay in this header.
  * These numbers are a convenience copy for on-screen calculation. They are not a
@@ -3943,7 +4082,7 @@
 (function (root) {
   const SOIL_N_TABLES = 
 {
-  "version": "2026-11-27.6",
+  "version": "2026-11-27.8",
   "SOURCE_EDITION": "NDSU SF882, Revised Oct 2023",
   "CALCULATOR_EDITION": "NDSU Four-Crops N calculator, cornData.js last modified Feb 11, 2025",
   "LINKS": {
@@ -31112,6 +31251,11 @@
 }
   ;
 
+  SOIL_N_TABLES.MANURE = {
+    edition: '2026-11-27.8',
+    spec: 'manure-credit-spec-sam.md',
+    note: 'Year-one N credit factors and book values live in soil-rate-logic.js. N1–N5 and item 17 approved by Cole Nov 27, 2026 (year-one credit; year-2 = 0 per N5).'
+  };
   const api = { SOIL_N_TABLES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DFCSoilNTables = api;
@@ -31119,16 +31263,17 @@
 
   </script>
   <script>
-/* inlined soil-rate-logic.js */
+/* inlined soil-rate-logic.js — 2026-11-27.8 */
 /* DFC soil-test-to-rate engine — Sam (Soils), Nov 27, 2026.
  * Uses only Sam's tables (soil-logic-sam.md). S rates Sam adopted from
  * Adam §2 / §5.3 are cited as such. Invents no rates.
  * UNVERIFIED items are flagged, not hard-coded as settled.
- * Manure credits are switchable and default OFF pending Cole.
+ * Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final). Year-2 credit is 0 (N5).
  * Pell Lime is Calcium Products 98G (Cole confirmed Nov 27, 2026, 9:21 AM CT), 1,800 lb ENP/ton.
  * Cole D1: ND corn Zn critical 1 ppm DTPA, 10 lb Zn/ac below it (SF722).
  * Cole D2: ND barley Cl critical 30 lb/ac (0-2 ft, SF723), 10-20 lb Cl below it.
- * Cole approved items 1–15 and 18–21 (including SI 3.5 = low) on Nov 27, 2026, 10:11 AM CT, and at 10:25 AM CT approved as final: #16 internal staff-only with NDSU/UMN links, #17 manure fields shown with no credit, #22 sugarbeet K 160, #23 RRV shows both, and #24 winter wheat SF882.
+ * Cole approved items 1–15 and 18–21 (including SI 3.5 = low) on Nov 27, 2026, 10:11 AM CT, and at 10:25 AM CT approved as final: #16 internal staff-only with NDSU/UMN links, #22 sugarbeet K 160, #23 RRV shows both, and #24 winter wheat SF882.
+ * Cole said “Yes to all” on N1–N5 at 10:49 AM CT Nov 27, 2026. Item 17 is year-one manure credit approved Nov 27 (year-2 = 0 per N5). Logic 2026-11-27.8.
  * Sam F1–F6 folded in Nov 27 (barley / winter-wheat no-till, wheat regions, sugarbeet K classes, MN lime groups, county lists).
  * 8-20-5-4S S form confirmed by Cole Nov 27, 2026, 10:14 AM CT: primarily thiosulfate (ATS and/or KTS); a small sulfate fraction only if zinc sulfate is in the blend.
  */
@@ -31252,51 +31397,475 @@
   }
   function isSoybeanPrev(prev) { return prev === 'soybean'; }
 
-  function manureCredit(inp, state) {
+  /* Year-one manure N credit (Sam manure-credit-spec-sam.md).
+   * Cole approved N1–N5 as final, Nov 27, 2026, 10:49 AM CT (“Yes to all”). Item 17: year-one credit; year-2 = 0 (N5).
+   * Sources: NM1629 (Aug 2023), NM1259 (May 2026), NM2007 (Apr 2026), UMN-Calc Table 1 (rev 2019),
+   * UMN-Rates-2026, UMN-Char, UMN-Var. Invents no rates.
+   */
+  const ND_FLAT = 0.50;                                 // NM1629 (Reviewed Aug 2023) p.2
+  const ND_COMPOST_BEEF = 0.20;                         // NM2007 (Rev Apr 2026) p.4
+  const ND_BEEF_BC = { bc_gt96: 0.25, bc_12_96: 0.45, bc_lt12: 0.60 }; // NM1259 Table 1 p.4
+  const UMN_T1 = {                                      // UMN-Calc Table 1 (rev 2019) = UMN-Char / UMN-Methods (rev 2021)
+    beef:    { bc_gt96: 0.25, bc_12_96: 0.45, bc_lt12: 0.60, inj_sweep: 0.60, inj_knife: 0.50 },
+    dairy:   { bc_gt96: 0.20, bc_12_96: 0.40, bc_lt12: 0.55, inj_sweep: 0.55, inj_knife: 0.50 },
+    swine:   { bc_gt96: 0.35, bc_12_96: 0.55, bc_lt12: 0.75, inj_sweep: 0.80, inj_knife: 0.70 },
+    poultry: { bc_gt96: 0.45, bc_12_96: 0.55, bc_lt12: 0.70, inj_sweep: null, inj_knife: null }
+  };
+  const PAP = 0.80, PAK = 0.90;                         // NM1259 Table 2 p.4; UMN-Char; UMN-Rates-2026 p.1
+  const SHORT_SEASON = ['hrsw', 'wheat_hrs', 'durum', 'winter_wheat', 'canola', 'barley', 'oat'];
+  const BOOK = {
+    nd_beef_solid: { N: { lo: 4, typ: 13, hi: 32 }, P: { lo: 4, typ: 12, hi: 19 }, K: { lo: 7, typ: 16, hi: 25 }, unit: 'ton', src: 'NM2007 Table 1 p.2 (N, min–max); P/K are UMN-Var oxide values (NM2007 P/K units UNVERIFIED)' },
+    beef_solid:    { N: { lo: 6, typ: 18, hi: 30 }, P: { lo: 4, typ: 12, hi: 19 }, K: { lo: 7, typ: 16, hi: 25 }, unit: 'ton', src: 'UMN-Var (MN labs 2012–2018, ±1 SD)' },
+    beef_liquid:   { N: { lo: 0, typ: 39, hi: 96 }, P: { lo: 2, typ: 20, hi: 37 }, K: { lo: 8, typ: 26, hi: 44 }, unit: '1000gal', src: 'UMN-Var' },
+    dairy_solid:   { N: { lo: 6, typ: 14, hi: 21 }, P: { lo: 1, typ: 7, hi: 14 }, K: { lo: 4, typ: 16, hi: 28 }, unit: 'ton', src: 'UMN-Var' },
+    dairy_liquid:  { N: { lo: 10, typ: 21, hi: 32 }, P: { lo: 3, typ: 10, hi: 16 }, K: { lo: 0, typ: 22, hi: 67 }, unit: '1000gal', src: 'UMN-Var' },
+    swine_liquid:  { N: { lo: 21, typ: 45, hi: 69 }, P: { lo: 3, typ: 23, hi: 42 }, K: { lo: 16, typ: 30, hi: 44 }, unit: '1000gal', src: 'UMN-Var' },
+    poultry_solid: { N: { lo: 35, typ: 52, hi: 69 }, P: { lo: 27, typ: 47, hi: 67 }, K: { lo: 25, typ: 38, hi: 51 }, unit: 'ton', src: 'UMN-Var' }
+  };
+
+  function manureMethodKey(m) {
+    if (!m) return m;
+    if (m === 'surface') return 'bc_gt96';
+    if (m === 'inc_lt12' || m === 'bc_lt12') return 'bc_lt12';
+    if (m === 'inc_12_96' || m === 'bc_12_96') return 'bc_12_96';
+    return m;
+  }
+
+  function bookKey(state, species, form) {
+    if (state === 'nd' && species === 'beef' && form === 'solid') return 'nd_beef_solid';
+    return (species || '') + '_' + (form || '');
+  }
+
+  function manureTiming(inp) {
+    const md = inp.soilManureDate, sd = inp.soilSampleDate;
+    if (md && sd) return (md <= sd) ? 'before' : 'after';
+    if (inp.soilManureTiming === 'before_soil_sample') return 'before';
+    if (inp.soilManureTiming === 'after_soil_sample') return 'after';
+    return 'unknown';
+  }
+
+  function manureAsIs(inp, totNOverride, pOverride, kOverride) {
+    let N = totNOverride != null ? totNOverride : num(inp.soilManureTotN);
+    let P = pOverride != null ? pOverride : num(inp.soilManureP2O5);
+    let K = kOverride != null ? kOverride : num(inp.soilManureK2O);
     const flags = [];
-    const flags17 = ['Approved Nov 27 (item 17): manure fields are shown; no manure credit is applied.'];
-    if (inp.soilManureApplied === 'yes') flags17.unshift('Manure applied — rate not adjusted.');
-    return { n: 0, p: 0, k: 0, flags: flags17, applied: false };
-    if (!inp.soilManureOn) {
-      const flags = flags17;
-      return { n: 0, p: 0, k: 0, flags: flags, applied: false };
+    if (inp.soilManurePctAsIs === true || inp.soilManurePctAsIs === 'yes' || inp.soilManurePctAsIs === 'on') {
+      if (inp.soilManureForm === 'liquid') return { error: 'Enter liquid results in lb/1,000 gal (no NDSU/UMN % conversion; UNVERIFIED).' };
+      if (N != null) N *= 20;
+      if (P != null) P *= 20;
+      if (K != null) K *= 20;
+      flags.push('Converted % as-is × 20 = lb/ton (NM1259 p.3).');
     }
-    if (inp.soilManureApplied !== 'yes') return { n: 0, p: 0, k: 0, flags: ['Manure toggle is on but “manure applied” is not yes.'], applied: false };
-    const rate = num(inp.soilManureRate) || 0;
-    const totN = num(inp.soilManureTotN);
-    const p2 = num(inp.soilManureP2O5);
-    const k2 = num(inp.soilManureK2O);
-    let n = 0, p = 0, k = 0;
-    if (state === 'nd') {
-      if (totN == null) flags.push('ND manure N needs total manure N (lb/unit). No credit computed.');
-      else n = 0.5 * rate * totN;
-      if (p2 != null) { p = 0.8 * rate * p2; flags.push('UNVERIFIED: NDSU has no first-year manure P figure. Showing UMN 80% of P₂O₅, labeled as UMN (Sam §8.1 / §12).'); }
-      if (k2 != null) { k = 0.9 * rate * k2; flags.push('UNVERIFIED: NDSU has no first-year manure K figure. Showing UMN 90% of K₂O, labeled as UMN (Sam §8.1 / §12).'); }
-      if (num(inp.soilManureYearsAgo) >= 1) { n = 0; flags.push('UNVERIFIED: NDSU second-year manure N not found in NM1629. Year-2 N credit set to 0 with this note (Sam §12).'); }
+    if (inp.soilManureBasis === 'dry') {
+      const dm = num(inp.soilManureDM);
+      if (dm == null) return { error: 'Dry-basis analysis needs % dry matter (NM1259 p.3).' };
+      if (N != null) N *= dm / 100;
+      if (P != null) P *= dm / 100;
+      if (K != null) K *= dm / 100;
+      flags.push('Converted dry-basis values × DM% (NM1259 p.3).');
+    }
+    if (inp.soilManurePKForm === 'elemental') {
+      if (P != null) P *= 2.29;
+      if (K != null) K *= 1.20;
+      flags.push('Converted elemental P × 2.29 and K × 1.20 to oxide (NM1259 p.3).');
+    }
+    return { N: N, P: P, K: K, flags: flags };
+  }
+
+  function factorND(inp) {
+    const sp = inp.soilManureSpecies, form = inp.soilManureForm, raw = inp.soilManureMethod;
+    const m = manureMethodKey(raw);
+    const pending = [];
+    const flags = [];
+    if (raw === 'surface') {
+      flags.push('surface (never incorporated) is mapped to the >96 h column, the lowest factor (UNVERIFIED mapping; conservative).');
+    }
+    if (form === 'compost') {
+      const flag = sp !== 'beef' ? 'NDSU compost figure is for beef (UNVERIFIED for ' + sp + ').' : null;
+      return { f: ND_COMPOST_BEEF, src: 'NM2007 p.4 (compost ~20%)', alt: null, flags: flags.concat(flag ? [flag] : []), pending: pending };
+    }
+    if (sp === 'beef' && m && ND_BEEF_BC[m] != null) {
+      const nm1259 = ND_BEEF_BC[m];
+      const f = Math.min(ND_FLAT, nm1259);
+      const alt = nm1259 !== f ? (nm1259 < ND_FLAT ? ND_FLAT : nm1259) : (ND_FLAT !== f ? ND_FLAT : null);
+      pending.push('N1');
+      flags.push('Cole approved Nov 27 (N1): ND beef broadcast factor is the lower of NM1629’s 50% and NM1259 Table 1 (' + Math.round(nm1259 * 100) + '%). Using ' + Math.round(f * 100) + '%.' + (alt != null ? ' Alternate ' + Math.round(alt * 100) + '%.' : ''));
+      return { f: f, src: 'min(NM1629 p.2 50%, NM1259 Table 1 ' + Math.round(nm1259 * 100) + '%) — interim, item N1', alt: alt, flags: flags, pending: pending };
+    }
+    const umn = (UMN_T1[sp] && m && UMN_T1[sp][m] != null) ? UMN_T1[sp][m] : null;
+    flags.push('NDSU prints a flat 50% for this species/method (NM1629 p.2).' + (umn != null ? ' UMN Table 1 would use ' + Math.round(umn * 100) + '% (information only).' : ''));
+    return { f: ND_FLAT, src: 'NM1629 p.2', alt: null, flags: flags, pending: pending, umn: umn };
+  }
+
+  function factorMN(inp) {
+    const sp = inp.soilManureSpecies, raw = inp.soilManureMethod, m = manureMethodKey(raw);
+    const flags = [];
+    if (raw === 'surface') flags.push('surface (never incorporated) is mapped to the >96 h column, the lowest factor (UNVERIFIED mapping; conservative).');
+    if (sp === 'poultry' && m && String(m).indexOf('inj') === 0) return { error: 'UMN Table 1: injection is n/a for poultry.' };
+    if (!UMN_T1[sp]) return { f: null, usePAN: true, flags: flags, src: null };
+    if (!m || UMN_T1[sp][m] == null) return { error: 'Pick a UMN Table 1 application method to compute first-year PAN.' };
+    return { f: UMN_T1[sp][m], src: 'UMN Calculating manure application rates Table 1 (rev 2019)', flags: flags };
+  }
+
+  function isAlfalfa1yr(prev) {
+    return prev === 'alfalfa_gt5' || prev === 'alfalfa_3to4' || prev === 'alfalfa_1to2' || prev === 'alfalfa_lt1';
+  }
+  function isAlfalfa2plus(prev) {
+    return String(prev || '').indexOf('alfalfa_2nd') === 0;
+  }
+  function isAlfalfaPrev(prev) { return isAlfalfa1yr(prev) || isAlfalfa2plus(prev) || String(prev || '').indexOf('alfalfa') === 0; }
+
+  function legumeCreditMN(inp) {
+    const prev = inp.soilPrev;
+    if (prev === 'soybean' || isAlfalfaPrev(prev)) return { n: 0, note: 'Soybean and alfalfa credits are not stacked inside the cap (#13).' };
+    if (prev === 'edible_bean') return { n: 20, note: 'Edible bean 20 lb inside the cap.' };
+    if (prev === 'field_pea') return { n: 20, note: 'Field pea 20 lb inside the cap.' };
+    if (prev === 'red_clover_2yr') return { n: 35, note: 'Red clover (2-yr) 35 lb inside the cap.' };
+    if (prev === 'mn_group1_forage') return { n: 75, note: 'MN Group 1 forage 75 lb inside the cap.' };
+    return { n: 0, note: null };
+  }
+
+  function mnCap(inp) {
+    const crop = inp.soilCrop, prev = inp.soilPrev, prev2 = inp.soilPrev2, y = num(inp.soilYieldHist);
+    const flags = [], pending = [];
+    if (crop === 'soybean' || crop === 'alfalfa' || crop === 'legume_forage') {
+      return { type: 'legume', cap: null, flags: ['UMN: no N cap on legume crops; apply manure on a P basis (UMN-Rates-2026 PDF p.5).'], pending: pending };
+    }
+    if (crop !== 'corn' && crop !== 'silage') {
+      return { type: 'guideline', cap: null, flags: ['For this non-legume crop, the UMN N guideline is the maximum PAN (UMN-Rates-2026 PDF p.5).'], pending: pending };
+    }
+    if (isAlfalfa1yr(prev)) return { type: 'fixed', cap: 80, cor7: 80, flags: ['UMN-Rates-2026 p.4: crop before = alfalfa, 1-yr stand — max PAN 80.'], pending: pending };
+    if (isAlfalfa2plus(prev)) return { type: 'fixed', cap: 40, cor7: 40, flags: ['UMN-Rates-2026 p.4: crop before = alfalfa, 2+ yr stand — max PAN 40.'], pending: pending };
+    if (prev === 'corn' && isAlfalfa1yr(prev2)) return { type: 'fixed', cap: 120, cor7: 120, flags: ['UMN-Rates-2026 p.4: corn, alfalfa 1-yr stand 2 yr before — max PAN 120.'], pending: pending };
+    if (prev === 'corn' && isAlfalfa2plus(prev2)) return { type: 'fixed', cap: 80, cor7: 80, flags: ['UMN-Rates-2026 p.4: corn, alfalfa 2+ yr stand 2 yr before — max PAN 80.'], pending: pending };
+    const irrigatedSandy = (inp.soilIrrigated === 'yes' || inp.soilIrrigated === true) && ['sand', 'loamy_sand'].includes(inp.soilTexture);
+    if (irrigatedSandy) {
+      const cap = prev === 'soybean' ? 205 : 235;
+      flags.push('UMN-Rates-2026 p.4: irrigated corn on sandy soils — max PAN ' + cap + '.' + (prev === 'soybean' ? '' : ' (other previous crops).'));
+      flags.push('Note: UMN suggests a lower manure rate (80% of the listed N, or a P rate) and the rest as fertilizer; the cap math is unchanged.');
+      return { type: 'fixed', cap: cap, cor7: null, flags: flags, pending: pending };
+    }
+    if (y == null) return { error: 'Enter 5-yr historical corn yield (or the county 5-yr average) for the UMN PAN cap (UMN-Rates-2026 PDF p.2).' };
+    const bu = crop === 'silage' ? y * 7.5 : y;
+    if (crop === 'silage') flags.push('Silage historical yield converted at 7.5 bu per ton at 65% moisture (UMN-Rates-2026 PDF p.2).');
+    if (prev === 'soybean') return { type: 'yield', cap: 0.7 * bu, cor7: 150, flags: flags.concat(['UMN-Rates-2026: non-irrigated grain corn after soybean — 0.7 × 5-yr yield. Soybean credit is not stacked (#13).']), pending: pending };
+    if (prev === 'corn') return { type: 'yield', cap: 0.9 * bu, cor7: 195, flags: flags.concat(['UMN-Rates-2026: non-irrigated grain corn after corn — 0.9 × 5-yr yield.']), pending: pending };
+    pending.push('N4');
+    flags.push('Cole approved Nov 27 (N4): previous crop is not corn, soybean, or alfalfa — UMN factor UNVERIFIED. Headline cap is 0.9 × yield; also showing the 0.7–0.9 range.');
+    return { type: 'yield', cap: 0.9 * bu, capAlt: 0.7 * bu, cor7: null, flags: flags, pending: pending };
+  }
+
+  function manureCredit(inp, state) {
+    const reviewFlag = 'Item 17: manure credit approved Nov 27 (year-one credit; year-2 = 0 per N5).';
+    if (inp.soilManureApplied !== 'yes') {
+      return { n: 0, p: 0, k: 0, flags: [reviewFlag, 'No manure applied — no manure credit.'], applied: false, reviewBuild: true };
+    }
+    const on = inp.soilManureOn === true || inp.soilManureOn === 'yes' || inp.soilManureOn === 'on';
+    if (!on) {
+      return { n: 0, p: 0, k: 0, flags: [reviewFlag, 'Manure applied — credit excluded by user.'], applied: false, reviewBuild: true, excluded: true };
+    }
+    const flags = [reviewFlag];
+    const pending = [];
+    flags.push('N from irrigation water is not counted (no input in this build) — UNVERIFIED / not implemented.');
+    if (num(inp.soilManureNH4) != null) {
+      flags.push('Ammonium-N (NH4) is collected but not used in the credit (no NDSU/UMN organic-N-only factor when manure went on before sampling — UNVERIFIED).');
     } else {
-      const pan = num(inp.soilManurePAN);
-      if (pan == null) flags.push('UNVERIFIED: UMN first-year PAN factors by species/method were not transcribed. PAN is blank — no MN manure N credit (Sam §8.2 / §12).');
-      else n = rate * pan;
-      if (p2 != null) p = 0.8 * rate * p2;
-      if (k2 != null) k = 0.9 * rate * k2;
-      const yhist = num(inp.soilYieldHist);
-      const crop = inp.soilCrop;
-      if ((crop === 'corn' || crop === 'silage' || crop === 'sweet_corn') && yhist != null) {
-        const afterSoy = isSoybeanPrev(inp.soilPrev);
-        const bu = crop === 'silage' ? yhist * 7.5 : yhist;
-        const cap2026 = Math.round(bu * (afterSoy ? 0.7 : 0.9));
-        const circ = afterSoy ? 150 : 195;
-        flags.push('Approved Nov 27 (item 13, Adam’s pick): 2026 UMN manure PAN cap is 5-yr yield × ' + (afterSoy ? '0.7' : '0.9') + ' = ' + cap2026 + ' lb N. 2025 corn circular cross-check is ' + circ + ' lb.');
+      flags.push('Ammonium-N (NH4), if entered, is not used in the credit (no NDSU/UMN organic-N-only factor — UNVERIFIED).');
+    }
+    const yrs = num(inp.soilManureYearsAgo);
+    if (yrs != null && yrs >= 1) {
+      pending.push('N5');
+      flags.push('Cole approved Nov 27 (N5): second-year manure credit is not included in this update (credit 0). MN has sourced year-2 factors (0.15–0.25); ND has only NM1259’s beef-broadcast 25%. Leaving year-2 at 0 gives a higher fertilizer N than UMN would on a field manured last year.');
+      return { n: 0, p: 0, k: 0, flags: flags, applied: true, reviewBuild: true, pending: pending, year2: true };
+    }
+    const form = inp.soilManureForm, unit = inp.soilManureUnit;
+    if (form === 'liquid' && unit && unit !== '1000gal') flags.push('Liquid manure should be in lb per 1,000 gal (rate in thousand gal/a).');
+    if ((form === 'solid' || form === 'compost') && unit && unit !== 'ton') flags.push('Solid and compost manure should be in lb per ton (rate in ton/a).');
+    if ((inp.soilManureMethod === 'inj_knife' || inp.soilManureMethod === 'inj_sweep') && form && form !== 'liquid') {
+      return { n: 0, p: 0, k: 0, flags: flags.concat(['Injection requires liquid manure.']), applied: false, reviewBuild: true, error: true };
+    }
+    const rate = num(inp.soilManureRate);
+    if (rate == null) return { n: 0, p: 0, k: 0, flags: flags.concat(['Enter a manure rate.']), applied: false, reviewBuild: true, error: true };
+
+    const timing = manureTiming(inp);
+    const isMNcorn = state === 'mn' && (inp.soilCrop === 'corn' || inp.soilCrop === 'silage');
+    const source = inp.soilManureSource || 'lab';
+    let book = null;
+    if (source === 'book') {
+      const bk = bookKey(state, inp.soilManureSpecies, form);
+      book = BOOK[bk];
+      if (!book) {
+        return { n: 0, p: 0, k: 0, flags: flags.concat(['No book value for this species/form (compost, other, solid swine, and liquid poultry require an analysis). No credit.']), applied: false, reviewBuild: true, error: true };
       }
+      flags.push('Conditional on manure analysis — book-value estimate, not a recommendation. Test the manure (NM1259; UMN Manure characteristics). Source: ' + book.src + (state === 'nd' && bk !== 'nd_beef_solid' ? ' (MN lab data).' : ''));
     }
-    if (inp.soilManureTiming === 'before_soil_sample') {
-      flags.push('Approved Nov 27 (item 12, Adam’s pick): manure went on before the soil sample — no manure N credit on top of the soil nitrate test (possible double credit).');
-      n = 0;
-    } else if (isBlank(inp.soilManureTiming)) {
-      flags.push('Approved Nov 27 (item 12, Adam’s pick): manure timing vs the soil sample is unknown — showing both outcomes. Primary N uses no manure N credit (no stacking). Alternate credit would be ' + Math.round(n) + ' lb N.');
-      n = 0;
+
+    function oneRun(Nasis, Pasis, Kasis, label) {
+      const asisFlags = [];
+      let fx, creditN = 0, crossPAN = null;
+      if (state === 'nd') {
+        fx = factorND(inp);
+        fx.flags.forEach(function (f) { asisFlags.push(f); });
+        if (Nasis == null) return { error: 'ND manure N needs total manure N (lb/unit).' };
+        creditN = fx.f * rate * Nasis; creditN = Math.round(creditN);
+      } else {
+        fx = factorMN(inp);
+        if (fx.error) return { error: fx.error };
+        (fx.flags || []).forEach(function (f) { asisFlags.push(f); });
+        if (fx.usePAN) {
+          const pan = num(inp.soilManurePAN);
+          if (pan != null) {
+            creditN = Math.round(rate * pan);
+            asisFlags.push('Lab PAN used (UMN gives no availability factor for this species).');
+          } else {
+            creditN = 0;
+            asisFlags.push('UMN gives no availability factor for this species and no lab PAN — no credit.');
+          }
+        } else {
+          if (Nasis == null) return { error: 'MN manure PAN needs total manure N (lb/unit).' };
+          creditN = Math.round(fx.f * rate * Nasis);
+          if (num(inp.soilManurePAN) != null) crossPAN = Math.round(rate * num(inp.soilManurePAN));
+        }
+      }
+      const pAvail = (Pasis != null) ? Math.round(PAP * rate * Pasis) : null;
+      const kAvail = (Kasis != null) ? Math.round(PAK * rate * Kasis) : null;
+      return { label: label, credit: creditN, fx: fx, pAvail: pAvail, kAvail: kAvail, flags: asisFlags, crossPAN: crossPAN, Nasis: Nasis };
     }
-    return { n: n, p: p, k: k, flags: flags, applied: true };
+
+    let runs;
+    if (book) {
+      const lo = manureAsIs(inp, book.N.lo, book.P.lo, book.K.lo);
+      const typ = manureAsIs(inp, book.N.typ, book.P.typ, book.K.typ);
+      const hi = manureAsIs(inp, book.N.hi, book.P.hi, book.K.hi);
+      if (lo.error) return { n: 0, p: 0, k: 0, flags: flags.concat([lo.error]), applied: false, reviewBuild: true, error: true };
+      runs = [oneRun(lo.N, lo.P, lo.K, 'lo'), oneRun(typ.N, typ.P, typ.K, 'typ'), oneRun(hi.N, hi.P, hi.K, 'hi')];
+    } else {
+      const asis = manureAsIs(inp);
+      if (asis.error) return { n: 0, p: 0, k: 0, flags: flags.concat([asis.error]), applied: false, reviewBuild: true, error: true };
+      flags.push.apply(flags, asis.flags || []);
+      runs = [oneRun(asis.N, asis.P, asis.K, 'lab')];
+    }
+    if (runs.some(function (r) { return r.error; })) {
+      return { n: 0, p: 0, k: 0, flags: flags.concat(runs.filter(function (r) { return r.error; }).map(function (r) { return r.error; })), applied: false, reviewBuild: true, error: true };
+    }
+    runs.forEach(function (r) { flags.push.apply(flags, r.flags); if (r.fx && r.fx.pending) pending.push.apply(pending, r.fx.pending); });
+
+    // Primary credit before #12 / cap
+    const typRun = runs.filter(function (r) { return r.label === 'typ' || r.label === 'lab'; })[0] || runs[0];
+
+    // #12 timing
+    let creditPrimary = typRun.credit, altCredit = null;
+    const keepCreditOnMNCorn = isMNcorn;
+    if (isMNcorn) {
+      pending.push('N2');
+      flags.push('Cole approved Nov 27 (N2): UMN says drop the PPNT after manure, not the manure credit, and the manure cap path never uses soil nitrate. MN corn keeps the manure PAN credit regardless of timing.');
+      if (timing === 'before') flags.push('PPNT not valid after manure (UMN-Corn-2025 p. COR-5). Any PPNT entry is ignored. The cap path has no soil-nitrate term, so the manure credit stays (Cole #12 is satisfied by construction).');
+    } else if (timing === 'before') {
+      altCredit = typRun.credit;
+      creditPrimary = 0;
+      flags.push('Manure went on before the soil sample — the nitrate test already reflects part of it; no manure N credit on top of the soil test (Cole #12). Alternate: credit would have been ' + Math.round(altCredit) + ' lb N/a.');
+    } else if (timing === 'unknown') {
+      altCredit = typRun.credit;
+      creditPrimary = 0;
+      flags.push('Timing vs soil sample unknown — showing both (Cole #12). Primary N uses no manure N credit. Alternate credit would be ' + Math.round(altCredit) + ' lb N/a.');
+    }
+
+    const typP = typRun.pAvail, typK = typRun.kAvail;
+    const out = {
+      n: creditPrimary,
+      fullCredit: typRun.credit,
+      alt: altCredit,
+      p: typP == null ? 0 : typP,
+      k: typK == null ? 0 : typK,
+      pAvail: typP,
+      kAvail: typK,
+      flags: flags,
+      applied: true,
+      reviewBuild: true,
+      pending: pending.filter(function (v, i, a) { return a.indexOf(v) === i; }),
+      timing: timing,
+      factor: typRun.fx,
+      source: typRun.fx && typRun.fx.src,
+      runs: runs,
+      book: !!book,
+      isMNcorn: isMNcorn,
+      useMnCap: isMNcorn,
+      rate: rate,
+      unit: unit || (form === 'liquid' ? '1000gal' : 'ton'),
+      acres: num(inp.soilManureAcres),
+      crossPAN: typRun.crossPAN
+    };
+    if (book) {
+      out.creditRange = [runs[0].credit, runs[2].credit];
+      out.pRange = [runs[0].pAvail, runs[2].pAvail];
+      out.kRange = [runs[0].kAvail, runs[2].kAvail];
+    }
+    return out;
+  }
+
+  function applyManureN(inp, n0, manure, nit) {
+    if (!manure || !manure.applied) return n0;
+    const state = inp.soilState;
+    const flags = [];
+    const links = n0.links;
+    const rate = manure.rate || 0;
+
+    function springFloor(fert) {
+      if (state === 'nd' && inp.soilManureSeason === 'spring' && SHORT_SEASON.indexOf(inp.soilCrop) >= 0) {
+        const floored = Math.max(fert, 20);
+        const msg = 'ND spring manure on a short-season high-N crop (NM1629 p.2): display 20–40 lb N/a at planting; fertilizer N is floored at 20 lb (barley and oat included as “other short-season” — UNVERIFIED list).';
+        if (flags.indexOf(msg) < 0) flags.push(msg);
+        return floored;
+      }
+      return fert;
+    }
+
+    // MN corn / silage: PAN cap path replaces MRTN
+    if (manure.useMnCap) {
+      const c = mnCap(inp);
+      const flags = [];
+      flags.push('Manure is applied, so the MRTN method is not applicable; the UMN PAN cap is used (UMN-Rates-2026 PDF p.4).');
+      flags.push('N from irrigation water is not counted (no input in this build).');
+      if (c.flags) flags.push.apply(flags, c.flags);
+      if (c.error) return { ok: false, flags: flags.concat([c.error]), links: links, manureApplied: true };
+      if (c.type === 'legume') {
+        return Object.assign({}, n0, { flags: flags, manureApplied: true });
+      }
+      const pending = (manure.pending || []).concat(c.pending || []);
+      const typCredit = (manure.timing === 'before' || manure.timing === 'unknown') && !manure.isMNcorn ? 0 : manure.fullCredit;
+      // MN corn always keeps credit (N2)
+      const credit = manure.fullCredit;
+      const leg = legumeCreditMN(inp);
+      if (leg.note) flags.push(leg.note);
+      const starter = num(inp.soilNInBlend) || 0;
+      if (num(inp.soilNInBlend) == null) flags.push('Starter / planned fertilizer N inside the cap is blank — treated as 0.');
+      const inside = credit + (leg.n || 0) + starter;
+      if (c.type === 'guideline') {
+        // use existing UMN guideline as the max, subtract manure PAN
+        const base = n0.n;
+        if (base == null && n0.range) {
+          return Object.assign({}, n0, { flags: flags, manureApplied: true });
+        }
+        const fert = springFloor(Math.max(0, Math.round((base || 0) - credit)));
+        const excess = Math.max(0, credit - (base || 0));
+        if (excess > 0) flags.push('Manure PAN exceeds the UMN guideline by ' + Math.round(excess) + ' lb/a.');
+        return Object.assign({}, n0, { n: fert, flags: flags, manureApplied: true, manureCredit: credit, excess: excess });
+      }
+      const cap = c.cap;
+      let fert = Math.max(0, cap - inside);
+      const excess = Math.max(0, inside - cap);
+      if (c.cor7 != null) flags.push('2025 circular (COR-7) cross-check: ' + c.cor7 + ' lb PAN.');
+      if (excess > 0) {
+        flags.push('Manure PAN exceeds the UMN maximum by ' + Math.round(excess) + ' lb/a.');
+        const totN = manure.runs && manure.runs[0] && manure.runs[0].Nasis;
+        const f = manure.factor && manure.factor.f;
+        if (f && totN) flags.push('A rate that would just meet the cap is ' + (cap / (f * totN)).toFixed(1) + ' thousand gal or tons per acre (same units as entered).');
+      }
+      // N3: west fall PPNT + manure after sample
+      const after = manure.timing === 'after';
+      const westPPNT = inp.soilAreaMN === 'ppnt_fall_west' || (mnCountyInfo(inp.soilCountyMN) && mnCountyInfo(inp.soilCountyMN).ppntFall);
+      if (after && westPPNT && nit && nit.n024 != null) {
+        pending.push('N3');
+        const alt = Math.max(0, cap - 0.60 * nit.n024 - (leg.n || 0) - starter);
+        flags.push('Cole approved Nov 27 (N3): west MN fall-PPNT field with manure applied after the sample — the cap path has no soil-nitrate term (no 0.60 × STN subtraction). Alternate: cap − 0.60 × STN would be ' + Math.round(alt) + ' lb N/a.');
+      }
+      if (inp.soilManureSeason === 'fall' && ['sand', 'loamy_sand'].includes(inp.soilTexture)) {
+        flags.push('UMN: we do not recommend fall manure application on sandy soils (UMN-Rates-2026 PDF p.4).');
+      }
+      const out = {
+        ok: true,
+        n: Math.round(fert),
+        flags: flags,
+        links: links,
+        manureApplied: true,
+        manureCredit: credit,
+        cap: cap,
+        capAlt: c.capAlt,
+        cor7: c.cor7,
+        excess: excess,
+        inside: inside,
+        table: 'UMN PAN cap (item 13 / Rates-2026)'
+      };
+      if (c.capAlt != null) {
+        const insideAlt = credit + (leg.n || 0) + starter;
+        const fertLo = Math.max(0, Math.round(c.capAlt - insideAlt));
+        const fertHi = Math.max(0, Math.round(c.cap - insideAlt));
+        if (fertLo !== fertHi) out.range = [Math.min(fertLo, fertHi), Math.max(fertLo, fertHi)];
+        out.n = fertHi;
+        out.typical = fertHi;
+      }
+      manure.pending = pending.filter(function (v, i, a) { return a.indexOf(v) === i; });
+      return out;
+    }
+
+    // Standard path: subtract credit from existing N result (ND, MN non-corn, etc.)
+    const credits = manure.book ? manure.runs.map(function (r) {
+      const used = (manure.timing === 'after') ? r.credit : 0;
+      return used;
+    }) : [(manure.timing === 'after') ? manure.fullCredit : 0];
+    // when timing after, use full credits; when before/unknown primary is 0 (already in manure.n)
+    const primaryCredit = manure.n; // already 0 if before/unknown (non-MN-corn)
+
+    if (manure.book && n0.n != null && manure.timing === 'after') {
+      const ferts = manure.runs.map(function (r) { return springFloor(Math.max(0, (n0.n + (/* n0 already has no manure */ 0)) - r.credit)); });
+      // runs are lo, typ, hi of book N → fertilizer is hi, typ, lo
+      const lo = Math.min.apply(null, ferts), hi = Math.max.apply(null, ferts);
+      const typ = ferts[1];
+      const excessHi = Math.max(0, manure.runs[2].credit - n0.n);
+      if (n0.n - manure.runs[2].credit < 0) flags.push('Manure N exceeds the NDSU N need by ' + Math.round(manure.runs[2].credit - n0.n) + ' lb N/a at the high book value (information).');
+      flags.push('Book-value fertilizer N is a range (high book N gives the low fertilizer N). Typical is shown beside the range.');
+      const typR = Math.round(typ), loR = Math.round(lo), hiR = Math.round(hi);
+      return Object.assign({}, n0, { n: typR, range: [loR, hiR], typical: typR, flags: (n0.flags || []).concat(flags), manureApplied: true, manureCredit: Math.round(manure.runs[1].credit) });
+    }
+
+    if (n0.n == null) {
+      // keep existing range result; note the credit
+      flags.push('Manure year-one credit would be ' + Math.round(manure.fullCredit) + ' lb N/a' + (primaryCredit === 0 && manure.fullCredit ? ' (not subtracted on the primary result because of timing).' : '.'));
+      return Object.assign({}, n0, { flags: (n0.flags || []).concat(flags), manureApplied: true });
+    }
+    const need = n0.n;
+    const raw = need - primaryCredit;
+    if (raw < 0) flags.push('Manure N exceeds the NDSU N need by ' + Math.round(-raw) + ' lb N/a (information).');
+    const fert = springFloor(Math.max(0, raw));
+    return Object.assign({}, n0, { n: Math.round(fert), flags: (n0.flags || []).concat(flags), manureApplied: true, manureCredit: Math.round(primaryCredit), nBeforeManure: need });
+  }
+
+  function manurePKNotes(inp, manure, p, k) {
+    if (!manure || !manure.applied) return manure;
+    const flags = manure.flags || [];
+    const recP = p && p.ok ? (p.p != null ? p.p : null) : null;
+    const recK = k && k.ok ? (k.k != null ? k.k : null) : null;
+    manure.recP = recP;
+    manure.recK = recK;
+    if (manure.pAvail != null && recP != null) {
+      manure.pRemain = Math.max(0, recP - manure.pAvail);
+      manure.pSurplus = Math.max(0, manure.pAvail - recP);
+    }
+    if (manure.kAvail != null && recK != null) {
+      manure.kRemain = Math.max(0, recK - manure.kAvail);
+      manure.kSurplus = Math.max(0, manure.kAvail - recK);
+    }
+    if (inp.soilState === 'mn') {
+      const bray = num(inp.soilBrayP), olsen = num(inp.soilOlsenP);
+      if ((bray != null && bray > 21) || (olsen != null && olsen > 16)) flags.push('UMN: soil P above 21 ppm Bray-P or 16 ppm Olsen-P — not likely to see a yield benefit from manure P (UMN-Rates-2026 PDF p.5).');
+      if ((bray != null && bray > 50) || (olsen != null && olsen > 30)) flags.push('UMN: soil P above 50 ppm Bray-P or 30 ppm Olsen-P — UMN does not recommend applying manure (UMN-Rates-2026 PDF p.5).');
+    }
+    const cap = num(inp.soilPermitPCap);
+    if (inp.soilState === 'nd' && cap != null) {
+      const ppm = num(inp.soilOlsenP) != null ? num(inp.soilOlsenP) : num(inp.soilBrayP);
+      if (ppm != null && ppm > cap) flags.push('Entered permit soil-P cap is ' + cap + ' ppm; the soil test is ' + ppm + ' ppm.');
+    }
+    if (manure.acres) {
+      const fertN = null; // filled by caller if needed
+      manure.fieldTotals = {
+        acres: manure.acres,
+        creditN: manure.n * manure.acres,
+        manureAmount: manure.rate * manure.acres,
+        unit: manure.unit
+      };
+    }
+    manure.flags = flags;
+    return manure;
   }
 
 
@@ -32517,10 +33086,11 @@
 
   function compute(inp) {
     const notes = yearLabels(inp);
-    notes.push('Internal DFC staff use only. Based on NDSU/UMN guidance; see linked official calculators. Cole approved items 1–15 and 18–21 (including SI 3.5 as low) at 10:11 AM CT Nov 27, 2026, and #16, #17, #22, #23, and #24 at 10:25 AM CT. Manure fields are shown; no manure credit is applied.');
+    notes.push('Internal DFC staff use only. Based on NDSU/UMN guidance; see linked official calculators. Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final; logic 2026-11-27.8). Second-year credit is 0 (N5).');
     const nit = nitrateLb(inp);
     const manure = manureCredit(inp, inp.soilState);
-    const n = computeN(inp, nit, manure);
+    const n0 = computeN(inp, nit, { n: 0, applied: false, flags: [] });
+    const n = applyManureN(inp, n0, manure, nit);
     const pPick = pickP(inp);
     const p = computeP(inp, pPick);
     const kGate = kMethodGate(inp);
@@ -32533,18 +33103,20 @@
     if (cl && cl.k2oCredit && k && k.ok) {
       k.flags = (k.flags || []).concat(['If the wheat/durum Cl rate is supplied as KCl (Cl ÷ 0.47), credit ' + cl.k2oCredit.lo + '–' + cl.k2oCredit.hi + ' lb K₂O against this K recommendation (approved Nov 27, item 18). The primary K number is not auto-reduced.']);
     }
+    manurePKNotes(inp, manure, p, k);
+    if (manure && manure.fieldTotals && n && n.n != null) manure.fieldTotals.fertN = n.n * manure.acres;
     const zn = computeZinc(inp);
     const b = computeBoron(inp);
     const ec = lime.ec || ecFlag(inp);
     const micros = { zn: zn, b: b, flags: ['Cu, Mn, and Fe stay out of the default engine (Adam §4 / §5.5).'] };
-    return { ok: true, version: (T && T.version) || '2026-11-27.6', sourceEdition: T && T.SOURCE_EDITION, calculatorEdition: T && T.CALCULATOR_EDITION, notes: notes, nit: nit, manure: manure, n: n, p: p, k: k, s: s, lime: lime, cl: cl, zn: zn, b: b, ec: ec, micros: micros, pPick: pPick };
+    return { ok: true, version: (T && T.version) || '2026-11-27.8', sourceEdition: T && T.SOURCE_EDITION, calculatorEdition: T && T.CALCULATOR_EDITION, notes: notes, nit: nit, manure: manure, n: n, p: p, k: k, s: s, lime: lime, cl: cl, zn: zn, b: b, ec: ec, micros: micros, pPick: pPick };
   }
 
   const api = {
     compute: compute, lookupNTable: lookupNTable, ppmToLb: ppmToLb, nitrateLb: nitrateLb,
     ndPrevCredit: ndPrevCredit, ndCornTables: ndCornTables, pickP: pickP, ndCornK: ndCornK,
     sulfurRate: sulfurRate, computeLime: computeLime, computeN: computeN, computeP: computeP,
-    computeK: computeK, computeZinc: computeZinc, computeChloride: computeChloride, tillageInfo: tillageInfo, resolveWheatRegion: resolveWheatRegion, mnCountyInfo: mnCountyInfo, cropGroupMN: cropGroupMN, LINKS: LINKS, T: T
+    computeK: computeK, computeZinc: computeZinc, computeChloride: computeChloride, tillageInfo: tillageInfo, resolveWheatRegion: resolveWheatRegion, mnCountyInfo: mnCountyInfo, cropGroupMN: cropGroupMN, manureCredit: manureCredit, manureTiming: manureTiming, LINKS: LINKS, T: T
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DFCSoilRates = api;
@@ -32552,8 +33124,8 @@
 
   </script>
   <script>
-/* inlined soil-ui.js */
-/* DFC soil-test UI — review copy only. 2026-11-27 */
+/* inlined soil-ui.js — 2026-11-27.8 */
+/* DFC soil-test UI — 2026-11-27.8 (year-one manure credit approved Nov 27) */
 (function (root) {
   'use strict';
 
@@ -32634,6 +33206,31 @@
     15: {
       soilState: 'mn', soilCrop: 'soybean', soilLimeAreaMN: 'area1',
       soilPH: 6.2, soilBufPH: 6.6, soilBufMethod: 'sikora', soilManureOn: false
+    },
+    16: {
+      soilState: 'nd', soilRegionND: 'east', soilNoTillYears: 8, soilCrop: 'corn', soilPrev: 'soybean',
+      soilNUnits: 'lb_a', soilN06: 15, soilN624: 15, soilOlsenP: 9, soilK: 160, soilPH: 7,
+      soilCropPrice: 4, soilNCost: 0.60, soilPMethod: 'olsen', soilKMethod: 'nh4oac',
+      soilManureApplied: 'yes', soilManureOn: true, soilManureSpecies: 'beef', soilManureForm: 'liquid',
+      soilManureSource: 'lab', soilManureUnit: '1000gal', soilManureRate: 4, soilManureTotN: 30, soilManureNH4: 15,
+      soilManureP2O5: 18, soilManureK2O: 25, soilManureMethod: 'inj_knife', soilManureSeason: 'fall',
+      soilManureDate: '2026-10-20', soilSampleDate: '2026-10-05', soilManureYearsAgo: 0, soilManureAcres: 160
+    },
+    17: {
+      soilState: 'nd', soilRegionND: 'east', soilNoTillYears: 0, soilCrop: 'barley', soilPrev: 'none',
+      soilNUnits: 'lb_a', soilN06: 20, soilN624: 20, soilOlsenP: 12, soilK: 180, soilPH: 7, soilPMethod: 'olsen',
+      soilKMethod: 'nh4oac',
+      soilManureApplied: 'yes', soilManureOn: true, soilManureSpecies: 'beef', soilManureForm: 'solid',
+      soilManureSource: 'book', soilManureUnit: 'ton', soilManureRate: 15, soilManureMethod: 'surface',
+      soilManureSeason: 'spring', soilManureDate: '2027-04-10', soilSampleDate: '2026-10-10', soilManureYearsAgo: 0
+    },
+    18: {
+      soilState: 'mn', soilCrop: 'corn', soilPrev: 'corn', soilTexture: 'finer', soilYieldHist: 200,
+      soilBrayP: 25, soilPH: 6.5, soilCropPrice: 4, soilNCost: 0.50, soilPMethod: 'bray',
+      soilManureApplied: 'yes', soilManureOn: true, soilManureSpecies: 'swine', soilManureForm: 'liquid',
+      soilManureSource: 'lab', soilManureUnit: '1000gal', soilManureRate: 6, soilManureTotN: 50, soilManureNH4: 32,
+      soilManureP2O5: 25, soilManureK2O: 30, soilManureMethod: 'inj_sweep', soilManureSeason: 'fall',
+      soilManureDate: '2026-10-25', soilSampleDate: '2027-05-15', soilManureYearsAgo: 0
     }
   };
 
@@ -32712,7 +33309,7 @@
     let nBody;
     if (!n.ok && n.reason) nBody = escapeHtml(n.reason);
     else if (n.range && n.n == null) nBody = fmtRange(n.range, 'lb N/acre');
-    else if (n.range) nBody = fmtRange(n.range, 'lb N/acre') + ' <span class="text-sm font-normal text-gray-500">(mid ' + n.n + ')</span>';
+    else if (n.range) nBody = fmtRange(n.range, 'lb N/acre') + ' <span class="text-sm font-normal text-gray-500">(' + (n.typical != null ? 'typical ' + n.typical : 'mid ' + n.n) + ')</span>';
     else nBody = (n.n == null ? '—' : n.n + ' lb N/acre');
     if (n.acceptable && !n.range) nBody += ' <span class="text-sm font-normal text-gray-500">acceptable ' + fmtRange(n.acceptable) + '</span>';
     if (n.table) nBody += ' <span class="text-xs font-normal text-gray-500">(' + escapeHtml(n.table) + (n.cell || '') + ')</span>';
@@ -32792,11 +33389,35 @@
       html += nutCard('Salinity / EC', escapeHtml(ec.flag || 'See flags'), ec.flags, 'bg-amber-50 dark:bg-amber-900/10');
     }
     const man = out.manure || {};
-    if (man.flags && man.flags.length) {
-      html += nutCard('Manure', man.applied ? ('N ' + man.n + ', P₂O₅ ' + man.p + ', K₂O ' + man.k + ' lb/acre') : 'Credits not applied', man.flags);
+    const reviewBadge = ' <span class="inline-block ml-1 px-2 py-0.5 text-xs font-semibold rounded bg-green-100 text-green-800">#17 manure credit approved Nov 27</span>';
+    let manBody;
+    if (man.error) manBody = escapeHtml(man.error) + reviewBadge;
+    else if (!man.applied) manBody = 'Credits not applied' + reviewBadge;
+    else if (man.book && man.runs && man.runs.length >= 3) {
+      manBody = 'Book-value N credit ' + man.runs[0].credit + '–' + man.runs[2].credit + ' lb/acre (typical ' + man.runs[1].credit + ')' + reviewBadge;
+    } else {
+      manBody = 'Year-one N credit ' + (man.n == null ? '—' : man.n) + ' lb/acre' + reviewBadge;
     }
+    if (man.applied && (man.pAvail != null || man.kAvail != null)) {
+      manBody += '<div class="mt-1 text-sm font-normal">Plant-available manure P₂O₅ ' + (man.pAvail == null ? '—' : man.pAvail) + ' and K₂O ' + (man.kAvail == null ? '—' : man.kAvail) + ' lb/acre (information; headline P and K stay the soil-test recs).</div>';
+    }
+    if (man.applied && man.pSurplus > 0) manBody += '<div class="mt-1 text-sm font-normal">Manure P exceeds the rec by ' + man.pSurplus + ' lb P₂O₅/acre.</div>';
+    else if (man.applied && man.pRemain > 0) manBody += '<div class="mt-1 text-sm font-normal">P remaining after manure: ' + man.pRemain + ' lb P₂O₅/acre.</div>';
+    if (man.applied && man.kSurplus > 0) manBody += '<div class="mt-1 text-sm font-normal">Manure K exceeds the rec by ' + man.kSurplus + ' lb K₂O/acre.</div>';
+    else if (man.applied && man.kRemain > 0) manBody += '<div class="mt-1 text-sm font-normal">K remaining after manure: ' + man.kRemain + ' lb K₂O/acre.</div>';
+    if (man.fieldTotals && man.fieldTotals.acres) {
+      manBody += '<div class="mt-1 text-sm font-normal">Field (' + man.fieldTotals.acres + ' acres): manure N credit ' + Math.round(man.fieldTotals.creditN) + ' lb total.</div>';
+    }
+    html += nutCard('Manure', manBody, man.flags, (man.applied || man.error) ? 'bg-amber-50 dark:bg-amber-900/10' : '');
 
     box.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + html + '</div>';
+  }
+
+  function onManureAppliedChange() {
+    const applied = document.getElementById('soilManureApplied');
+    const on = document.getElementById('soilManureOn');
+    if (applied && on && applied.value === 'yes') on.checked = true;
+    return calcSoilRates();
   }
 
   function calcSoilRates() {
@@ -32815,6 +33436,7 @@
   }
 
   root.calcSoilRates = calcSoilRates;
+  root.onManureAppliedChange = onManureAppliedChange;
   root.loadSoilExample = loadSoilExample;
   root.DFCSoilUI = { EXAMPLES: EXAMPLES, readSoilForm: readSoilForm, fillSoilForm: fillSoilForm, calcSoilRates: calcSoilRates };
 })(typeof window !== 'undefined' ? window : global);
