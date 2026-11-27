@@ -1637,7 +1637,7 @@
     var ACRE_PRODUCTS = [];
 
     function escapeHtml(s) {
-      return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'"');
+      return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,('&'+'quot;'));
     }
 
     function renderCatalogTables() {
@@ -2560,7 +2560,7 @@
       }).join('');
     }
     function escapeHtml(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'"');
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,('&'+'quot;'));
     }
     function updateWatchBadge() {
       const n = getWatchList().length;
@@ -2707,7 +2707,7 @@
         let unit = r.unit || info.unit || 'ton';
         if (!r.unit && info.lbPerGal) unit = productPriceUnit(r.product, info); // prefer gal for gal-priced liquids
         const priceUnit = productPriceUnit(r.product, Object.assign({}, info, { unit: unit }));
-        h += '<tr class="quote-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, '"') + '" data-analysis="' + (r.analysis || '').replace(/"/g, '"') + '" data-unit="' + unit + '" data-list-price="' + (isCall ? '' : String(r.price)) + '">';
+        h += '<tr class="quote-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, ('&'+'quot;')) + '" data-analysis="' + (r.analysis || '').replace(/"/g, ('&'+'quot;')) + '" data-unit="' + unit + '" data-list-price="' + (isCall ? '' : String(r.price)) + '">';
         h += '<td class="py-1.5"><input type="checkbox" class="quote-check rounded border-gray-300 text-dfc-red focus:ring-dfc-red" ' + checked + ' onchange="onQuoteSelectionChange()" /></td>';
         h += '<td class="py-1.5">' + r.product + '</td>';
         h += '<td>' + (r.analysis || '') + '</td>';
@@ -2820,7 +2820,7 @@
         const prev = prevRates[r.product];
         const rateDefault = prev && prev.rate !== '' ? prev.rate : (unit === 'gal' ? 5 : 200);
         const rateUnit = prev && prev.unit ? prev.unit : (unit === 'gal' ? 'gal' : 'lb');
-        return '<tr class="quote-acre-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, '"') + '" data-unit="' + unit + '">' +
+        return '<tr class="quote-acre-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, ('&'+'quot;')) + '" data-unit="' + unit + '">' +
           '<td class="py-1.5">' + r.product + '</td>' +
           '<td class="py-1 text-right"><input type="number" class="q-acre-rate w-24 border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded px-2 py-1 text-sm text-right" value="' + rateDefault + '" min="0" step="1" oninput="recalcQuoteAcre()" /></td>' +
           '<td class="py-1"><select class="q-acre-unit border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded px-2 py-1 text-sm" onchange="recalcQuoteAcre()">' +
@@ -2852,7 +2852,7 @@
         const prev = prevBulk[r.product];
         const unit = prev && prev.unit ? prev.unit : (priceUnit === 'gal' ? 'gal' : 'ton');
         const qty = prev && prev.qty !== '' ? prev.qty : '';
-        return '<tr class="quote-bulk-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, '"') + '">' +
+        return '<tr class="quote-bulk-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, ('&'+'quot;')) + '">' +
           '<td class="py-1.5">' + r.product + '</td>' +
           '<td class="py-1 text-right"><input type="number" class="q-bulk-qty w-24 border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded px-2 py-1 text-sm text-right" value="' + qty + '" min="0" step="0.1" placeholder="0" oninput="recalcQuoteBulk()" /></td>' +
           '<td class="py-1"><select class="q-bulk-unit border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded px-2 py-1 text-sm" onchange="recalcQuoteBulk()">' +
