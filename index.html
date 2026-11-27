@@ -611,7 +611,7 @@
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Smectite:illite (ND K)</label>
             <select id="soilSmectite" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
               <option value="unknown">Not specified</option>
-              <option value="high">High (> 3.5) — 200 ppm critical (corn)</option>
+              <option value="high">High (&gt; 3.5) — 200 ppm critical (corn)</option>
               <option value="low">Low (≤ 3.5) — 150 ppm critical (corn)</option>
             </select>
           </div>
@@ -1396,7 +1396,7 @@
           <div>
             <div class="text-xs font-medium text-gray-500 uppercase mb-2">Include on print / PDF</div>
             <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncProducts" class="rounded border-gray-300 text-dfc-red" checked /> Products & prices</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncProducts" class="rounded border-gray-300 text-dfc-red" checked /> Products &amp; prices</label>
               <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncBulk" class="rounded border-gray-300 text-dfc-red" checked /> Bulk order</label>
               <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncAcre" class="rounded border-gray-300 text-dfc-red" /> $/Acre</label>
               <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncBlend" class="rounded border-gray-300 text-dfc-red" checked /> Blend build</label>
@@ -1637,7 +1637,7 @@
     var ACRE_PRODUCTS = [];
 
     function escapeHtml(s) {
-      return String(s == null ? '' : s).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+      return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'"');
     }
 
     function renderCatalogTables() {
@@ -2560,7 +2560,7 @@
       }).join('');
     }
     function escapeHtml(s) {
-      return String(s || '').replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'"');
     }
     function updateWatchBadge() {
       const n = getWatchList().length;
@@ -3059,7 +3059,7 @@
         if (!rows.length) {
           tableHtml += '<p style="color:#666;font-size:13px">No products selected.</p>';
         } else {
-          tableHtml += '<h2 style="font-size:14px;margin:20px 0 8px;color:#333">Products & prices</h2>';
+          tableHtml += '<h2 style="font-size:14px;margin:20px 0 8px;color:#333">Products &amp; prices</h2>';
           tableHtml += '<table><thead><tr><th>Product</th><th>Analysis</th><th>Price</th></tr></thead><tbody>';
           rows.forEach(r => {
             let pr;
@@ -3172,7 +3172,7 @@
       if (incNotes && notes) {
         tableHtml += '<h2 style="font-size:14px;margin:24px 0 8px;color:#333">Notes</h2>';
         tableHtml += '<p style="white-space:pre-wrap;border:1px solid #e5e5e5;border-radius:8px;padding:12px;background:#fafafa;font-size:13px;">' +
-          notes.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>') + '</p>';
+          notes.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>';
       }
 
       tableHtml += '<p style="font-size:12px;color:#666;margin-top:16px">Prices as quoted. Subject to change. Contact DFC to confirm.</p>';
@@ -3186,7 +3186,7 @@
       if (!body) return null;
       return '<div id="dfcQuotePdfRoot" style="font-family:system-ui,sans-serif;padding:24px;max-width:720px;margin:auto;color:#111">' +
         '<h1 style="color:#C8102E;margin:0 0 4px;font-size:22px">DFC Fertilizer Quote</h1>' +
-        '<p style="margin:0 0 16px"><strong>' + customer.replace(/</g, '<') + '</strong><br>' + String(date).replace(/</g, '<') + '</p>' +
+        '<p style="margin:0 0 16px"><strong>' + customer.replace(/</g, '&lt;') + '</strong><br>' + String(date).replace(/</g, '&lt;') + '</p>' +
         body +
         '<p style="margin-top:32px;font-size:12px;color:#666">Central Dakota Frontier Cooperative · Napoleon, ND · 701-754-2252<br>Prices subject to change. Confirm with your DFC representative.</p>' +
         '</div>';
