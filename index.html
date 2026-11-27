@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- DFC_CATALOG_MARKER 2026-11-27
-     DFC_SOIL 2026-11-27.9
+     DFC_SOIL 2026-11-27.10
      Prices effective Nov 16, 2026. -->
 <html lang="en">
 <head>
@@ -573,7 +573,7 @@
       <div id="tool-soil" class="tool-panel p-5 hidden">
         <div class="rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 p-3 text-sm text-amber-900 dark:text-amber-200 mb-4">
           <p class="font-semibold mb-1">Internal DFC staff use only. Based on NDSU/UMN guidance; see linked official calculators.</p>
-          <p>N and P/K figures are a convenience copy of published NDSU and UMN tables, always with a link to the official calculator. Cole approved internal staff-only use with those links (item 16, Nov 27, 2026, 10:25 AM CT). Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final). Item 17 is manure credit approved Nov 27 (year-one; year-2 = 0 per N5). In-browser PDF lab-report upload (logic 2026-11-27.9) was approved by Cole Nov 27, 2026, 11:36 AM CT. The printed AGVISE layout was checked against one real ticket — confirm every value. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method. Tables: NDSU SF882, Revised Oct 2023; NDSU calculator data Feb 11, 2025.</p>
+          <p>N and P/K figures are a convenience copy of published NDSU and UMN tables, always with a link to the official calculator. Cole approved internal staff-only use with those links (item 16, Nov 27, 2026, 10:25 AM CT). Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final). Item 17 is manure credit approved Nov 27 (year-one; year-2 = 0 per N5). In-browser PDF lab-report upload was approved by Cole Nov 27, 2026, 11:36 AM CT. Missing crop or N prices no longer block the rec (logic 2026-11-27.10; Cole, 11:55 AM CT). The printed AGVISE layout was checked against one real ticket — confirm every value. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method. Tables: NDSU SF882, Revised Oct 2023; NDSU calculator data Feb 11, 2025.</p>
         </div>
         <div class="flex flex-wrap gap-2 mb-4 text-xs">
           <div id="soilPdfPanel" class="mb-4 rounded-lg border border-amber-300 bg-amber-50/70 dark:bg-amber-900/20 dark:border-amber-700 p-4">
@@ -903,22 +903,6 @@
               <option value="">No</option>
               <option value="yes">Yes</option>
             </select>
-          </div>
-        </div>
-
-        <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">Prices (user inputs — not DFC list prices)</h4>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-          <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Crop price ($/bu)</label>
-            <input type="number" id="soilCropPrice" min="0" step="0.01" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">N cost ($/lb N)</label>
-            <input type="number" id="soilNCost" min="0" step="0.01" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">K₂O cost ($/lb)</label>
-            <input type="number" id="soilK2OCost" min="0" step="0.01" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
           </div>
         </div>
 
@@ -1353,6 +1337,25 @@
           </div>
         </div>
 
+        <div id="soilPriceBox" class="rounded-lg border-2 border-red-300 dark:border-red-800 bg-amber-50 dark:bg-amber-900/10 p-3 mb-4">
+          <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-1">Crop and fertilizer prices (optional — not DFC list prices)</h4>
+          <p class="text-xs text-gray-600 dark:text-gray-400 mb-2">Leave these blank to use the university default price ratio (NDSU N calculator defaults for ND; UMN MRTN 0.10 for MN corn). Enter both crop price and N cost to use your prices. The boxes start empty and are never filled from the DFC price list.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1" for="soilCropPrice">Crop price ($/bu)</label>
+              <input type="number" id="soilCropPrice" min="0" step="0.01" placeholder="optional" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1" for="soilNCost">N price ($/lb N)</label>
+              <input type="number" id="soilNCost" min="0" step="0.01" placeholder="optional" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1" for="soilK2OCost">K₂O price ($/lb)</label>
+              <input type="number" id="soilK2OCost" min="0" step="0.01" placeholder="optional" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+            </div>
+          </div>
+        </div>
+
         <div class="mb-4">
           <button type="button" onclick="calcSoilRates()" class="bg-dfc-red hover:bg-dfc-darkred text-white px-4 py-2 rounded-lg text-sm font-medium">Calculate recommendations</button>
         </div>
@@ -1742,6 +1745,7 @@
         <div class="border-l-4 border-dfc-red pl-4">
           <div class="font-semibold">November 27, 2026</div>
           <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
+            <li>• Nov 27, 11:55 AM CT: Cole said he uploaded a report and “the recommendations are stuck because i have no way to enter a corn price,” and approved publishing the fix. Logic 2026-11-27.10 never blocks the rec on a missing price. Empty crop and N price boxes use the university default price ratio (NDSU N calculator: corn $8/bu and $0.60/lb N, ratio 0.075; wheat $11/bu and $0.60/lb N, ratio 0.055; UMN corn MRTN ratio 0.10) and label the result “university default price ratio (x.xx).” When both crop price and N price are entered, the rec uses that ratio and is labeled “your prices.” The boxes start empty, are marked optional, sit above the results, and are never filled with DFC list prices. PDF Apply still calculates the same as manual entry. ND corn K with no K₂O price shows the agronomic range without economics (no published K-calculator default). Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
             <li>• Nov 27, 11:36 AM CT: Cole said “add the sulfur fix and publish,” and answered yes to all on the PDF-upload questions (Q1–Q7; current defaults kept). Logic 2026-11-27.9 adds in-browser PDF lab-report upload (pdf.js 6.5.438, Apache-2.0, same-origin; AGVISE first; Midwest and Ward recognized but not parsed yet). The AGVISE layout was checked against one real ticket — confirm every value. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method. Sulfur has 0–6" and 6–24" inputs (lb/acre) with a 0–24" sum and AGVISE interpretation bars. The S fertilizer rate still comes from the university crop rules; ND rates do not change with the S test (SF882 Table 1 footnote). On MN sandy, low-OM soils a flag is shown only — the lb/acre totals are never converted into UMN ppm classes. 57–60 lb/acre on the 0–24" bar is labeled “between low and medium” (a gap in the bars as relayed; open item). Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
             <li>• Single product catalog; blend tool now uses an equation solver; quotes warn when an analysis is missing and when S is elemental</li>
             <li>• Fixed $/gal and $/acre math; removed the silent 11 lb/gal default</li>
@@ -4089,7 +4093,7 @@
   </script>
 
   <script>
-/* inlined soil-n-tables.js — 2026-11-27.9 */
+/* inlined soil-n-tables.js — 2026-11-27.10 */
 /* DFC soil N tables — versioned convenience copy of published NDSU SF882 tables.
  * SOURCE_EDITION and CALCULATOR_EDITION must stay in this header.
  * These numbers are a convenience copy for on-screen calculation. They are not a
@@ -4102,7 +4106,7 @@
 (function (root) {
   const SOIL_N_TABLES = 
 {
-  "version": "2026-11-27.9",
+  "version": "2026-11-27.10",
   "SOURCE_EDITION": "NDSU SF882, Revised Oct 2023",
   "CALCULATOR_EDITION": "NDSU Four-Crops N calculator, cornData.js last modified Feb 11, 2025",
   "LINKS": {
@@ -31272,7 +31276,7 @@
   ;
 
   SOIL_N_TABLES.MANURE = {
-    edition: '2026-11-27.9',
+    edition: '2026-11-27.10',
     spec: 'manure-credit-spec-sam.md',
     note: 'Year-one N credit factors and book values live in soil-rate-logic.js. N1–N5 and item 17 approved by Cole Nov 27, 2026 (year-one credit; year-2 = 0 per N5).'
   };
@@ -31283,7 +31287,7 @@
 
   </script>
   <script>
-/* inlined soil-rate-logic.js — 2026-11-27.9 */
+/* inlined soil-rate-logic.js — 2026-11-27.10 */
 /* DFC soil-test-to-rate engine — Sam (Soils), Nov 27, 2026.
  * Uses only Sam's tables (soil-logic-sam.md). S rates Sam adopted from
  * Adam §2 / §5.3 are cited as such. Invents no rates.
@@ -31293,7 +31297,7 @@
  * Cole D1: ND corn Zn critical 1 ppm DTPA, 10 lb Zn/ac below it (SF722).
  * Cole D2: ND barley Cl critical 30 lb/ac (0-2 ft, SF723), 10-20 lb Cl below it.
  * Cole approved items 1–15 and 18–21 (including SI 3.5 = low) on Nov 27, 2026, 10:11 AM CT, and at 10:25 AM CT approved as final: #16 internal staff-only with NDSU/UMN links, #22 sugarbeet K 160, #23 RRV shows both, and #24 winter wheat SF882.
- * Cole said “Yes to all” on N1–N5 at 10:49 AM CT Nov 27, 2026. Item 17 is year-one manure credit approved Nov 27 (year-2 = 0 per N5). Cole said “add the sulfur fix and publish” at 11:36 AM CT Nov 27, 2026 (Q1–Q7 yes to all; current defaults kept). Logic 2026-11-27.9: in-browser PDF upload plus 0–6" / 6–24" S display. ND S rates still do not use the S test (SF882 Table 1 footnote).
+ * Cole said “Yes to all” on N1–N5 at 10:49 AM CT Nov 27, 2026. Item 17 is year-one manure credit approved Nov 27 (year-2 = 0 per N5). Cole said “add the sulfur fix and publish” at 11:36 AM CT Nov 27, 2026 (Q1–Q7 yes to all; current defaults kept). Logic 2026-11-27.9: in-browser PDF upload plus 0–6" / 6–24" S display. ND S rates still do not use the S test (SF882 Table 1 footnote). Cole, 11:55 AM CT Nov 27, 2026: recs were stuck with no way to enter a corn price. Logic 2026-11-27.10: missing prices never block the rec; university default price ratios are used and labeled.
  * Sam F1–F6 folded in Nov 27 (barley / winter-wheat no-till, wheat regions, sugarbeet K classes, MN lime groups, county lists).
  * 8-20-5-4S S form confirmed by Cole Nov 27, 2026, 10:14 AM CT: primarily thiosulfate (ATS and/or KTS); a small sulfate fraction only if zinc sulfate is in the blend.
  */
@@ -31312,6 +31316,96 @@
     return Number.isFinite(n) ? n : null;
   }
   function isBlank(v) { return v === '' || v == null || v === undefined; }
+
+  /**
+   * University default prices when the user leaves crop price and N cost blank.
+   * Inputs stay empty — these numbers are used only inside the lookup, never
+   * written into the form, and are not DFC list prices.
+   *
+   * NDSU Four-Crops N calculator
+   * (https://lamp.ndsu.edu/soils/FourCropsNitrogenCalculatorWebApp/scripts/main.js,
+   * AddOptions selectedIndex, fetched Nov 27, 2026):
+   *   corn: start $2/bu step $1, selectedIndex 6 → $8/bu;
+   *         N start $0.20/lb step $0.10, selectedIndex 4 → $0.60/lb N;
+   *         default ratio 0.60 / 8.00 = 0.075.
+   *   wheat/durum: start $3/bu step $1, selectedIndex 8 → $11/bu;
+   *         same N default $0.60/lb; ratio 0.60 / 11 ≈ 0.055.
+   *   barley: start $3/bu step $1, selectedIndex 4 → $7/bu;
+   *         same N default $0.60/lb; ratio 0.60 / 7 ≈ 0.086.
+   * ND 2-way tables are looked up with that exact default price pair (the
+   * ratio alone does not pick a unique cell).
+   *
+   * UMN / regional Corn N Rate Calculator (https://www.cornnratecalc.org/)
+   * pre-fills corn at $4.00/bu; the first N default is $0.40/lb
+   * ($656/ton anhydrous 82% N). UMN, Fertilizing corn in Minnesota, uses the
+   * same pair as the worked example ($0.40 / $4.00 = 0.10). UMN Crop News,
+   * Oct 2025, says the historical ratio has hovered around 0.10.
+   * MN tables are looked up by that ratio (0.10), not by a dollar pair.
+   *
+   * The NDSU corn K calculator (https://lamp.ndsu.edu/soils/corn_k/) has no
+   * published selected default (first dropdown items only). If K₂O price is
+   * blank, show the agronomic K range at this soil test without economics.
+   */
+  function formatPriceRatio(r) {
+    if (r == null || !Number.isFinite(r)) return null;
+    if (Math.abs(r - 0.10) < 1e-9) return '0.10';
+    if (Math.abs(r - 0.075) < 1e-9) return '0.075';
+    const t3 = Math.round(r * 1000) / 1000;
+    const s = t3.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+  function resolveNPrices(inp) {
+    const cropP = num(inp.soilCropPrice);
+    const nCost = num(inp.soilNCost);
+    const crop = inp.soilCrop;
+    const state = inp.soilState;
+    if (cropP != null && nCost != null && cropP > 0) {
+      const ratio = nCost / cropP;
+      return { ok: true, source: 'user', cropPrice: cropP, nCost: nCost, ratio: ratio, label: 'your prices' };
+    }
+    const partial = (cropP != null) !== (nCost != null);
+    const note = partial ? ' Both crop price and N cost are needed for “your prices”; using the university default until both are entered.' : '';
+    if (state === 'mn' && (crop === 'corn' || crop === 'silage')) {
+      return { ok: true, source: 'university_default', cropPrice: 4, nCost: 0.40, ratio: 0.10, label: 'university default price ratio (0.10)', note: note };
+    }
+    if (state === 'nd' && crop === 'corn') {
+      return { ok: true, source: 'university_default', cropPrice: 8, nCost: 0.60, ratio: 0.075, label: 'university default price ratio (0.075)', note: note };
+    }
+    if (state === 'nd' && crop === 'hrsw') {
+      return { ok: true, source: 'university_default', cropPrice: 11, nCost: 0.60, ratio: 0.60 / 11, label: 'university default price ratio (0.055)', note: note };
+    }
+    return { ok: false, source: 'none', cropPrice: cropP, nCost: nCost, ratio: null, label: 'No published university default price ratio for this crop. Showing the agronomic rec without economics.' };
+  }
+  function attachPriceLabel(out, prices) {
+    if (!out || !prices) return out;
+    out.priceLabel = prices.label;
+    out.priceSource = prices.source;
+    out.priceRatio = prices.ratio;
+    out.flags = (out.flags || []).slice();
+    if (prices.ok && prices.label && out.flags.indexOf(prices.label) < 0) out.flags.push(prices.label);
+    if (prices.note && out.flags.indexOf(prices.note.trim()) < 0) out.flags.push(prices.note.trim());
+    return out;
+  }
+  function ndCornKRangeNoPrice(kppm, si) {
+    const rows = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+    const vals = [];
+    const flags = ['No published university default K₂O price (the NDSU corn K calculator has no selected default). Showing the agronomic rec without economics at this soil test (SF882 Tables 8-11 to 8-14). Enter corn price and K₂O cost for a single table cell.'];
+    rows.forEach(function (row) {
+      K_PRICE_COLS.forEach(function (col) {
+        const r = ndCornK(kppm, si, row, col);
+        if (r.rate != null) vals.push(r.rate);
+        if (r.range) { vals.push(r.range[0]); vals.push(r.range[1]); }
+        (r.flags || []).forEach(function (f) {
+          if (flags.indexOf(f) < 0 && /Smectite|SI exactly/.test(f)) flags.push(f);
+        });
+      });
+    });
+    if (!vals.length) return { ok: true, k: null, range: null, flags: flags };
+    const lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    if (lo === hi) return { ok: true, k: lo, range: null, flags: flags };
+    return { ok: true, k: null, range: [lo, hi], flags: flags };
+  }
+
 
   function nearest(values, x) {
     if (!values || !values.length || x == null || !Number.isFinite(x)) {
@@ -32415,7 +32509,8 @@
     const flags = [];
     const links = [{ label: 'NDSU N calculator', href: LINKS.ndsu }];
     if (nit.missing24) return { ok: false, flags: flags.concat(nit.notes, ['2-ft nitrate missing — no N rate (SF990 p.2; Sam §1.3).']), links: links };
-    if (num(inp.soilCropPrice) == null || num(inp.soilNCost) == null) return { ok: false, flags: flags.concat(['Enter corn price ($/bu) and N cost ($/lb) for the MRTN table.']), links: links };
+    const prices = resolveNPrices(inp);
+    if (!prices.ok) return attachPriceLabel({ ok: true, n: null, flags: flags.concat([prices.label]), links: links }, prices);
     const sel = ndCornTables(inp);
     flags.push.apply(flags, sel.flags);
     if (!sel.tables.length) return { ok: false, flags: flags, links: links };
@@ -32427,7 +32522,7 @@
       const tid = sel.tables[i];
       let useTid = tid;
       if (sel.partner && sel.partner[tid] && inp.soilSidedress) useTid = sel.partner[tid];
-      const lu = lookupNTable(useTid, num(inp.soilCropPrice), num(inp.soilNCost));
+      const lu = lookupNTable(useTid, prices.cropPrice, prices.nCost);
       if (!lu.ok) { flags.push(lu.error); continue; }
       cellNotes.push.apply(cellNotes, lu.notes);
       let base = lu.base;
@@ -32460,7 +32555,7 @@
       out.n = null;
       out.range = [Math.min(lo, extra[0], extra[1]), Math.max(hi, extra[0], extra[1])];
     }
-    return out;
+    return attachPriceLabel(out, prices);
   }
 
   function ndSilageN(inp, nit, manure) {
@@ -32516,15 +32611,16 @@
       const outFlags = flags.concat(umn && umn.flags ? umn.flags : [], nd && nd.flags ? nd.flags : []);
       const outLinks = links.concat((umn && umn.links) || [], (nd && nd.links) || []);
       if (!ns.length) {
-        return { ok: false, flags: outFlags.concat(['Could not compute both the UMN and NDSU RRV results. Enter price, N cost, and nitrate as needed.']), links: outLinks, umn: umn, ndsu: nd };
+        return { ok: false, flags: outFlags.concat(['Could not compute both the UMN and NDSU RRV results. Check nitrate and other required inputs.']), links: outLinks, umn: umn, ndsu: nd };
       }
       const lo = Math.min.apply(null, ns), hi = Math.max.apply(null, ns);
       return { ok: true, n: (lo === hi ? lo : null), range: (lo === hi ? null : [lo, hi]), flags: outFlags, links: outLinks, umn: umn, ndsu: nd, table: 'UMN + NDSU (item 23)' };
     }
     if (areaInfo.area && areaInfo.area !== inp.soilAreaMN) inp = Object.assign({}, inp, { soilAreaMN: areaInfo.area });
 
-    if (num(inp.soilCropPrice) == null || num(inp.soilNCost) == null) return { ok: false, flags: ['Enter corn price and N cost for the UMN ratio.'], links: links };
-    const ratio = num(inp.soilNCost) / num(inp.soilCropPrice);
+    const prices = resolveNPrices(inp);
+    if (!prices.ok) return attachPriceLabel({ ok: true, n: null, flags: flags.concat([prices.label]), links: links }, prices);
+    const ratio = prices.ratio;
     const tex = inp.soilTexture, om = num(inp.soilOM);
     let table = 'COR-1';
     const sandy = ['sand', 'loamy_sand'].includes(tex);
@@ -32589,7 +32685,7 @@
     g = g - manN; accLo -= manN; accHi -= manN;
     const n = Math.max(0, Math.round(g));
     const acceptable = [Math.max(0, Math.round(accLo)), Math.max(0, Math.round(accHi))];
-    return { ok: true, n: n, range: null, acceptable: acceptable, mrtn: mrtn, table: table, ratio: ratio, rowUsed: rowUsed, soyCross: soyCross, flags: flags, links: links };
+    return attachPriceLabel({ ok: true, n: n, range: null, acceptable: acceptable, mrtn: mrtn, table: table, ratio: ratio, rowUsed: rowUsed, soyCross: soyCross, flags: flags, links: links }, prices);
   }
 
   function ndWheatNOneRegion(inp, nit, manure, region, extraFlags) {
@@ -32597,7 +32693,8 @@
     const flags = (extraFlags || []).slice();
     const tw = ndWheatTable(region, inp.soilWheatProd);
     if (!tw.ok) return { ok: false, flags: flags.concat([tw.error]), links: links };
-    const lu = lookupNTable(tw.tableId, num(inp.soilCropPrice), num(inp.soilNCost));
+    const prices = resolveNPrices(Object.assign({}, inp, { soilCrop: inp.soilCrop || 'hrsw' }));
+    const lu = lookupNTable(tw.tableId, prices.cropPrice, prices.nCost);
     if (!lu.ok) return { ok: false, flags: flags.concat([lu.error]), links: links };
     flags.push.apply(flags, lu.notes);
     let base = lu.base;
@@ -32629,13 +32726,14 @@
       out.n = null;
       out.range = [Math.max(0, Math.min(a, b) - 30), Math.max(a, b) + 30];
     }
-    return out;
+    return attachPriceLabel(out, prices);
   }
 
   function ndWheatN(inp, nit, manure) {
     const links = [{ label: 'NDSU N calculator', href: LINKS.ndsu }];
     if (nit.missing24) return { ok: false, flags: ['2-ft nitrate missing — no N rate.'], links: links };
-    if (num(inp.soilCropPrice) == null || num(inp.soilNCost) == null) return { ok: false, flags: ['Enter wheat price ($/bu) and N cost ($/lb).'], links: links };
+    const prices = resolveNPrices(inp);
+    if (!prices.ok) return attachPriceLabel({ ok: true, n: null, flags: [prices.label], links: links }, prices);
     if (!inp.soilWheatProd) return { ok: false, flags: ['Pick a wheat productivity class (not a yield goal).'], links: links };
     const wr = resolveWheatRegion(inp);
     if (!wr.ok) return { ok: false, flags: wr.flags, links: links };
@@ -32650,11 +32748,11 @@
       if (a != null && a < lo) lo = a;
       if (b != null && b > hi) hi = b;
     });
-    return {
+    return attachPriceLabel({
       ok: true, n: (lo === hi ? lo : null), range: [lo, hi],
       flags: wr.flags.concat(['Split wheat region — showing both N results (F3).']),
       links: links, parts: parts
-    };
+    }, prices);
   }
 
   function simpleNDN(inp, nit, manure, total, flagsExtra) {
@@ -32843,10 +32941,14 @@
     const crop = inp.soilCrop, state = inp.soilState, ppm = kGate.ppm;
     if (state === 'nd') {
       if (crop === 'corn') {
-        if (num(inp.soilCropPrice) == null || num(inp.soilK2OCost) == null) return { ok: false, flags: flags.concat(['Enter corn price and K₂O cost for the ND corn K tables (SF882 8-11 to 8-14).']) };
+        if (num(inp.soilCropPrice) == null || num(inp.soilK2OCost) == null) {
+          const r0 = ndCornKRangeNoPrice(ppm, inp.soilSmectite);
+          flags.push.apply(flags, r0.flags);
+          return { ok: true, k: r0.k, range: r0.range, flags: flags, source: 'SF882 Tables 8-11 to 8-14', priceLabel: 'agronomic rec without economics' };
+        }
         const r = ndCornK(ppm, inp.soilSmectite, num(inp.soilCropPrice), num(inp.soilK2OCost));
         flags.push.apply(flags, r.flags);
-        return { ok: true, k: r.rate, range: r.range, flags: flags, source: 'SF882 Tables 8-11 to 8-14' };
+        return { ok: true, k: r.rate, range: r.range, flags: flags, source: 'SF882 Tables 8-11 to 8-14', priceLabel: 'your prices' };
       }
       if (crop === 'hrsw' || crop === 'winter_wheat') {
         const rateHigh = (ppm <= 150) ? 30 : 0, rateLow = (ppm <= 100) ? 30 : 0;
@@ -33144,7 +33246,7 @@
 
   function compute(inp) {
     const notes = yearLabels(inp);
-    notes.push('Internal DFC staff use only. Based on NDSU/UMN guidance; see linked official calculators. Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final). PDF lab-report upload approved Nov 27, 11:36 AM CT (logic 2026-11-27.9). AGVISE layout was checked against one real ticket — confirm every value. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method. Second-year manure credit is 0 (N5).');
+    notes.push('Internal DFC staff use only. Based on NDSU/UMN guidance; see linked official calculators. Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final). PDF lab-report upload approved Nov 27, 11:36 AM CT. Missing crop/N prices no longer block the rec (logic 2026-11-27.10). AGVISE layout was checked against one real ticket — confirm every value. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method. Second-year manure credit is 0 (N5).');
     const nit = nitrateLb(inp);
     const manure = manureCredit(inp, inp.soilState);
     const n0 = computeN(inp, nit, { n: 0, applied: false, flags: [] });
@@ -33176,11 +33278,11 @@
     const b = computeBoron(inp);
     const ec = lime.ec || ecFlag(inp);
     const micros = { zn: zn, b: b, flags: ['Cu, Mn, and Fe stay out of the default engine (Adam §4 / §5.5).'] };
-    return { ok: true, version: (T && T.version) || '2026-11-27.9', sourceEdition: T && T.SOURCE_EDITION, calculatorEdition: T && T.CALCULATOR_EDITION, notes: notes, nit: nit, manure: manure, n: n, p: p, k: k, s: s, lime: lime, cl: cl, zn: zn, b: b, ec: ec, micros: micros, pPick: pPick };
+    return { ok: true, version: (T && T.version) || '2026-11-27.10', sourceEdition: T && T.SOURCE_EDITION, calculatorEdition: T && T.CALCULATOR_EDITION, notes: notes, nit: nit, manure: manure, n: n, p: p, k: k, s: s, lime: lime, cl: cl, zn: zn, b: b, ec: ec, micros: micros, pPick: pPick };
   }
 
   const api = {
-    compute: compute, lookupNTable: lookupNTable, ppmToLb: ppmToLb, nitrateLb: nitrateLb,
+    compute: compute, lookupNTable: lookupNTable, resolveNPrices: resolveNPrices, formatPriceRatio: formatPriceRatio, ppmToLb: ppmToLb, nitrateLb: nitrateLb,
     ndPrevCredit: ndPrevCredit, ndCornTables: ndCornTables, pickP: pickP, ndCornK: ndCornK,
     sulfurRate: sulfurRate, computeLime: computeLime, computeN: computeN, computeP: computeP,
     computeK: computeK, computeZinc: computeZinc, computeChloride: computeChloride, tillageInfo: tillageInfo, resolveWheatRegion: resolveWheatRegion, mnCountyInfo: mnCountyInfo, cropGroupMN: cropGroupMN, manureCredit: manureCredit, manureTiming: manureTiming, LINKS: LINKS, T: T
@@ -33191,8 +33293,8 @@
 
   </script>
   <script>
-/* inlined soil-ui.js — 2026-11-27.9 */
-/* DFC soil-test UI — 2026-11-27.9 (PDF upload + S 0–6 / 6–24 display) */
+/* inlined soil-ui.js — 2026-11-27.10 */
+/* DFC soil-test UI — 2026-11-27.10 (university default price ratios; recs never blocked by a missing price) */
 (function (root) {
   'use strict';
 
@@ -33380,6 +33482,7 @@
     else nBody = (n.n == null ? '—' : n.n + ' lb N/acre');
     if (n.acceptable && !n.range) nBody += ' <span class="text-sm font-normal text-gray-500">acceptable ' + fmtRange(n.acceptable) + '</span>';
     if (n.table) nBody += ' <span class="text-xs font-normal text-gray-500">(' + escapeHtml(n.table) + (n.cell || '') + ')</span>';
+    if (n.priceLabel) nBody += ' <span class="text-xs font-normal text-gray-500">(' + escapeHtml(n.priceLabel) + ')</span>';
     if (n.calcAlt) nBody += '<div class="mt-1 text-sm font-normal text-gray-600 dark:text-gray-300">' + escapeHtml(n.calcAlt.label) + ': ' + n.calcAlt.n + ' lb N/acre' + (n.calcAlt.detail ? ' (' + escapeHtml(n.calcAlt.detail) + ')' : '') + '</div>';
     nBody += linksHtml(n.links);
     html += nutCard('Nitrogen', nBody, (n.flags || []).concat(n.pending || []).concat(n.unver || []), (n.range && n.n == null) ? 'bg-amber-50 dark:bg-amber-900/10' : '');
@@ -33396,6 +33499,7 @@
     if (!k.ok && k.reason) kBody = escapeHtml(k.reason);
     else if (k.range) kBody = fmtRange(k.range, 'lb K₂O/acre');
     else kBody = (k.k == null ? '—' : k.k + ' lb K₂O/acre') + (k.table != null ? ' <span class="text-xs font-normal text-gray-500">(table ' + k.table + ')</span>' : '');
+    if (k.priceLabel) kBody += ' <span class="text-xs font-normal text-gray-500">(' + escapeHtml(k.priceLabel) + ')</span>';
     html += nutCard('Potash', kBody, k.flags, k.range ? 'bg-amber-50 dark:bg-amber-900/10' : '');
 
     const s = out.s || {};
@@ -33542,15 +33646,15 @@
 
   </script>
   <script>
-/* inlined soil-pdf-parse.js — 2026-11-27.9 */
-/* DFC soil-test PDF parser — logic 2026-11-27.9.
+/* inlined soil-pdf-parse.js — 2026-11-27.10 */
+/* DFC soil-test PDF parser — logic 2026-11-27.10.
  * Pluggable lab modules (AGVISE first). Text-based PDFs only. No network.
  * AGVISE layout is UNVERIFIED until Cole’s sample PDFs are checked.
  */
 (function (root) {
   'use strict';
 
-  const VERSION = '2026-11-27.9';
+  const VERSION = '2026-11-27.10';
   const LABS = [];
 
   function registerLab(mod) {
@@ -34147,8 +34251,8 @@
 
   </script>
   <script>
-/* inlined soil-pdf-ui.js — 2026-11-27.9 */
-/* DFC soil-test PDF upload UI — 2026-11-27.9. No network. */
+/* inlined soil-pdf-ui.js — 2026-11-27.10 */
+/* DFC soil-test PDF upload UI — 2026-11-27.10. No network. */
 (function (root) {
   'use strict';
 
