@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- DFC_CATALOG_MARKER 2026-11-27
-     DFC_SOIL 2026-11-27.8
+     DFC_SOIL 2026-11-27.9
      Prices effective Nov 16, 2026. -->
 <html lang="en">
 <head>
@@ -573,9 +573,17 @@
       <div id="tool-soil" class="tool-panel p-5 hidden">
         <div class="rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 p-3 text-sm text-amber-900 dark:text-amber-200 mb-4">
           <p class="font-semibold mb-1">Internal DFC staff use only. Based on NDSU/UMN guidance; see linked official calculators.</p>
-          <p>N and P/K figures are a convenience copy of published NDSU and UMN tables, always with a link to the official calculator. Cole approved internal staff-only use with those links (item 16, Nov 27, 2026, 10:25 AM CT). Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final; logic 2026-11-27.8). Item 17 is manure credit approved Nov 27 (year-one; year-2 = 0 per N5). Tables: NDSU SF882, Revised Oct 2023; NDSU calculator data Feb 11, 2025. Made-up example tickets only — not real fields.</p>
+          <p>N and P/K figures are a convenience copy of published NDSU and UMN tables, always with a link to the official calculator. Cole approved internal staff-only use with those links (item 16, Nov 27, 2026, 10:25 AM CT). Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final). Item 17 is manure credit approved Nov 27 (year-one; year-2 = 0 per N5). In-browser PDF lab-report upload (logic 2026-11-27.9) was approved by Cole Nov 27, 2026, 11:36 AM CT. The printed AGVISE layout was checked against one real ticket — confirm every value. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method. Tables: NDSU SF882, Revised Oct 2023; NDSU calculator data Feb 11, 2025.</p>
         </div>
         <div class="flex flex-wrap gap-2 mb-4 text-xs">
+          <div id="soilPdfPanel" class="mb-4 rounded-lg border border-amber-300 bg-amber-50/70 dark:bg-amber-900/20 dark:border-amber-700 p-4">
+            <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-1">Upload a lab report PDF</h4>
+            <p class="text-xs text-amber-950 dark:text-amber-100 mb-2">The file is read <strong>only in this browser</strong> with vendored pdf.js (version 6.5.438, Apache-2.0). No CDN, no upload, no grower data leaves the page. AGVISE is the first lab module; Midwest Labs and Ward are recognized but not parsed yet. The printed AGVISE layout was <strong>checked against one real ticket</strong> — confirm every value. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method. Text-based PDFs only — a scanned or image-only report will be rejected and you can enter the ticket by hand. Confirm the table before anything is written to the form.</p>
+            <label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Choose a soil-test PDF</label>
+            <input type="file" id="soilPdfFile" accept="application/pdf,.pdf" class="block w-full text-sm" />
+            <div id="soilPdfStatus" class="text-sm mt-2 text-gray-600 dark:text-gray-300"></div>
+            <div id="soilPdfConfirm" class="mt-3 hidden"></div>
+          </div>
           <button type="button" onclick="loadSoilExample(1)" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">Example 1 · ND corn after soybean</button>
           <button type="button" onclick="loadSoilExample(2)" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">Example 2 · ND wheat after beet</button>
           <button type="button" onclick="loadSoilExample(3)" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">Example 3 · MN corn (K)</button>
@@ -649,6 +657,14 @@
               <option value="nlag">Next Level Ag</option>
               <option value="other">Other</option>
             </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Field ID (from the ticket)</label>
+            <input type="text" id="soilFieldId" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Sample ID (from the ticket)</label>
+            <input type="text" id="soilSampleId" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
           </div>
           <div>
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Crop year (harvest year)</label>
@@ -1283,15 +1299,17 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">SO₄-S (ignored in ND; optional only for MN sandy soils)</label>
-            <input type="number" id="soilSO4" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="calcSoilRates()" />
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">SO₄-S 0–6" (lb/acre)</label>
+            <input type="number" id="soilSO406" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="updateSoilSSum(); calcSoilRates()" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">SO₄-S units</label>
-            <select id="soilSUnits" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
-              <option value="lb_a">lb/acre</option>
-              <option value="ppm">ppm</option>
-            </select>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">SO₄-S 6–24" (lb/acre)</label>
+            <input type="number" id="soilSO4624" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" oninput="updateSoilSSum(); calcSoilRates()" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">SO₄-S 0–24" sum (lb/acre)</label>
+            <div id="soilSO4024Sum" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-gray-100">—</div>
+            <p class="text-[11px] text-gray-500 mt-1">Both depths are lb/acre as printed on AGVISE tickets. The sum is 0–6" + 6–24". The S fertilizer rate comes from the university crop rules, not this number.</p>
           </div>
           <div>
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Fe (ppm)</label>
@@ -1724,6 +1742,7 @@
         <div class="border-l-4 border-dfc-red pl-4">
           <div class="font-semibold">November 27, 2026</div>
           <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
+            <li>• Nov 27, 11:36 AM CT: Cole said “add the sulfur fix and publish,” and answered yes to all on the PDF-upload questions (Q1–Q7; current defaults kept). Logic 2026-11-27.9 adds in-browser PDF lab-report upload (pdf.js 6.5.438, Apache-2.0, same-origin; AGVISE first; Midwest and Ward recognized but not parsed yet). The AGVISE layout was checked against one real ticket — confirm every value. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method. Sulfur has 0–6" and 6–24" inputs (lb/acre) with a 0–24" sum and AGVISE interpretation bars. The S fertilizer rate still comes from the university crop rules; ND rates do not change with the S test (SF882 Table 1 footnote). On MN sandy, low-OM soils a flag is shown only — the lb/acre totals are never converted into UMN ppm classes. 57–60 lb/acre on the 0–24" bar is labeled “between low and medium” (a gap in the bars as relayed; open item). Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
             <li>• Single product catalog; blend tool now uses an equation solver; quotes warn when an analysis is missing and when S is elemental</li>
             <li>• Fixed $/gal and $/acre math; removed the silent 11 lb/gal default</li>
             <li>• Am-Chlor corrected to 25-0-0-66Cl (ammonium chloride; no S). The 11.16 price-list PDF still says 25-0-0-64S</li>
@@ -1735,6 +1754,7 @@
             <li>• Nov 27 afternoon: MN corn / sweet corn / dry bean Zn and MN irrigated potato Zn encoded as published UMN tables. Interim pending-Cole defaults for wheat/durum Cl (SF712 5–10, KCl ÷ 0.47) and ND potato / dry bean / flax Zn (crop circulars, with SF882 difference noted). Zinc sulfate still not added to the catalog.</li>
             <li>• Nov 27, 10:11 AM CT: Cole approved all decision-sheet cutoffs using Adam’s picks (items 1–15 and 18–21; SI exactly 3.5 is low). “Pending Cole” badges dropped on approved rows, replaced with “approved Nov 27.” Items #16 and #17 were approved later the same morning (10:25 AM CT).</li>
             <li>• Nov 27, 10:14 AM CT: Cole confirmed 8-20-5-4S S form is primarily thiosulfate (from ATS and/or KTS), with a small sulfate fraction only if zinc sulfate is in the blend. Catalog sForm set to thiosulfate (primary); the possible minor sulfate from ZnSO4 is noted; the unconfirmed flag is cleared. Zinc sulfate was not added to the catalog (Cole: micronutrient products stay off the price list).</li>
+            <li>• Nov 27, 10:59 AM CT: Cole asked for a spot to upload a lab PDF (AGVISE, for example) and have the soil-test numbers populate from it. Built as a review copy first, then published at 11:36 AM CT as logic 2026-11-27.9 after Cole’s approval.</li>
             <li>• Nov 27, 10:49 AM CT: Cole said “Yes to all” on N1–N5. Year-one manure N credit published (logic 2026-11-27.8). Item 17 is manure credit approved Nov 27 (year-one; year-2 = 0 per N5). Book values stay conditional on manure analysis and show a range plus typical. Unverified flags remain for irrigation-water N (not counted), NH4 (collected, not used), surface→&gt;96 h, and barley/oat in the 20-lb spring floor. Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
             <li>• Nov 27, 10:25 AM CT: Cole said take and publish, and approved as final #16 (internal staff-only with NDSU/UMN links), #17 (manure fields shown, no credit), #22 sugarbeet K 160, #23 RRV shows both, and #24 winter wheat SF882. Soil-test tab added (logic 2026-11-27.6). Pell Lime 98G confirmed and 8-20-5-4S S form tagged thiosulfate (Cole 10:14 AM CT). Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
             <li>• Sam F1–F6 folded in — barley no-till totals (Langdon −30; 1–5 years +20; 6+ years 120), winter wheat −50 only at 6+ with no +20 and Langdon −40, wheat regions by SF712 Fig. 1 county lists (no central region; irrigated uses the geographic table plus a warning), sugarbeet K classes with H at 121–160, MN lime Group 2 target 6.0 / Group 3 potato or grass sod, and encoded PPNT / lime Area 2 / RRV county lists (Becker and Otter Tail flagged uncertain; no RRV auto-route).</li>
@@ -4069,7 +4089,7 @@
   </script>
 
   <script>
-/* inlined soil-n-tables.js — 2026-11-27.8 */
+/* inlined soil-n-tables.js — 2026-11-27.9 */
 /* DFC soil N tables — versioned convenience copy of published NDSU SF882 tables.
  * SOURCE_EDITION and CALCULATOR_EDITION must stay in this header.
  * These numbers are a convenience copy for on-screen calculation. They are not a
@@ -4082,7 +4102,7 @@
 (function (root) {
   const SOIL_N_TABLES = 
 {
-  "version": "2026-11-27.8",
+  "version": "2026-11-27.9",
   "SOURCE_EDITION": "NDSU SF882, Revised Oct 2023",
   "CALCULATOR_EDITION": "NDSU Four-Crops N calculator, cornData.js last modified Feb 11, 2025",
   "LINKS": {
@@ -31252,7 +31272,7 @@
   ;
 
   SOIL_N_TABLES.MANURE = {
-    edition: '2026-11-27.8',
+    edition: '2026-11-27.9',
     spec: 'manure-credit-spec-sam.md',
     note: 'Year-one N credit factors and book values live in soil-rate-logic.js. N1–N5 and item 17 approved by Cole Nov 27, 2026 (year-one credit; year-2 = 0 per N5).'
   };
@@ -31263,7 +31283,7 @@
 
   </script>
   <script>
-/* inlined soil-rate-logic.js — 2026-11-27.8 */
+/* inlined soil-rate-logic.js — 2026-11-27.9 */
 /* DFC soil-test-to-rate engine — Sam (Soils), Nov 27, 2026.
  * Uses only Sam's tables (soil-logic-sam.md). S rates Sam adopted from
  * Adam §2 / §5.3 are cited as such. Invents no rates.
@@ -31273,7 +31293,7 @@
  * Cole D1: ND corn Zn critical 1 ppm DTPA, 10 lb Zn/ac below it (SF722).
  * Cole D2: ND barley Cl critical 30 lb/ac (0-2 ft, SF723), 10-20 lb Cl below it.
  * Cole approved items 1–15 and 18–21 (including SI 3.5 = low) on Nov 27, 2026, 10:11 AM CT, and at 10:25 AM CT approved as final: #16 internal staff-only with NDSU/UMN links, #22 sugarbeet K 160, #23 RRV shows both, and #24 winter wheat SF882.
- * Cole said “Yes to all” on N1–N5 at 10:49 AM CT Nov 27, 2026. Item 17 is year-one manure credit approved Nov 27 (year-2 = 0 per N5). Logic 2026-11-27.8.
+ * Cole said “Yes to all” on N1–N5 at 10:49 AM CT Nov 27, 2026. Item 17 is year-one manure credit approved Nov 27 (year-2 = 0 per N5). Cole said “add the sulfur fix and publish” at 11:36 AM CT Nov 27, 2026 (Q1–Q7 yes to all; current defaults kept). Logic 2026-11-27.9: in-browser PDF upload plus 0–6" / 6–24" S display. ND S rates still do not use the S test (SF882 Table 1 footnote).
  * Sam F1–F6 folded in Nov 27 (barley / winter-wheat no-till, wheat regions, sugarbeet K classes, MN lime groups, county lists).
  * 8-20-5-4S S form confirmed by Cole Nov 27, 2026, 10:14 AM CT: primarily thiosulfate (ATS and/or KTS); a small sulfate fraction only if zinc sulfate is in the blend.
  */
@@ -32254,7 +32274,45 @@
     return { enpPerTon: enpPerTon, tons: enpNeeded / enpPerTon, FI: FI, pctENP: pctENP };
   }
 
+  // AGVISE interpretation bars as relayed for this build. 57–60 lb/acre on the
+  // 0–24" bar is a gap: labeled "between low and medium" and left as an open item.
+  // Do not invent a class. These classes never change the fertilizer S rate.
+  function agviseSClass06(lb) {
+    if (lb == null || isNaN(lb)) return null;
+    if (lb <= 6) return { label: 'very low', band: '≤6', open: false };
+    if (lb < 7) return { label: 'between very low and low', band: '6–7', open: true };
+    if (lb <= 14) return { label: 'low', band: '7–14', open: false };
+    if (lb < 15) return { label: 'between low and medium', band: '14–15', open: true };
+    if (lb <= 30) return { label: 'medium', band: '15–30', open: false };
+    return { label: 'not classified (no class was given above 30)', band: '>30', open: true };
+  }
+  function agviseSClass024(lb) {
+    if (lb == null || isNaN(lb)) return null;
+    if (lb <= 25) return { label: 'very low', band: '≤25', open: false };
+    if (lb < 26) return { label: 'between very low and low', band: '25–26', open: true };
+    if (lb <= 56) return { label: 'low', band: '26–56', open: false };
+    if (lb <= 60) return { label: 'between low and medium', band: '57–60', open: true };
+    if (lb <= 120) return { label: 'medium', band: '61–120', open: false };
+    return { label: 'not classified (no class was given above 120)', band: '>120', open: true };
+  }
+  function sulfurTestInterp(inp) {
+    let s06 = num(inp.soilSO406);
+    if (s06 == null) s06 = num(inp.soilSO4);
+    const s624 = num(inp.soilSO4624);
+    const s024 = (s06 != null && s624 != null) ? (s06 + s624) : (s06 != null && s624 == null ? null : null);
+    const RATE_NOTE = 'S rate comes from the university crop rules, not this number.';
+    return {
+      s06: s06,
+      s624: s624,
+      s024: s024,
+      class06: agviseSClass06(s06),
+      class024: agviseSClass024(s024),
+      note: RATE_NOTE
+    };
+  }
+
   function sulfurRate(inp) {
+
     const flags = [];
     const state = inp.soilState, crop = inp.soilCrop, om = num(inp.soilOM);
     const tex = inp.soilTexture, wet = !!inp.soilWetYear, drain = inp.soilDrainage || 'well';
@@ -33086,7 +33144,7 @@
 
   function compute(inp) {
     const notes = yearLabels(inp);
-    notes.push('Internal DFC staff use only. Based on NDSU/UMN guidance; see linked official calculators. Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final; logic 2026-11-27.8). Second-year credit is 0 (N5).');
+    notes.push('Internal DFC staff use only. Based on NDSU/UMN guidance; see linked official calculators. Year-one manure credit approved by Cole Nov 27, 2026, 10:49 AM CT (N1–N5 final). PDF lab-report upload approved Nov 27, 11:36 AM CT (logic 2026-11-27.9). AGVISE layout was checked against one real ticket — confirm every value. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method. Second-year manure credit is 0 (N5).');
     const nit = nitrateLb(inp);
     const manure = manureCredit(inp, inp.soilState);
     const n0 = computeN(inp, nit, { n: 0, applied: false, flags: [] });
@@ -33096,6 +33154,15 @@
     const kGate = kMethodGate(inp);
     const k = computeK(inp, kGate);
     const s = sulfurRate(inp);
+    s.interp = sulfurTestInterp(inp);
+    s.flags = (s.flags || []).slice();
+    if (s.flags.indexOf(s.interp.note) < 0) s.flags.push(s.interp.note);
+    const texS = inp.soilTexture;
+    const sandyS = ['sand', 'loamy_sand', 'sandy_loam'].includes(texS);
+    const omS = num(inp.soilOM);
+    if (inp.soilState === 'mn' && sandyS && (omS == null || omS <= 4)) {
+      s.flags.push('UMN: SO₄-S is only considered on sandy, low-OM soils. This build shows a flag only — the 0–6" and 0–24" lb/acre totals are not converted into UMN ppm classes and do not change the S rate.');
+    }
     const lime = computeLime(inp);
     applyBand(p, inp, 'lb P₂O₅/acre');
     applyBand(k, inp, 'lb K₂O/acre');
@@ -33109,7 +33176,7 @@
     const b = computeBoron(inp);
     const ec = lime.ec || ecFlag(inp);
     const micros = { zn: zn, b: b, flags: ['Cu, Mn, and Fe stay out of the default engine (Adam §4 / §5.5).'] };
-    return { ok: true, version: (T && T.version) || '2026-11-27.8', sourceEdition: T && T.SOURCE_EDITION, calculatorEdition: T && T.CALCULATOR_EDITION, notes: notes, nit: nit, manure: manure, n: n, p: p, k: k, s: s, lime: lime, cl: cl, zn: zn, b: b, ec: ec, micros: micros, pPick: pPick };
+    return { ok: true, version: (T && T.version) || '2026-11-27.9', sourceEdition: T && T.SOURCE_EDITION, calculatorEdition: T && T.CALCULATOR_EDITION, notes: notes, nit: nit, manure: manure, n: n, p: p, k: k, s: s, lime: lime, cl: cl, zn: zn, b: b, ec: ec, micros: micros, pPick: pPick };
   }
 
   const api = {
@@ -33124,8 +33191,8 @@
 
   </script>
   <script>
-/* inlined soil-ui.js — 2026-11-27.8 */
-/* DFC soil-test UI — 2026-11-27.8 (year-one manure credit approved Nov 27) */
+/* inlined soil-ui.js — 2026-11-27.9 */
+/* DFC soil-test UI — 2026-11-27.9 (PDF upload + S 0–6 / 6–24 display) */
 (function (root) {
   'use strict';
 
@@ -33335,6 +33402,19 @@
     let sBody;
     if (s.range) sBody = fmtRange(s.range, 'lb S/acre');
     else sBody = (s.rate == null ? '—' : s.rate + ' lb S/acre');
+    const ip = s.interp || {};
+    function sClassLine(depth, lb, cls) {
+      if (lb == null) return depth + ': —';
+      const lab = cls && cls.label ? cls.label : 'not classified';
+      const band = cls && cls.band ? (' (AGVISE bars ' + cls.band + ')') : '';
+      return depth + ': ' + lb + ' lb/acre — ' + lab + band;
+    }
+    sBody += '<div class="mt-2 text-xs font-normal text-gray-700 dark:text-gray-300 space-y-0.5">';
+    sBody += '<div>' + escapeHtml(sClassLine('0–6"', ip.s06, ip.class06)) + '</div>';
+    sBody += '<div>' + escapeHtml('6–24": ' + (ip.s624 == null ? '—' : (ip.s624 + ' lb/acre'))) + '</div>';
+    sBody += '<div>' + escapeHtml(sClassLine('0–24" sum', ip.s024, ip.class024)) + '</div>';
+    sBody += '<div class="mt-1">' + escapeHtml(ip.note || 'S rate comes from the university crop rules, not this number.') + '</div>';
+    sBody += '</div>';
     html += nutCard('Sulfur', sBody, s.flags, s.range ? 'bg-amber-50 dark:bg-amber-900/10' : '');
 
     const lime = out.lime || {};
@@ -33438,8 +33518,865 @@
   root.calcSoilRates = calcSoilRates;
   root.onManureAppliedChange = onManureAppliedChange;
   root.loadSoilExample = loadSoilExample;
-  root.DFCSoilUI = { EXAMPLES: EXAMPLES, readSoilForm: readSoilForm, fillSoilForm: fillSoilForm, calcSoilRates: calcSoilRates };
+  function updateSoilSSum() {
+    const a = document.getElementById('soilSO406');
+    const b = document.getElementById('soilSO4624');
+    const out = document.getElementById('soilSO4024Sum');
+    if (!out) return;
+    const n1 = a && a.value !== '' ? Number(a.value) : NaN;
+    const n2 = b && b.value !== '' ? Number(b.value) : NaN;
+    if (!isNaN(n1) && !isNaN(n2)) out.textContent = (Math.round((n1 + n2) * 10) / 10).toString();
+    else out.textContent = '—';
+  }
+
+  const _fillSoilForm = fillSoilForm;
+  fillSoilForm = function (values) {
+    _fillSoilForm(values);
+    updateSoilSSum();
+  };
+
+  root.updateSoilSSum = updateSoilSSum;
+  root.DFCSoilUI = { EXAMPLES: EXAMPLES, readSoilForm: readSoilForm, fillSoilForm: fillSoilForm, calcSoilRates: calcSoilRates, updateSoilSSum: updateSoilSSum };
+
 })(typeof window !== 'undefined' ? window : global);
+
+  </script>
+  <script>
+/* inlined soil-pdf-parse.js — 2026-11-27.9 */
+/* DFC soil-test PDF parser — logic 2026-11-27.9.
+ * Pluggable lab modules (AGVISE first). Text-based PDFs only. No network.
+ * AGVISE layout is UNVERIFIED until Cole’s sample PDFs are checked.
+ */
+(function (root) {
+  'use strict';
+
+  const VERSION = '2026-11-27.9';
+  const LABS = [];
+
+  function registerLab(mod) {
+    if (!mod || !mod.id) throw new Error('lab module needs an id');
+    LABS.push(mod);
+  }
+
+  function norm(s) {
+    return String(s == null ? '' : s).replace(/\r/g, '');
+  }
+
+  function isImageOnly(text, pageCount) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim();
+    const letters = (t.match(/[A-Za-z]/g) || []).length;
+    if ((pageCount == null || pageCount > 0) && letters < 30) return true;
+    if (t.length < 40) return true;
+    return false;
+  }
+
+  function detectLab(text) {
+    const t = norm(text);
+    for (let i = 0; i < LABS.length; i++) {
+      if (LABS[i].detect && LABS[i].detect(t)) return LABS[i];
+    }
+    return null;
+  }
+
+  // lb = ppm × 2 × (depth in) / 6  (NDSU SF990; same as the soil engine)
+  function ppmToLb(ppm, depthIn) {
+    if (ppm == null || depthIn == null) return null;
+    return Math.round(ppm * 2 * depthIn / 6 * 100) / 100;
+  }
+  function lbToPpm(lb, depthIn) {
+    if (lb == null || depthIn == null || depthIn === 0) return null;
+    return Math.round(lb * 6 / (2 * depthIn) * 100) / 100;
+  }
+
+  function parseDate(s) {
+    if (!s) return null;
+    const m = String(s).trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+    if (!m) return null;
+    let y = parseInt(m[3], 10);
+    if (y < 100) y += 2000;
+    const mo = String(m[1]).padStart(2, '0');
+    const d = String(m[2]).padStart(2, '0');
+    // AGVISE prints M/D/YYYY
+    return y + '-' + mo + '-' + d;
+  }
+
+  function field(opts) {
+    return Object.assign({
+      key: null,
+      label: '',
+      raw: null,
+      value: null,
+      unit: null,
+      conversion: null,
+      confidence: 'missing',
+      note: '',
+      apply: false
+    }, opts);
+  }
+
+  function high(key, label, value, raw, unit, extra) {
+    const f = field(Object.assign({ key: key, label: label, value: value, raw: raw, unit: unit, confidence: 'high', apply: value != null && value !== '' }, extra));
+    return f;
+  }
+
+  function uncertain(key, label, value, raw, unit, note, extra) {
+    return field(Object.assign({ key: key, label: label, value: value, raw: raw, unit: unit, confidence: 'uncertain', apply: false, note: note || 'Not sure — confirm before applying.' }, extra));
+  }
+
+  function missing(key, label, note) {
+    return field({ key: key, label: label, confidence: 'missing', apply: false, note: note || 'Not found on this ticket. Leave blank and enter by hand if you have it.' });
+  }
+
+  function splitByReport(text) {
+    const t = norm(text);
+    const re = /SOIL TEST REPORT/g;
+    const idxs = [];
+    let m;
+    while ((m = re.exec(t))) idxs.push(m.index);
+    if (!idxs.length) return t.trim() ? [t] : [];
+    const chunks = [];
+    for (let i = 0; i < idxs.length; i++) {
+      const chunk = t.slice(idxs[i], idxs[i + 1] || t.length).trim();
+      if (chunk.length > 40) chunks.push(chunk);
+    }
+    return chunks;
+  }
+
+    const NEXT_LABEL = /\s+(?:Field ID|Field Name|Sample ID|County|Township|Range|Quarter|Acres|Box\s*#|Previous Crop|Date Sampled|Date Received|Date Reported|Ref\s*#|Lab\s*#|SUBMITTED FOR|SUBMITTED BY|Nutrient In The Soil|Nitrate|Phosphorus|Potassium|Chloride|Sulfur|SOIL TEST REPORT|PO BOX)\s*:?\s*/i;
+
+  function lineVal(text, re) {
+    const m = text.match(re);
+    if (!m) return null;
+    let v = String(m[1]).trim();
+    const nl = v.search(/\n/);
+    if (nl >= 0) v = v.slice(0, nl).trim();
+    const cut = v.search(NEXT_LABEL);
+    if (cut >= 0) v = v.slice(0, cut).trim();
+    if (/\b(?:Township|Range|Quarter|Acres|Section|Legal)\b/i.test(v) && /:/.test(v)) {
+      // Captured the next column label; not a real value.
+      const before = v.split(/\b(?:Township|Range|Quarter|Acres|Section)\b/i)[0].trim();
+      v = before.replace(/[:\-]+$/,'').trim();
+    }
+    return v || null;
+  }
+
+  function allMatches(text, re) {
+    const out = [];
+    const r = new RegExp(re.source, re.flags.indexOf('g') >= 0 ? re.flags : re.flags + 'g');
+    let m;
+    while ((m = r.exec(text))) out.push(m);
+    return out;
+  }
+
+  function depthInches(a, b) {
+    const lo = parseInt(a, 10), hi = parseInt(b, 10);
+    if (isNaN(lo) || isNaN(hi) || hi <= lo) return null;
+    return { top: lo, bot: hi, inches: hi - lo, key: lo + '-' + hi };
+  }
+
+  function contextKeyword(text, index) {
+    // Prefer the preceding nutrient header (name, then values). If none, use the
+    // following header (some AGVISE printouts put the values first, then the name).
+    // That way the last 6-24" nitrate row is not stolen by the Phosphorus header below it.
+    const headerRe = /(?:^|\n)\s*(Nitrate|Phosphorus|Potassium|Chloride|Sulfur|Sol\.?\s*Salts|Soil pH|Org(?:anic)?\.?\s*Matter|Carbonate|Zinc|Boron)\b/gi;
+    const map = {
+      nitrate: 'nitrate', phosphorus: 'phosphorus', potassium: 'potassium',
+      chloride: 'chloride', sulfur: 'sulfur', 'sol. salts': 'salts', 'sol salts': 'salts',
+      'soil ph': 'ph', 'org. matter': 'om', 'organic matter': 'om', carbonate: 'cce',
+      zinc: 'zinc', boron: 'boron'
+    };
+    const headers = [];
+    let m;
+    while ((m = headerRe.exec(text))) {
+      const name = map[m[1].toLowerCase().replace(/\s+/g, ' ')];
+      if (name) headers.push({ name: name, index: m.index });
+    }
+    let prev = null, next = null;
+    for (let i = 0; i < headers.length; i++) {
+      if (headers[i].index <= index) prev = headers[i];
+      if (headers[i].index > index && !next) next = headers[i];
+    }
+    if (prev) return prev.name;
+    if (next) return next.name;
+    return null;
+  }
+
+  const PREV_MAP = {
+    soybean: 'soybean', soybeans: 'soybean', soya: 'soybean',
+    corn: 'corn', maize: 'corn',
+    barley: 'none', oat: 'none', oats: 'none', wheat: 'none', 'small grain': 'none', 'small-grain': 'none',
+    'edible bean': 'edible_bean', 'dry bean': 'edible_bean', 'dry beans': 'edible_bean',
+    'field pea': 'field_pea', pea: 'field_pea', peas: 'field_pea',
+    alfalfa: 'alfalfa_gt5', 'sweet clover': 'alfalfa_gt5'
+  };
+
+  function mapPrev(raw) {
+    if (!raw) return { value: null, confidence: 'missing' };
+    const k = raw.toLowerCase().replace(/[^a-z0-9 +]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (PREV_MAP[k] != null) {
+      const uncertain = (k === 'barley' || k === 'oat' || k === 'oats' || k === 'wheat' || k.indexOf('small') === 0 || k === 'alfalfa' || k === 'sweet clover');
+      return { value: PREV_MAP[k], confidence: uncertain ? 'uncertain' : 'high', note: uncertain ? ('Mapped “' + raw + '” to the closest form option — confirm.') : null };
+    }
+    return { value: null, confidence: 'uncertain', note: 'Previous crop “' + raw + '” has no exact form option — pick it by hand.' };
+  }
+
+  function parseAgviseSample(chunk, idx) {
+    const fields = [];
+    const notes = [];
+    notes.push('AGVISE print layout was checked against one real ticket (values-then-name columns, guideline sidebar). Confirm every value against the PDF before calculating. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method.');
+
+    const fieldId = lineVal(chunk, /Field ID:[ \t]*([^\n]+)/i);
+    const fieldName = lineVal(chunk, /Field Name:[ \t]*([^\n]+)/i);
+    const sampleId = lineVal(chunk, /Sample ID:[ \t]*([^\n]*)/i);
+    const county = lineVal(chunk, /County:[ \t]*([^\n]+)/i);
+    const prevRaw = lineVal(chunk, /Previous Crop:[ \t]*([^\n]+)/i);
+    const dateSampRaw = lineVal(chunk, /Date Sampled:\s*([0-9]{1,2}[\/\-.][0-9]{1,2}[\/\-.][0-9]{2,4})/i);
+    const dateRecvRaw = lineVal(chunk, /Date Received:\s*([0-9]{1,2}[\/\-.][0-9]{1,2}[\/\-.][0-9]{2,4})/i);
+    const refNo = lineVal(chunk, /Ref\s*#:\s*([A-Za-z0-9\-]+)/i);
+    const labNo = lineVal(chunk, /Lab\s*#:\s*([A-Za-z0-9\-]+)/i);
+
+    // Don't treat fertilizer guideline blocks as soil-test numbers
+    let work = chunk;
+    const commentsAt = work.search(/General Comments:/i);
+    if (commentsAt >= 0) work = work.slice(0, commentsAt);
+    // Do not swallow the following 800 characters — on printed AGVISE pages the
+    // "SUGGESTED GUIDELINES" heading sits in the right column beside the nitrate
+    // values and the "Nitrate" label. Only remove the heading words themselves.
+    work = work.replace(/SUGGESTED GUIDELINES/gi, '\n')
+      .replace(/YIELD GOAL/gi, '\n');
+
+    const meta = {
+      fieldId: fieldId ? fieldId.replace(/\s+/g, ' ').trim() : null,
+      fieldName: fieldName ? fieldName.replace(/\s+/g, ' ').trim() : null,
+      sampleId: sampleId ? sampleId.replace(/\s+/g, ' ').trim() : null,
+      county: county ? county.replace(/\s+/g, ' ').trim() : null,
+      prevCropRaw: prevRaw ? prevRaw.replace(/\s+/g, ' ').trim() : null,
+      dateSampledRaw: dateSampRaw || null,
+      dateReceivedRaw: dateRecvRaw || null,
+      refNo: refNo || null,
+      labNo: labNo || null,
+      label: null
+    };
+    if (meta.county && /^(section|township|range|acres)/i.test(meta.county)) meta.county = null;
+    if (meta.sampleId && /\b(?:Township|Range|Quarter|Section|Acres|Legal)\b/i.test(meta.sampleId)) meta.sampleId = null;
+    if (meta.fieldName && /\b(?:Township|Range|Quarter|Section|Acres|Legal)\b/i.test(meta.fieldName)) meta.fieldName = null;
+    meta.label = [meta.fieldId, meta.fieldName, meta.sampleId].filter(Boolean).join(' · ') || ('Sample ' + (idx + 1));
+
+    fields.push(meta.fieldId
+      ? high('soilFieldId', 'Field ID', meta.fieldId, meta.fieldId, null)
+      : missing('soilFieldId', 'Field ID'));
+    fields.push(meta.sampleId
+      ? high('soilSampleId', 'Sample ID', meta.sampleId, meta.sampleId, null)
+      : missing('soilSampleId', 'Sample ID'));
+    fields.push(high('soilLab', 'Lab', 'agvise', 'AGVISE Laboratories', null, { note: 'Detected from the AGVISE header.' }));
+
+    const iso = parseDate(dateSampRaw);
+    if (iso) fields.push(high('soilSampleDate', 'Date sampled', iso, dateSampRaw, null, { note: 'Parsed from Date Sampled (M/D/YYYY → ISO).' }));
+    else if (dateRecvRaw) fields.push(uncertain('soilSampleDate', 'Date sampled', parseDate(dateRecvRaw), dateRecvRaw, null, 'Date Sampled was blank. Date Received is ' + dateRecvRaw + ' — not applied unless you confirm it as the sample date.'));
+    else fields.push(missing('soilSampleDate', 'Date sampled'));
+
+    const prev = mapPrev(meta.prevCropRaw);
+    if (prev.value) {
+      const f = (prev.confidence === 'high' ? high : uncertain)('soilPrev', 'Previous crop', prev.value, meta.prevCropRaw, null, prev.note);
+      if (prev.confidence !== 'high') f.apply = false;
+      fields.push(f);
+    } else if (meta.prevCropRaw) {
+      fields.push(uncertain('soilPrev', 'Previous crop', null, meta.prevCropRaw, null, prev.note));
+    } else {
+      fields.push(missing('soilPrev', 'Previous crop'));
+    }
+    fields.push(missing('soilState', 'State', 'State is not always printed on an AGVISE ticket. Leave this for the user — not filled silently.'));
+
+    // Depth-tagged measurements
+    const depthRe = /([0-9]+)\s*[-–]\s*([0-9]+)\s*["''′]{1,2}\s+([0-9]+(?:\.[0-9]+)?)\s*(\+)?\s*(lb\/acre|lb\/ac|ppm|mmho\/cm|mmhos\/cm|dS\/m)/gi;
+    const depths = { nitrate: {}, chloride: {}, sulfur: {}, salts: {}, ph: {} };
+    const depthHits = allMatches(work, depthRe);
+    const headerRe2 = /(?:^|[\n\s])(Nitrate|Phosphorus|Potassium|Chloride|Sulfur|Sol\.?\s*Salts|Soil pH|Org(?:anic)?\.?\s*Matter|Carbonate|Zinc|Boron)\b/g;
+    const headerMap = {
+      nitrate: 'nitrate', phosphorus: 'phosphorus', potassium: 'potassium',
+      chloride: 'chloride', sulfur: 'sulfur', 'sol. salts': 'salts', 'sol salts': 'salts',
+      'soil ph': 'ph', 'org. matter': 'om', 'organic matter': 'om', carbonate: 'cce',
+      zinc: 'zinc', boron: 'boron'
+    };
+    const headers = [];
+    let hm;
+    while ((hm = headerRe2.exec(work))) {
+      const name = headerMap[hm[1].toLowerCase().replace(/\s+/g, ' ')];
+      if (name) headers.push({ name: name, index: hm.index });
+    }
+    function packHit(m) {
+      const d = depthInches(m[1], m[2]);
+      if (!d) return null;
+      return { m: m, d: d, plus: !!m[4], num: parseFloat(m[3]), unit: m[5].toLowerCase(), index: m.index, raw: m[0].replace(/\s+/g, ' '), kind: null };
+    }
+    const packed = depthHits.map(packHit).filter(Boolean);
+    // Decide whether this ticket prints the nutrient name first (after-block)
+    // or the values first (before-block). AGVISE public printouts often use values-then-name;
+    // our clearer synthetic tickets use name-then-values.
+    let afterVotes = 0, beforeVotes = 0;
+    headers.forEach(function (H, i) {
+      const prev = i ? headers[i - 1].index : 0;
+      const next = headers[i + 1] ? headers[i + 1].index : work.length;
+      const afterHits = packed.filter(function (h) { return h.index >= H.index && h.index < next; });
+      const beforeHits = packed.filter(function (h) { return h.index >= prev && h.index < H.index; });
+      if (afterHits.length) afterVotes++;
+      else if (beforeHits.length) beforeVotes++;
+    });
+    const useAfter = afterVotes > beforeVotes;
+    packed.forEach(function (hit) {
+      if (useAfter) {
+        for (let i = 0; i < headers.length; i++) {
+          const lo = headers[i].index;
+          const hi = headers[i + 1] ? headers[i + 1].index : work.length;
+          if (hit.index >= lo && hit.index < hi) { hit.kind = headers[i].name; break; }
+        }
+      } else {
+        for (let i = 0; i < headers.length; i++) {
+          if (headers[i].index > hit.index) { hit.kind = headers[i].name; break; }
+        }
+      }
+    });
+    packed.forEach(function (hit) {
+      if (!hit.kind || !depths[hit.kind]) return;
+      depths[hit.kind][hit.d.key] = { top: hit.d.top, bot: hit.d.bot, inches: hit.d.inches, value: hit.num, plus: hit.plus, unit: hit.unit, raw: hit.raw };
+    });
+
+    function nitrateField(depthKey, formKey, label, fallbackNote) {
+      const hit = depths.nitrate[depthKey];
+      if (!hit) return missing(formKey, label, fallbackNote);
+      const unit = hit.unit;
+      if (hit.plus) return uncertain(formKey, label, hit.value, hit.raw, unit, 'Ticket prints a “+” (at or above a reporting limit). Not applied until you confirm a number.');
+      if (unit.indexOf('lb') === 0) {
+        const f = high(formKey, label, hit.value, hit.raw, 'lb/acre');
+        f.conversion = hit.value + ' lb/acre as printed (no conversion). Equivalent ' + lbToPpm(hit.value, hit.inches) + ' ppm at ' + hit.inches + ' in. using lb = ppm × 2 × depth / 6.';
+        return f;
+      }
+      if (unit === 'ppm') {
+        const lb = ppmToLb(hit.value, hit.inches);
+        const f = high(formKey, label, hit.value, hit.raw, 'ppm');
+        f.conversion = hit.value + ' ppm × 2 × ' + hit.inches + ' / 6 = ' + lb + ' lb/acre. The form is set to ppm to match the ticket.';
+        return f;
+      }
+      return uncertain(formKey, label, hit.value, hit.raw, unit, 'Unexpected nitrate unit “' + unit + '”.');
+    }
+
+    // 0-24 nitrate is a 2-ft SUM on AGVISE tickets, not a 24-48" depth — never put it in soilN2448
+    if (depths.nitrate['0-24'] && !depths.nitrate['0-6'] && !depths.nitrate['6-24']) {
+      notes.push('Only a 0–24" nitrate total was found. That is not split into 0–6 and 6–24, and it is not a 24–48" depth.');
+    }
+
+    const n06 = nitrateField('0-6', 'soilN06', '0–6" nitrate-N');
+    const n624 = nitrateField('6-24', 'soilN624', '6–24" nitrate-N');
+    const n2448 = depths.nitrate['24-48']
+      ? nitrateField('24-48', 'soilN2448', '24–48" nitrate-N')
+      : missing('soilN2448', '24–48" nitrate-N', 'No 24–48" (or 2–4 ft) nitrate row. A 0–24" total, if present, is a sum of the first two feet, not this box.');
+    fields.push(n06, n624, n2448);
+
+    const nUnits = [];
+    [n06, n624, n2448].forEach(function (f) { if (f.unit) nUnits.push(f.unit); });
+    const nUnitSet = Array.from(new Set(nUnits.map(function (u) { return u.indexOf('lb') === 0 ? 'lb_a' : (u === 'ppm' ? 'ppm' : u); })));
+    if (nUnitSet.length === 1) {
+      fields.push(high('soilNUnits', 'Nitrate units as printed', nUnitSet[0], nUnits[0], null, { conversion: nUnitSet[0] === 'lb_a' ? 'AGVISE typically prints nitrate as lb/acre (UNVERIFIED default for this layout).' : 'Ticket printed nitrate as ppm; the form will match that and the confirm table shows the lb/acre equivalent.' }));
+    } else if (nUnitSet.length > 1) {
+      fields.push(uncertain('soilNUnits', 'Nitrate units as printed', null, nUnits.join(', '), null, 'Mixed nitrate units on one ticket. Confirm before applying.'));
+    } else {
+      fields.push(missing('soilNUnits', 'Nitrate units as printed'));
+    }
+
+    // P method + value
+    let pMethod = null, pRaw = null, pVal = null;
+    let pm = work.match(/Phosphorus[^\n]{0,80}(Olsen|Bray-?P?1?|Bray)/i) || work.match(/(Olsen|Bray-?P?1?|Bray)\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i) || work.match(/(Olsen|Bray-?P?1?|Bray)[^\n]{0,40}?([0-9]+(?:\.[0-9]+)?)\s*ppm/i);
+    if (pm) {
+      const name = (pm[1] || '').toLowerCase();
+      pVal = pm[2] != null ? parseFloat(pm[2]) : null;
+      if (pVal == null) {
+        const vm = work.match(new RegExp(pm[1] + '[\\s\\S]{0,40}?([0-9]+(?:\\.[0-9]+)?)\\s*ppm', 'i'));
+        if (vm) pVal = parseFloat(vm[1]);
+      }
+      pRaw = pm[0].replace(/\s+/g, ' ');
+      if (name.indexOf('bray') === 0) pMethod = 'bray1';
+      else if (name.indexOf('olsen') === 0) pMethod = 'olsen';
+    }
+    const bothP = /Olsen/i.test(work) && /Bray/i.test(work);
+    if (bothP) {
+      const o = work.match(/Olsen\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i);
+      const b = work.match(/Bray-?P?1?\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i);
+      if (o) fields.push(high('soilOlsenP', 'Olsen P (0–6")', parseFloat(o[1]), o[0], 'ppm'));
+      else fields.push(missing('soilOlsenP', 'Olsen P (0–6")'));
+      if (b) fields.push(high('soilBrayP', 'Bray P (0–6")', parseFloat(b[1]), b[0], 'ppm'));
+      else fields.push(missing('soilBrayP', 'Bray P (0–6")'));
+      fields.push(uncertain('soilPMethod', 'P method on ticket', null, 'Olsen and Bray both appear', null, 'Both P methods are on the ticket. Pick which one to use; neither is applied as the headline method until you choose.'));
+    } else if (pMethod && pVal != null) {
+      fields.push(high('soilPMethod', 'P method on ticket', pMethod, pRaw, null));
+      if (pMethod === 'olsen') {
+        fields.push(high('soilOlsenP', 'Olsen P (0–6")', pVal, pRaw, 'ppm'));
+        fields.push(missing('soilBrayP', 'Bray P (0–6")', 'Olsen was the method on this ticket.'));
+      } else {
+        fields.push(high('soilBrayP', 'Bray P (0–6")', pVal, pRaw, 'ppm'));
+        fields.push(missing('soilOlsenP', 'Olsen P (0–6")', 'Bray was the method on this ticket.'));
+      }
+    } else {
+      fields.push(missing('soilPMethod', 'P method on ticket', 'Could not tell Olsen from Bray (or neither was printed).'));
+      fields.push(missing('soilOlsenP', 'Olsen P (0–6")'));
+      fields.push(missing('soilBrayP', 'Bray P (0–6")'));
+    }
+
+    const kM = work.match(/Potassium\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i);
+    fields.push(kM ? high('soilK', 'Potassium', parseFloat(kM[1]), kM[0].replace(/\s+/g, ' '), 'ppm', { note: 'Assumed ammonium-acetate K, the usual AGVISE method (UNVERIFIED). Form method left as NH4OAc unless you change it.' }) : missing('soilK', 'Potassium'));
+    if (kM) fields.push(high('soilKMethod', 'K method', 'nh4oac', 'not printed', null, { note: 'UNVERIFIED default: AGVISE K is typically ammonium acetate. Confirm if the ticket names another method.', apply: true }));
+
+    // Chloride: prefer 0-24" (2-ft, what the form asks for)
+    const cl = depths.chloride['0-24'] || depths.chloride['0-12'] || null;
+    if (cl) {
+      if (cl.plus) fields.push(uncertain('soilCl', '2-ft chloride', cl.value, cl.raw, cl.unit, 'Ticket prints a “+” (at or above a reporting limit). Not applied until you confirm a number.'));
+      else if (cl.unit.indexOf('lb') === 0) {
+        const f = high('soilCl', '2-ft chloride', cl.value, cl.raw, 'lb/acre');
+        f.conversion = cl.value + ' lb/acre as printed.';
+        fields.push(f);
+        fields.push(high('soilClUnits', 'Chloride units', 'lb_a', 'lb/acre', null));
+      } else if (cl.unit === 'ppm') {
+        const f = high('soilCl', '2-ft chloride', cl.value, cl.raw, 'ppm');
+        f.conversion = cl.value + ' ppm at 24 in. = ' + ppmToLb(cl.value, 24) + ' lb/acre (lb = ppm × 2 × 24 / 6). Form units set to ppm.';
+        fields.push(f);
+        fields.push(high('soilClUnits', 'Chloride units', 'ppm', 'ppm', null));
+      } else fields.push(uncertain('soilCl', '2-ft chloride', cl.value, cl.raw, cl.unit, 'Unexpected chloride unit.'));
+    } else {
+      fields.push(missing('soilCl', '2-ft chloride', 'No 0–24" (2-ft) chloride row. 0–6" only is not filled into the 2-ft box.'));
+    }
+
+    // Sulfur: two form boxes, both stored as lb/acre. A 0–24" sum is shown in the UI.
+    function sulfurAsLb(hit, inches) {
+      if (!hit) return null;
+      if (hit.plus) return { plus: true, raw: hit.raw, unit: hit.unit, value: hit.value, inches: inches };
+      if (hit.unit && hit.unit.indexOf('lb') === 0) {
+        return { plus: false, raw: hit.raw, unit: 'lb/acre', value: hit.value, inches: inches, conversion: hit.value + ' lb/acre as printed (no conversion).' };
+      }
+      if (hit.unit === 'ppm') {
+        const lb = ppmToLb(hit.value, inches);
+        return { plus: false, raw: hit.raw, unit: 'lb/acre', value: lb, inches: inches, conversion: hit.value + ' ppm at ' + inches + ' in. = ' + lb + ' lb/acre (lb = ppm × 2 × ' + inches + ' / 6). Stored as lb/acre.' };
+      }
+      return { plus: false, raw: hit.raw, unit: hit.unit, value: hit.value, inches: inches };
+    }
+    const s06 = sulfurAsLb(depths.sulfur['0-6'], 6);
+    const s624 = sulfurAsLb(depths.sulfur['6-24'], 18);
+    if (s06 && s06.plus) {
+      fields.push(uncertain('soilSO406', 'Sulfate-S 0–6" (lb/acre)', s06.value, s06.raw, s06.unit, 'Ticket prints a “+”. Not applied until you confirm.'));
+    } else if (s06) {
+      fields.push(high('soilSO406', 'Sulfate-S 0–6" (lb/acre)', s06.value, s06.raw, s06.unit, { conversion: s06.conversion, note: 'The S fertilizer rate comes from the university crop rules, not this number. ND does not use the S test for the rate (SF882 Table 1 footnote).' }));
+    } else {
+      fields.push(missing('soilSO406', 'Sulfate-S 0–6" (lb/acre)', 'No 0–6" sulfate-S row (or it could not be tied to the Sulfur label).'));
+    }
+    if (s624 && s624.plus) {
+      fields.push(uncertain('soilSO4624', 'Sulfate-S 6–24" (lb/acre)', s624.value, s624.raw, s624.unit, 'Ticket prints a “+”. Not applied until you confirm.'));
+    } else if (s624) {
+      fields.push(high('soilSO4624', 'Sulfate-S 6–24" (lb/acre)', s624.value, s624.raw, s624.unit, { conversion: s624.conversion, note: 'The form also shows a 0–24" sum = 0–6" + 6–24".' }));
+    } else {
+      fields.push(missing('soilSO4624', 'Sulfate-S 6–24" (lb/acre)', 'No 6–24" sulfate-S row (or it could not be tied to the Sulfur label).'));
+    }
+
+    const zn = work.match(/Zinc\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i);
+    fields.push(zn ? high('soilZn', 'Zinc', parseFloat(zn[1]), zn[0].replace(/\s+/g, ' '), 'ppm') : missing('soilZn', 'Zinc'));
+    if (zn) fields.push(high('soilZnMethod', 'Zn method', 'dtpa', 'not printed', null, { note: 'UNVERIFIED default: AGVISE Zn is typically DTPA. Confirm if the ticket names another method.', apply: true }));
+
+    const b = work.match(/Boron\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i);
+    fields.push(b ? high('soilB', 'Boron', parseFloat(b[1]), b[0].replace(/\s+/g, ' '), 'ppm') : missing('soilB', 'Boron'));
+    const om = work.match(/Org(?:anic)?\.?\s*Matter\s+([0-9]+(?:\.[0-9]+)?)\s*%/i);
+    fields.push(om ? high('soilOM', 'Organic matter', parseFloat(om[1]), om[0].replace(/\s+/g, ' '), '%') : missing('soilOM', 'Organic matter'));
+    const cce = work.match(/Carbonate\s*\(CCE\)\s+([0-9]+(?:\.[0-9]+)?)\s*%/i);
+    fields.push(cce ? high('soilCCE', 'Carbonate CCE', parseFloat(cce[1]), cce[0].replace(/\s+/g, ' '), '%') : missing('soilCCE', 'Carbonate CCE'));
+
+    const ph06 = (depths.ph['0-6'] && (depths.ph['0-6'].unit !== 'lb/acre')) ? depths.ph['0-6'] : null;
+    let phVal = null, phRaw = null, phNote = '0–6" pH is applied. A 6–24" pH, if printed, is shown only as a note and is not a form box.';
+    const notUnit = '(?!\\s*(?:lb\\/acre|lb\\/ac|ppm|mmho))';
+    const phM = work.match(new RegExp('Soil pH[\\s\\S]{0,800}?0\\s*[-–]\\s*6\\s*["\'′]{1,2}\\s+([0-9]+(?:\\.[0-9]+)?)' + notUnit, 'i'))
+      || work.match(/Soil pH\s+0\s*[-–]\s*6["''′]{1,2}\s+([0-9]+(?:\.[0-9]+)?)/i);
+    if (ph06 && ph06.value > 3 && ph06.value < 12 && ph06.unit !== 'mmho/cm') {
+      phVal = ph06.value; phRaw = ph06.raw;
+    } else if (phM) {
+      const v = parseFloat(phM[1]);
+      if (v > 3 && v < 12) { phVal = v; phRaw = ('Soil pH 0-6" ' + v).replace(/\s+/g, ' '); }
+    }
+    const ph624m = work.match(new RegExp('Soil pH[\\s\\S]{0,900}?6\\s*[-–]\\s*24\\s*["\'′]{1,2}\\s+([0-9]+(?:\\.[0-9]+)?)' + notUnit, 'i'));
+    if (ph624m) {
+      const v624 = parseFloat(ph624m[1]);
+      if (v624 > 3 && v624 < 12) phNote = '0–6" pH is applied. 6–24" pH was ' + ph624m[1] + ' (not a form box).';
+    }
+    fields.push(phVal != null ? high('soilPH', 'Water pH (0–6")', phVal, phRaw, null, { note: phNote }) : missing('soilPH', 'Water pH (0–6")'));
+
+    const buf = work.match(/Buffer pH[:\s]+([0-9]+(?:\.[0-9]+)?)/i) || work.match(/Buf(?:fer)?\.?\s*pH[:\s]+([0-9]+(?:\.[0-9]+)?)/i);
+    if (buf) {
+      const v = parseFloat(buf[1]);
+      if (v >= 4 && v <= 8) fields.push(high('soilBufPH', 'Buffer pH', v, buf[0].replace(/\s+/g, ' '), null, { note: 'Buffer pH method (Sikora vs SMP) is not read from this layout and is left for you to set.' }));
+      else fields.push(uncertain('soilBufPH', 'Buffer pH', v, buf[0], null, 'Value is outside the usual buffer-pH range — confirm.'));
+    } else {
+      fields.push(missing('soilBufPH', 'Buffer pH', 'No buffer pH number was found (common on high-pH soils). Not filled silently.'));
+    }
+
+    const cec = work.match(/([0-9]+(?:\.[0-9]+)?)\s*meq(?:\/?100\s*g)?/i);
+    fields.push(cec ? high('soilCEC', 'CEC', parseFloat(cec[1]), cec[0].replace(/\s+/g, ' '), 'meq') : missing('soilCEC', 'CEC'));
+
+    const salts = depths.salts['0-6'] || null;
+    if (salts) {
+      const f = high('soilEC', 'Soluble salts / EC (0–6")', salts.value, salts.raw, salts.unit, { note: '6–24" salts, if printed, are not a form box. mmho/cm is numerically equal to dS/m.' });
+      f.conversion = salts.value + ' ' + salts.unit + ' (1 mmho/cm = 1 dS/m).';
+      fields.push(f);
+      fields.push(high('soilECMethod', 'EC method', '1to1', 'not printed', null, { note: 'UNVERIFIED default: AGVISE soluble salts are typically a 1:1 EC. Confirm if the ticket says otherwise.', apply: true }));
+    } else {
+      fields.push(missing('soilEC', 'Soluble salts / EC'));
+    }
+
+    const micros = [
+      ['soilCu', 'Copper', /Copper\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i],
+      ['soilFe', 'Iron', /Iron\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i],
+      ['soilMn', 'Manganese', /Manganese\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i],
+      ['soilMg', 'Magnesium', /Magnesium\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i],
+      ['soilCa', 'Calcium', /Calcium\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i],
+      ['soilNa', 'Sodium', /Sodium\s+([0-9]+(?:\.[0-9]+)?)\s*ppm/i]
+    ];
+    micros.forEach(function (row) {
+      const mm = work.match(row[2]);
+      fields.push(mm ? high(row[0], row[1], parseFloat(mm[1]), mm[0].replace(/\s+/g, ' '), 'ppm') : missing(row[0], row[1]));
+    });
+
+    return { meta: meta, fields: fields, notes: notes };
+  }
+
+  const AGVISE = {
+    id: 'agvise',
+    name: 'AGVISE Laboratories',
+    unverified: true,
+    detect: function (text) {
+      return /AGVISE Laboratories/i.test(text) || /www\.agvise\.com/i.test(text);
+    },
+    parse: function (text) {
+      const chunks = splitByReport(text);
+      const use = chunks.length ? chunks : [text];
+      const samples = [];
+      use.forEach(function (c, i) {
+        if (!/AGVISE|Field ID:|Nitrate|SOIL TEST REPORT/i.test(c)) return;
+        samples.push(parseAgviseSample(c, i));
+      });
+      if (!samples.length && /AGVISE/i.test(text)) samples.push(parseAgviseSample(text, 0));
+      return {
+        ok: samples.length > 0,
+        lab: 'agvise',
+        labName: 'AGVISE Laboratories',
+        unverifiedLayout: true,
+        samples: samples,
+        warning: 'AGVISE print layout checked against one real ticket — confirm every number against the PDF. K, Zn, and EC method defaults (EC 1:1, Zn DTPA, K ammonium acetate) remain UNVERIFIED when the ticket does not name a method. Grower files are not stored in the app.'
+      };
+    }
+  };
+
+  const MIDWEST = {
+    id: 'midwest',
+    name: 'Midwest Laboratories',
+    unverified: true,
+    detect: function (text) { return /Midwest Laboratories/i.test(text) || /midwestlabs\.com/i.test(text); },
+    parse: function () {
+      return {
+        ok: false,
+        lab: 'midwest',
+        labName: 'Midwest Laboratories',
+        error: 'A Midwest Laboratories header was recognized, but that parser is not built yet. Enter the ticket by hand. (Pluggable slot is ready.)',
+        samples: []
+      };
+    }
+  };
+
+  const WARD = {
+    id: 'ward',
+    name: 'Ward Laboratories',
+    unverified: true,
+    detect: function (text) { return /Ward Laboratories/i.test(text) || /wardlab\.com/i.test(text) || /\bWard Labs\b/i.test(text); },
+    parse: function () {
+      return {
+        ok: false,
+        lab: 'ward',
+        labName: 'Ward Laboratories',
+        error: 'A Ward Laboratories header was recognized, but that parser is not built yet. Enter the ticket by hand. (Pluggable slot is ready.)',
+        samples: []
+      };
+    }
+  };
+
+  registerLab(AGVISE);
+  registerLab(MIDWEST);
+  registerLab(WARD);
+
+  function parseText(text, opts) {
+    opts = opts || {};
+    const t = norm(text);
+    if (isImageOnly(t, opts.pageCount)) {
+      return {
+        ok: false,
+        error: 'This PDF looks scanned or image-only (almost no extractable text). Text-based PDFs only for now — enter the ticket by hand. OCR is not included in this build.',
+        imageOnly: true,
+        samples: []
+      };
+    }
+    const lab = detectLab(t);
+    if (!lab) {
+      return {
+        ok: false,
+        error: 'No matching lab parser. This build reads AGVISE tickets first. Midwest Labs and Ward are recognized but not parsed yet. Enter the ticket by hand.',
+        samples: []
+      };
+    }
+    const out = lab.parse(t, opts);
+    out.parserVersion = VERSION;
+    out.labModule = lab.id;
+    return out;
+  }
+
+  const api = {
+    VERSION: VERSION,
+    registerLab: registerLab,
+    labs: LABS,
+    detectLab: detectLab,
+    isImageOnly: isImageOnly,
+    parseText: parseText,
+    ppmToLb: ppmToLb,
+    lbToPpm: lbToPpm,
+    parseDate: parseDate
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.DFCSoilPdf = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+  </script>
+  <script>
+/* inlined soil-pdf-ui.js — 2026-11-27.9 */
+/* DFC soil-test PDF upload UI — 2026-11-27.9. No network. */
+(function (root) {
+  'use strict';
+
+  let lastResult = null;
+  let lastFileName = null;
+  let selectedSample = 0;
+  let sessionPdf = null; // in-memory only; cleared on reload or user clear. Never uploaded.
+
+  function $(id) { return document.getElementById(id); }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, ('&'+'amp;'))
+      .replace(/</g, ('&'+'lt;'))
+      .replace(/>/g, ('&'+'gt;'))
+      .replace(/"/g, ('&'+'quot;'));
+  }
+
+  async function extractPdfText(file) {
+    const libUrl = new URL('vendor/pdfjs/pdf.min.mjs', window.location.href);
+    const workerUrl = new URL('vendor/pdfjs/pdf.worker.min.mjs', window.location.href);
+    const pdfjsLib = await import(libUrl.href);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl.href;
+    const buf = await file.arrayBuffer();
+    sessionPdf = { name: file.name, size: file.size, type: file.type, buffer: buf };
+    const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buf), verbosity: 0 });
+    const pdf = await loadingTask.promise;
+    function itemsToLayoutText(items) {
+      const rows = items.map(function (it) {
+        const tr = it.transform || [1, 0, 0, 1, 0, 0];
+        return { str: it.str || '', x: tr[4], y: tr[5], w: it.width || 0 };
+      }).filter(function (it) { return it.str; });
+      rows.sort(function (a, b) {
+        if (Math.abs(a.y - b.y) > 2) return b.y - a.y;
+        return a.x - b.x;
+      });
+      const lines = [];
+      let curY = null, parts = [], lastX = 0;
+      rows.forEach(function (it) {
+        if (curY != null && Math.abs(it.y - curY) > 2) {
+          lines.push(parts.join(''));
+          parts = [];
+          lastX = 0;
+        }
+        if (parts.length && it.x - lastX > 1.2) parts.push(' ');
+        parts.push(it.str);
+        lastX = it.x + (it.w || 0);
+        curY = it.y;
+      });
+      if (parts.length) lines.push(parts.join(''));
+      return lines.join('\n');
+    }
+    const parts = [];
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      parts.push(itemsToLayoutText(content.items));
+    }
+    return { text: parts.join('\n\n'), pageCount: pdf.numPages };
+  }
+
+  function setStatus(msg, kind) {
+    const el = $('soilPdfStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'text-sm mt-2 ' + (kind === 'error' ? 'text-red-700 dark:text-red-300' : kind === 'ok' ? 'text-green-800 dark:text-green-300' : 'text-gray-600 dark:text-gray-300');
+  }
+
+  function currentSample() {
+    if (!lastResult || !lastResult.samples || !lastResult.samples.length) return null;
+    return lastResult.samples[selectedSample] || lastResult.samples[0];
+  }
+
+  function renderConfirm() {
+    const box = $('soilPdfConfirm');
+    if (!box) return;
+    if (!lastResult) { box.innerHTML = ''; box.classList.add('hidden'); return; }
+    box.classList.remove('hidden');
+    if (!lastResult.ok) {
+      box.innerHTML = '<div class="rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 p-3 text-sm">' +
+        escapeHtml(lastResult.error || 'Could not parse this PDF.') +
+        '<p class="mt-2">Fall back to manual entry. Nothing was written to the form.</p></div>';
+      return;
+    }
+    const samples = lastResult.samples;
+    let html = '';
+    if (lastResult.unverifiedLayout || lastResult.warning) {
+      html += '<div class="mb-2 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 p-2 text-xs font-semibold text-amber-950 dark:text-amber-100">AGVISE layout checked against one real printed ticket. Confirm every value against the PDF before applying. Identifiers from that ticket were not stored in the app. K, Zn, and EC method defaults (EC 1:1, Zn DTPA, K ammonium acetate) remain UNVERIFIED when the ticket does not name a method.</div>';
+    }
+    if (samples.length > 1) {
+      html += '<label class="block text-xs font-medium mb-1">This PDF has ' + samples.length + ' samples / fields. Pick one:</label>';
+      html += '<select id="soilPdfSamplePick" class="mb-3 w-full max-w-lg border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">';
+      samples.forEach(function (s, i) {
+        const lab = (s.meta && s.meta.label) || ('Sample ' + (i + 1));
+        html += '<option value="' + i + '"' + (i === selectedSample ? ' selected' : '') + '>' + escapeHtml(lab) + '</option>';
+      });
+      html += '</select>';
+    }
+    const sample = currentSample();
+    const fields = (sample && sample.fields) || [];
+    html += '<div class="overflow-x-auto"><table class="min-w-full text-xs border border-gray-200 dark:border-gray-600">';
+    html += '<thead><tr class="bg-gray-50 dark:bg-gray-800">';
+    html += '<th class="p-2 text-left">Apply</th><th class="p-2 text-left">Field</th><th class="p-2 text-left">On the PDF</th><th class="p-2 text-left">Interpreted value</th><th class="p-2 text-left">Conversion / note</th><th class="p-2 text-left">Status</th>';
+    html += '</tr></thead><tbody>';
+    fields.forEach(function (f, i) {
+      const st = f.confidence === 'high' ? 'Read' : (f.confidence === 'uncertain' ? 'Uncertain — not applied unless you check it' : 'Could not read');
+      const rowClass = f.confidence === 'high' ? '' : 'bg-amber-50 dark:bg-amber-900/20';
+      const checked = f.apply ? ' checked' : '';
+      const disabled = f.confidence === 'missing' && (f.value == null || f.value === '') ? '' : '';
+      html += '<tr class="' + rowClass + '" data-i="' + i + '">';
+      html += '<td class="p-2"><input type="checkbox" class="soil-pdf-apply rounded" data-i="' + i + '"' + checked + ' /></td>';
+      html += '<td class="p-2 font-medium">' + escapeHtml(f.label || f.key) + '</td>';
+      html += '<td class="p-2 text-gray-600 dark:text-gray-300">' + escapeHtml(f.raw == null ? '—' : f.raw) + '</td>';
+      html += '<td class="p-2"><input type="text" class="soil-pdf-val w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded px-2 py-1" data-i="' + i + '" value="' + escapeHtml(f.value == null ? '' : f.value) + '" /></td>';
+      html += '<td class="p-2 text-gray-600 dark:text-gray-300">' + escapeHtml([f.conversion, f.note].filter(Boolean).join(' ')) + '</td>';
+      html += '<td class="p-2">' + escapeHtml(st) + '</td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="mt-3 flex flex-wrap gap-2">';
+    html += '<button type="button" id="soilPdfApplyBtn" class="px-3 py-1.5 rounded-lg bg-dfc-red text-white hover:opacity-90">Apply checked values to the form</button>';
+    html += '<button type="button" id="soilPdfClearBtn" class="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700">Clear parsed ticket</button>';
+    html += '</div>';
+    html += '<p class="mt-2 text-xs text-gray-500">The PDF stays in this browser tab only (not uploaded, not saved). Reload or Clear drops it. Calculation runs after you apply, using the form values you confirmed.</p>';
+    box.innerHTML = html;
+
+    const pick = $('soilPdfSamplePick');
+    if (pick) pick.addEventListener('change', function () {
+      selectedSample = parseInt(pick.value, 10) || 0;
+      renderConfirm();
+    });
+    box.querySelectorAll('.soil-pdf-val').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        const i = parseInt(inp.getAttribute('data-i'), 10);
+        const f = currentSample().fields[i];
+        const raw = inp.value.trim();
+        if (raw === '') { f.value = null; return; }
+        if (f.key && /Units|Method|Lab|Date|Prev|Field|Sample|State/.test(f.key) || f.key === 'soilLab' || f.key === 'soilPMethod' || f.key === 'soilKMethod' || f.key === 'soilZnMethod' || f.key === 'soilECMethod' || f.key === 'soilNUnits' || f.key === 'soilClUnits' || f.key === 'soilSUnits' || f.key === 'soilPrev' || f.key === 'soilFieldId' || f.key === 'soilSampleId' || f.key === 'soilSampleDate') {
+          f.value = raw;
+        } else {
+          const n = Number(raw);
+          f.value = isNaN(n) ? raw : n;
+        }
+      });
+    });
+    box.querySelectorAll('.soil-pdf-apply').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        const i = parseInt(cb.getAttribute('data-i'), 10);
+        currentSample().fields[i].apply = cb.checked;
+      });
+    });
+    $('soilPdfApplyBtn').addEventListener('click', applyToForm);
+    $('soilPdfClearBtn').addEventListener('click', clearParsed);
+  }
+
+  function applyToForm() {
+    const sample = currentSample();
+    if (!sample) return;
+    let n = 0, skipped = 0;
+    sample.fields.forEach(function (f) {
+      if (!f.apply) { skipped++; return; }
+      const el = document.getElementById(f.key);
+      if (!el) { skipped++; return; }
+      if (el.type === 'checkbox') el.checked = !!f.value;
+      else el.value = f.value == null ? '' : f.value;
+      n++;
+    });
+    setStatus('Applied ' + n + ' confirmed value(s) to the form. ' + skipped + ' left blank or unchecked. Recalculating.', 'ok');
+    if (typeof root.updateSoilSSum === 'function') root.updateSoilSSum();
+    if (typeof root.calcSoilRates === 'function') root.calcSoilRates();
+    const results = $('soilResults');
+    if (results) results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function clearParsed() {
+    lastResult = null;
+    lastFileName = null;
+    sessionPdf = null;
+    selectedSample = 0;
+    const input = $('soilPdfFile');
+    if (input) input.value = '';
+    renderConfirm();
+    setStatus('Parsed ticket cleared. The form was not wiped; edit it by hand as needed.');
+  }
+
+  async function onFile(ev) {
+    const file = ev.target && ev.target.files && ev.target.files[0];
+    if (!file) return;
+    if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') {
+      setStatus('Please choose a PDF file.', 'error');
+      return;
+    }
+    lastResult = null;
+    lastFileName = file.name;
+    selectedSample = 0;
+    renderConfirm();
+    setStatus('Reading “' + file.name + '” in this browser (nothing is sent to a server)…');
+    try {
+      const extracted = await extractPdfText(file);
+      lastFileName = file.name;
+      lastResult = (root.DFCSoilPdf ? root.DFCSoilPdf.parseText(extracted.text, { pageCount: extracted.pageCount }) : { ok: false, error: 'Parser script did not load.' });
+      selectedSample = 0;
+      if (!lastResult.ok) setStatus(lastResult.error || 'Could not parse this PDF.', 'error');
+      else setStatus('Parsed ' + lastResult.samples.length + ' sample(s) from “' + file.name + '”. Confirm the table, then apply. Layout is UNVERIFIED.', 'ok');
+      renderConfirm();
+    } catch (err) {
+      setStatus('Could not read this PDF in the browser: ' + (err && err.message ? err.message : String(err)) + '. Enter the ticket by hand.', 'error');
+      lastResult = { ok: false, error: String(err && err.message || err) };
+      renderConfirm();
+    }
+  }
+
+  function init() {
+    const input = $('soilPdfFile');
+    if (input) input.addEventListener('change', onFile);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  root.DFCSoilPdfUI = {
+    extractPdfText: extractPdfText,
+    applyToForm: applyToForm,
+    clearParsed: clearParsed,
+    getResult: function () { return lastResult; },
+    getSessionPdf: function () { return sessionPdf ? { name: sessionPdf.name, size: sessionPdf.size } : null; }
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
 
   </script>
 </body>
