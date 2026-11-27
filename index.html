@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- DFC_CATALOG_MARKER 2026-11-27
+     Fixes published Nov 27, 2026. Prices effective Nov 16, 2026 (unchanged). -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -104,23 +106,23 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
       <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 card-hover">
         <div class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">NH3</div>
-        <div class="mt-1 text-2xl font-bold text-dfc-red">$895<span class="text-sm font-normal text-gray-500">/ton</span></div>
-        <div class="text-xs text-gray-400 mt-1">$0.546/lb N · Reg ~$962</div>
+        <div class="mt-1 text-2xl font-bold text-dfc-red" id="spotlightNh3Price">$895<span class="text-sm font-normal text-gray-500">/ton</span></div>
+        <div class="text-xs text-gray-400 mt-1" id="spotlightNh3Sub">$0.546/lb N (full cost) · Reg ~$962</div>
       </div>
       <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 card-hover">
         <div class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Urea</div>
-        <div class="mt-1 text-2xl font-bold text-green-700 dark:text-green-400">$620<span class="text-sm font-normal text-gray-500">/ton</span></div>
-        <div class="text-xs text-gray-400 mt-1">$0.674/lb N · Reg ~$683</div>
+        <div class="mt-1 text-2xl font-bold text-green-700 dark:text-green-400" id="spotlightUreaPrice">$620<span class="text-sm font-normal text-gray-500">/ton</span></div>
+        <div class="text-xs text-gray-400 mt-1" id="spotlightUreaSub">$0.674/lb N (full cost) · Reg ~$683</div>
       </div>
       <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 card-hover">
         <div class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">MAP</div>
-        <div class="mt-1 text-2xl font-bold text-blue-700 dark:text-blue-400">$990<span class="text-sm font-normal text-gray-500">/ton</span></div>
-        <div class="text-xs text-gray-400 mt-1">$0.952/lb P · Reg ~$958</div>
+        <div class="mt-1 text-2xl font-bold text-blue-700 dark:text-blue-400" id="spotlightMapPrice">$990<span class="text-sm font-normal text-gray-500">/ton</span></div>
+        <div class="text-xs text-gray-400 mt-1" id="spotlightMapSub">$0.952/lb P (full cost) · Reg ~$958</div>
       </div>
       <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 card-hover">
         <div class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Potash</div>
-        <div class="mt-1 text-2xl font-bold text-amber-600">$490<span class="text-sm font-normal text-gray-500">/ton</span></div>
-        <div class="text-xs text-gray-400 mt-1">$0.408/lb K · Reg ~$494</div>
+        <div class="mt-1 text-2xl font-bold text-amber-600" id="spotlightPotashPrice">$490<span class="text-sm font-normal text-gray-500">/ton</span></div>
+        <div class="text-xs text-gray-400 mt-1" id="spotlightPotashSub">$0.408/lb K (full cost) · Reg ~$494</div>
       </div>
     </div>
 
@@ -148,6 +150,7 @@
         <button onclick="showTool('rate')" class="tool-tab px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300" data-tool="rate"><i class="fas fa-flask mr-1"></i> App Rate</button>
         <button onclick="showTool('blend')" class="tool-tab px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300" data-tool="blend"><i class="fas fa-layer-group mr-1"></i> Blend</button>
         <button onclick="showTool('units')" class="tool-tab px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300" data-tool="units"><i class="fas fa-exchange-alt mr-1"></i> Units</button>
+        <button onclick="showTool('soil')" class="tool-tab px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300" data-tool="soil"><i class="fas fa-vial mr-1"></i> Soil test</button>
       </div>
 
       <!-- NPK $/lb -->
@@ -157,30 +160,38 @@
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Select Product</label>
             <select id="calcProduct" onchange="loadProduct()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
               <option value="">— Custom / Select —</option>
-              <option value="nh3" data-n="82" data-p="0" data-k="0" data-s="0" data-price="895">NH3 (82-0-0) · $895</option>
-              <option value="urea" data-n="46" data-p="0" data-k="0" data-s="0" data-price="620">Urea (46-0-0) · $620</option>
-              <option value="uan28" data-n="28" data-p="0" data-k="0" data-s="0" data-price="">28-0-0 · Call</option>
-              <option value="uan32" data-n="32" data-p="0" data-k="0" data-s="0" data-price="">32-0-0 · Call</option>
-              <option value="ats" data-n="12" data-p="0" data-k="0" data-s="26" data-price="">ATS (12-0-0-26S) · Call</option>
-              <option value="app" data-n="10" data-p="34" data-k="0" data-s="0" data-price="">10-34-0 · Call</option>
-              <option value="optigold" data-n="6" data-p="20" data-k="5" data-s="2" data-price="6">Optistart Gold (6-20-5-2S) · $6/gal</option>
-              <option value="s6246" data-n="6" data-p="24" data-k="6" data-s="0" data-price="">6-24-6 · Call</option>
-              <option value="s7235" data-n="7" data-p="23" data-k="5" data-s="0" data-price="">7-23-5 · Call</option>
-              <option value="s82054" data-n="8" data-p="20" data-k="5" data-s="4" data-price="">8-20-5-4S · Call</option>
-              <option value="kts" data-n="0" data-p="0" data-k="25" data-s="17" data-price="">KTS (0-0-25-17S) · Call</option>
-              <option value="map" data-n="11" data-p="52" data-k="0" data-s="0" data-price="990">MAP (11-52-0) · $990</option>
-              <option value="40rock" data-n="12" data-p="40" data-k="0" data-s="6.5" data-price="995">40 Rock (12-40-0-6.5S-1Zn) · $995</option>
-              <option value="potash" data-n="0" data-p="0" data-k="60" data-s="0" data-price="490">Potash (0-0-60) · $490</option>
-              <option value="ams" data-n="21" data-p="0" data-k="0" data-s="24" data-price="505">AMS (21-0-0-24S) · $505</option>
-              <option value="poly4" data-n="0" data-p="0" data-k="14" data-s="19" data-price="485">Poly4 (0-0-14-19S) · $485</option>
-              <option value="superu" data-n="46" data-p="0" data-k="0" data-s="0" data-price="">SuperU (46-0-0 w/ NBPT & DCD) · Call</option>
-              <option value="rhizosorb" data-n="8" data-p="39" data-k="0" data-s="0" data-price="">RhizoSorb (8-39-0) · Call</option>
-              <option value="sul4r" data-n="0" data-p="0" data-k="0" data-s="17" data-price="485">Sul4r-Plus (0-0-0-17S-21Ca w/Fulvic Acid) · $485</option>
+              <option value="nh3" data-n="82" data-p="0" data-k="0" data-s="0" data-price="895" data-unit="ton" data-lbpergal="0">NH3 (82-0-0) · $895</option>
+              <option value="urea" data-n="46" data-p="0" data-k="0" data-s="0" data-price="620" data-unit="ton" data-lbpergal="0">Urea (46-0-0) · $620</option>
+              <option value="uan28" data-n="28" data-p="0" data-k="0" data-s="0" data-price="" data-unit="ton" data-lbpergal="10.6">28-0-0 · Call</option>
+              <option value="uan32" data-n="32" data-p="0" data-k="0" data-s="0" data-price="" data-unit="ton" data-lbpergal="11.06">32-0-0 · Call</option>
+              <option value="ats" data-n="12" data-p="0" data-k="0" data-s="26" data-price="" data-unit="ton" data-lbpergal="11.1">ATS (12-0-0-26S) · Call</option>
+              <option value="app" data-n="10" data-p="34" data-k="0" data-s="0" data-price="" data-unit="ton" data-lbpergal="11.65">10-34-0 · Call</option>
+              <option value="optigold" data-n="6" data-p="20" data-k="5" data-s="2" data-price="6" data-unit="gal" data-lbpergal="11.0">Optistart Gold (6-20-5-2S) · $6/gal</option>
+              <option value="s6246" data-n="6" data-p="24" data-k="6" data-s="0" data-price="" data-unit="ton" data-lbpergal="11.22">6-24-6 · Call</option>
+              <option value="s7235" data-n="7" data-p="23" data-k="5" data-s="0" data-price="" data-unit="ton" data-lbpergal="11.1">7-23-5 · Call</option>
+              <option value="s82054" data-n="8" data-p="20" data-k="5" data-s="4" data-price="" data-unit="ton" data-lbpergal="11.4">8-20-5-4S · Call</option>
+              <option value="kts" data-n="0" data-p="0" data-k="25" data-s="17" data-price="" data-unit="ton" data-lbpergal="12.2">KTS (0-0-25-17S) · Call</option>
+              <option value="map" data-n="11" data-p="52" data-k="0" data-s="0" data-price="990" data-unit="ton" data-lbpergal="0">MAP (11-52-0) · $990</option>
+              <option value="40rock" data-n="12" data-p="40" data-k="0" data-s="6.5" data-price="995" data-unit="ton" data-lbpergal="0">40 Rock (12-40-0-6.5S-1Zn) · $995</option>
+              <option value="potash" data-n="0" data-p="0" data-k="60" data-s="0" data-price="490" data-unit="ton" data-lbpergal="0">Potash (0-0-60) · $490</option>
+              <option value="ams" data-n="21" data-p="0" data-k="0" data-s="24" data-price="505" data-unit="ton" data-lbpergal="0">AMS (21-0-0-24S) · $505</option>
+              <option value="poly4" data-n="0" data-p="0" data-k="14" data-s="19" data-price="485" data-unit="ton" data-lbpergal="0">Poly4 (0-0-14-19S) · $485</option>
+              <option value="superu" data-n="46" data-p="0" data-k="0" data-s="0" data-price="" data-unit="ton" data-lbpergal="0">SuperU (46-0-0 w/ NBPT & DCD) · Call</option>
+              <option value="rhizosorb" data-n="8" data-p="39" data-k="0" data-s="0" data-price="" data-unit="ton" data-lbpergal="0">RhizoSorb (8-39-0) · Call</option>
+              <option value="sul4r" data-n="0" data-p="0" data-k="0" data-s="17" data-price="485" data-unit="ton" data-lbpergal="0">Sul4r-Plus (0-0-0-17S-21Ca w/Fulvic Acid) · $485</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Price ($/ton)</label>
-            <input type="number" id="calcPrice" value="530" step="1" min="0" oninput="calculateNPK()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Price</label>
+            <div class="flex gap-1.5">
+              <input type="number" id="calcPrice" value="620" step="0.01" min="0" oninput="calculateNPK()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+              <select id="calcPriceUnit" onchange="calculateNPK()" class="border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-2 py-2 text-sm shrink-0">
+                <option value="ton" selected>$/ton</option>
+                <option value="gal">$/gal</option>
+              </select>
+            </div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mt-1 mb-1">Density (lb/gal), used when price is $/gal</label>
+            <input type="number" id="calcDensity" value="" step="0.01" min="0" placeholder="e.g. 11.0" oninput="calculateNPK()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">N % · P₂O₅ % · K₂O % · S %</label>
@@ -198,7 +209,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-green-50 dark:bg-green-900/30 rounded-lg p-3 text-center border border-green-100 dark:border-green-800">
             <div class="text-xs font-medium text-green-700 dark:text-green-400 uppercase">$/lb N</div>
-            <div class="text-xl font-bold text-green-800 dark:text-green-300 mt-1" id="resultN">$0.576</div>
+            <div class="text-xl font-bold text-green-800 dark:text-green-300 mt-1" id="resultN">$0.674</div>
           </div>
           <div class="bg-blue-50 dark:bg-blue-900/30 rounded-lg p-3 text-center border border-blue-100 dark:border-blue-800">
             <div class="text-xs font-medium text-blue-700 dark:text-blue-400 uppercase">$/lb P₂O₅</div>
@@ -213,7 +224,44 @@
             <div class="text-xl font-bold text-purple-800 dark:text-purple-300 mt-1" id="resultS">—</div>
           </div>
         </div>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">Formula: $/ton ÷ (analysis % × 20) = $/lb nutrient</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">Formula: $/ton ÷ (analysis % × 20) = $/lb nutrient. The first row is <strong>full-cost</strong> (not additive). The credit row nets out N (and optionally S) at the reference prices below. If the price is $/gal, it is first converted to $/ton using density (price × 2000 ÷ lb/gal).</p>
+        <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Reference N for credit</label>
+            <select id="creditNRef" onchange="calculateNPK()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
+              <option value="urea" selected>Urea ($/lb N)</option>
+              <option value="nh3">NH3 ($/lb N)</option>
+              <option value="custom">Custom $/lb N</option>
+            </select>
+            <input type="number" id="creditNCustom" value="0.674" step="0.001" min="0" oninput="calculateNPK()" class="mt-1 w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">% of N credited</label>
+            <input type="number" id="creditNPct" value="100" min="0" max="100" step="10" oninput="calculateNPK()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Reference S for credit ($/lb)</label>
+            <input type="number" id="creditSRef" value="0" step="0.001" min="0" placeholder="0 = do not credit S" oninput="calculateNPK()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3" id="creditResults">
+          <div class="bg-gray-50 dark:bg-gray-700/40 rounded-lg p-3 text-center border border-gray-200 dark:border-gray-600">
+            <div class="text-xs font-medium text-gray-500 uppercase">Credit $/lb N</div>
+            <div class="text-lg font-bold mt-1" id="creditResultN">—</div>
+          </div>
+          <div class="bg-gray-50 dark:bg-gray-700/40 rounded-lg p-3 text-center border border-gray-200 dark:border-gray-600">
+            <div class="text-xs font-medium text-gray-500 uppercase">Credit $/lb P₂O₅</div>
+            <div class="text-lg font-bold mt-1" id="creditResultP">—</div>
+          </div>
+          <div class="bg-gray-50 dark:bg-gray-700/40 rounded-lg p-3 text-center border border-gray-200 dark:border-gray-600">
+            <div class="text-xs font-medium text-gray-500 uppercase">Credit $/lb K₂O</div>
+            <div class="text-lg font-bold mt-1" id="creditResultK">—</div>
+          </div>
+          <div class="bg-gray-50 dark:bg-gray-700/40 rounded-lg p-3 text-center border border-gray-200 dark:border-gray-600">
+            <div class="text-xs font-medium text-gray-500 uppercase">Credit $/lb S</div>
+            <div class="text-lg font-bold mt-1" id="creditResultS">—</div>
+          </div>
+        </div>
       </div>
 
       <!-- Cost per Acre (multi-product) -->
@@ -289,7 +337,7 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
           <div>
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Nutrient needed</label>
-            <select id="rateNutrient" onchange="calcAppRate()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
+            <select id="rateNutrient" onchange="filterRateProducts()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
               <option value="n">Nitrogen (N)</option>
               <option value="p">Phosphate (P₂O₅)</option>
               <option value="k">Potash (K₂O)</option>
@@ -303,30 +351,30 @@
           <div>
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Product</label>
             <select id="rateProduct" onchange="calcAppRate()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
-              <option value="82" data-name="NH3" data-price="895">NH3 (82-0-0) — N</option>
-              <option value="46" data-name="Urea" data-price="620" selected>Urea (46-0-0) — N</option>
-              <option value="28" data-name="28-0-0" data-price="0">28-0-0 — N</option>
-              <option value="32" data-name="32-0-0" data-price="0">32-0-0 — N</option>
-              <option value="12" data-name="ATS" data-price="0">ATS (12-0-0-26S) — N</option>
-              <option value="26" data-name="ATS" data-price="0">ATS (12-0-0-26S) — S</option>
-              <option value="10" data-name="10-34-0" data-price="0">10-34-0 — N</option>
-              <option value="34" data-name="10-34-0" data-price="0">10-34-0 — P2O5</option>
-              <option value="6" data-name="Optistart Gold" data-price="6">Optistart Gold — N</option>
-              <option value="20" data-name="Optistart Gold" data-price="6">Optistart Gold — P2O5</option>
-              <option value="24" data-name="6-24-6" data-price="0">6-24-6 — P2O5</option>
-              <option value="23" data-name="7-23-5" data-price="0">7-23-5 — P2O5</option>
-              <option value="25" data-name="KTS" data-price="0">KTS — K2O</option>
-              <option value="17" data-name="KTS" data-price="0">KTS — S</option>
-              <option value="21" data-name="AMS" data-price="505">AMS (21-0-0-24S) — N</option>
-              <option value="24" data-name="AMS" data-price="505">AMS (21-0-0-24S) — S</option>
-              <option value="11" data-name="MAP" data-price="990">MAP (11-52-0) — N</option>
-              <option value="52" data-name="MAP" data-price="990">MAP (11-52-0) — P₂O₅</option>
-              <option value="60" data-name="Potash" data-price="490">Potash (0-0-60) — K₂O</option>
-              <option value="40" data-name="40 Rock" data-price="995">40 Rock — P₂O₅</option>
-              <option value="6.5" data-name="40 Rock" data-price="995">40 Rock — S</option>
-              <option value="19" data-name="Poly4" data-price="485">Poly4 — S</option>
-              <option value="17" data-name="Sul4r-Plus" data-price="485">Sul4r-Plus — S</option>
-              <option value="14" data-name="Poly4" data-price="485">Poly4 — K₂O</option>
+              <option value="nh3-n" data-nutrient="n" data-analysis="82" data-name="NH3" data-price="895" data-unit="ton" data-lbpergal="0" data-n="82" data-p="0" data-k="0" data-s="0">NH3 (82-0-0) — N</option>
+              <option value="urea-n" data-nutrient="n" data-analysis="46" data-name="Urea" data-price="620" data-unit="ton" data-lbpergal="0" data-n="46" data-p="0" data-k="0" data-s="0" selected>Urea (46-0-0) — N</option>
+              <option value="uan28-n" data-nutrient="n" data-analysis="28" data-name="28-0-0" data-price="0" data-unit="ton" data-lbpergal="10.6" data-n="28" data-p="0" data-k="0" data-s="0">28-0-0 — N</option>
+              <option value="uan32-n" data-nutrient="n" data-analysis="32" data-name="32-0-0" data-price="0" data-unit="ton" data-lbpergal="11.06" data-n="32" data-p="0" data-k="0" data-s="0">32-0-0 — N</option>
+              <option value="ats-n" data-nutrient="n" data-analysis="12" data-name="ATS" data-price="0" data-unit="ton" data-lbpergal="11.1" data-n="12" data-p="0" data-k="0" data-s="26">ATS (12-0-0-26S) — N</option>
+              <option value="ats-s" data-nutrient="s" data-analysis="26" data-name="ATS" data-price="0" data-unit="ton" data-lbpergal="11.1" data-n="12" data-p="0" data-k="0" data-s="26">ATS (12-0-0-26S) — S</option>
+              <option value="app-n" data-nutrient="n" data-analysis="10" data-name="10-34-0" data-price="0" data-unit="ton" data-lbpergal="11.65" data-n="10" data-p="34" data-k="0" data-s="0">10-34-0 — N</option>
+              <option value="app-p" data-nutrient="p" data-analysis="34" data-name="10-34-0" data-price="0" data-unit="ton" data-lbpergal="11.65" data-n="10" data-p="34" data-k="0" data-s="0">10-34-0 — P2O5</option>
+              <option value="optigold-n" data-nutrient="n" data-analysis="6" data-name="Optistart Gold" data-price="6" data-unit="gal" data-lbpergal="11.0" data-n="6" data-p="20" data-k="5" data-s="2">Optistart Gold — N</option>
+              <option value="optigold-p" data-nutrient="p" data-analysis="20" data-name="Optistart Gold" data-price="6" data-unit="gal" data-lbpergal="11.0" data-n="6" data-p="20" data-k="5" data-s="2">Optistart Gold — P2O5</option>
+              <option value="s6246-p" data-nutrient="p" data-analysis="24" data-name="6-24-6" data-price="0" data-unit="ton" data-lbpergal="11.22" data-n="6" data-p="24" data-k="6" data-s="0">6-24-6 — P2O5</option>
+              <option value="s7235-p" data-nutrient="p" data-analysis="23" data-name="7-23-5" data-price="0" data-unit="ton" data-lbpergal="11.1" data-n="7" data-p="23" data-k="5" data-s="0">7-23-5 — P2O5</option>
+              <option value="kts-k" data-nutrient="k" data-analysis="25" data-name="KTS" data-price="0" data-unit="ton" data-lbpergal="12.2" data-n="0" data-p="0" data-k="25" data-s="17">KTS — K2O</option>
+              <option value="kts-s" data-nutrient="s" data-analysis="17" data-name="KTS" data-price="0" data-unit="ton" data-lbpergal="12.2" data-n="0" data-p="0" data-k="25" data-s="17">KTS — S</option>
+              <option value="ams-n" data-nutrient="n" data-analysis="21" data-name="AMS" data-price="505" data-unit="ton" data-lbpergal="0" data-n="21" data-p="0" data-k="0" data-s="24">AMS (21-0-0-24S) — N</option>
+              <option value="ams-s" data-nutrient="s" data-analysis="24" data-name="AMS" data-price="505" data-unit="ton" data-lbpergal="0" data-n="21" data-p="0" data-k="0" data-s="24">AMS (21-0-0-24S) — S</option>
+              <option value="map-n" data-nutrient="n" data-analysis="11" data-name="MAP" data-price="990" data-unit="ton" data-lbpergal="0" data-n="11" data-p="52" data-k="0" data-s="0">MAP (11-52-0) — N</option>
+              <option value="map-p" data-nutrient="p" data-analysis="52" data-name="MAP" data-price="990" data-unit="ton" data-lbpergal="0" data-n="11" data-p="52" data-k="0" data-s="0">MAP (11-52-0) — P₂O₅</option>
+              <option value="potash-k" data-nutrient="k" data-analysis="60" data-name="Potash" data-price="490" data-unit="ton" data-lbpergal="0" data-n="0" data-p="0" data-k="60" data-s="0">Potash (0-0-60) — K₂O</option>
+              <option value="rock40-p" data-nutrient="p" data-analysis="40" data-name="40 Rock" data-price="995" data-unit="ton" data-lbpergal="0" data-n="12" data-p="40" data-k="0" data-s="6.5">40 Rock — P₂O₅</option>
+              <option value="rock40-s" data-nutrient="s" data-analysis="6.5" data-name="40 Rock" data-price="995" data-unit="ton" data-lbpergal="0" data-n="12" data-p="40" data-k="0" data-s="6.5">40 Rock — S</option>
+              <option value="poly4-s" data-nutrient="s" data-analysis="19" data-name="Poly4" data-price="485" data-unit="ton" data-lbpergal="0" data-n="0" data-p="0" data-k="14" data-s="19">Poly4 — S</option>
+              <option value="sul4r-s" data-nutrient="s" data-analysis="17" data-name="Sul4r-Plus" data-price="485" data-unit="ton" data-lbpergal="0" data-n="0" data-p="0" data-k="0" data-s="17">Sul4r-Plus — S</option>
+              <option value="poly4-k" data-nutrient="k" data-analysis="14" data-name="Poly4" data-price="485" data-unit="ton" data-lbpergal="0" data-n="0" data-p="0" data-k="14" data-s="19">Poly4 — K₂O</option>
             </select>
           </div>
           <div>
@@ -334,10 +382,14 @@
             <input type="number" id="rateAcres" value="160" min="0" step="1" oninput="calcAppRate()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div class="bg-green-50 dark:bg-green-900/30 rounded-lg p-4 text-center border border-green-100 dark:border-green-800">
             <div class="text-xs font-medium text-green-700 dark:text-green-400 uppercase">lbs product / acre</div>
             <div class="text-2xl font-bold text-green-800 dark:text-green-300 mt-1" id="ratePerAcre">—</div>
+          </div>
+          <div class="bg-indigo-50 dark:bg-indigo-900/30 rounded-lg p-4 text-center border border-indigo-100 dark:border-indigo-800">
+            <div class="text-xs font-medium text-indigo-700 dark:text-indigo-400 uppercase">gal / acre</div>
+            <div class="text-2xl font-bold text-indigo-800 dark:text-indigo-300 mt-1" id="rateGals">—</div>
           </div>
           <div class="bg-blue-50 dark:bg-blue-900/30 rounded-lg p-4 text-center border border-blue-100 dark:border-blue-800">
             <div class="text-xs font-medium text-blue-700 dark:text-blue-400 uppercase">Total tons needed</div>
@@ -348,12 +400,13 @@
             <div class="text-2xl font-bold text-amber-800 dark:text-amber-300 mt-1" id="rateCost">—</div>
           </div>
         </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3" id="rateCoNutrients"></p>
       </div>
 
       <!-- Blend calculator -->
       <div id="tool-blend" class="tool-panel p-5 hidden">
         <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">
-          Build a custom dry blend from target grade and preferred sources. Build order: <strong>P → S → K → N</strong> (credits nutrients already supplied by multi-nutrient products).
+          Build a custom blend from a target grade and preferred sources. The solver <strong>solves the nutrient equations</strong> for the selected sources (it does not finish nutrients one at a time). Filler is shown as its own row. NH3 is kept out of the dry-blend source list. Elemental-S products are flagged.
         </p>
         <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-4">
           <div id="blendNWrap">
@@ -482,8 +535,19 @@
             </div>
           </div>
           <div class="space-y-3">
-            <h4 class="font-semibold text-sm">Liquid (approx)</h4>
-            <p class="text-xs text-gray-500">28-0-0 ≈ 10.6 lb/gal · ATS ≈ 11.1 lb/gal</p>
+            <h4 class="font-semibold text-sm">Liquid</h4>
+            <select id="uDensityProduct" onchange="fromGals()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm mb-1">
+              <option value="10.6" selected>28-0-0 · 10.6 lb/gal</option>
+              <option value="11.06">32-0-0 · 11.06 lb/gal</option>
+              <option value="11.1">ATS · 11.1 lb/gal</option>
+              <option value="11.65">10-34-0 · 11.65 lb/gal</option>
+              <option value="11.0">Optistart Gold · 11.0 lb/gal (confirm)</option>
+              <option value="11.22">6-24-6 · 11.22 lb/gal</option>
+              <option value="11.1">7-23-5 · 11.1 lb/gal (confirm)</option>
+              <option value="11.4">8-20-5-4 · 11.4 lb/gal (confirm)</option>
+              <option value="12.2">KTS · 12.2 lb/gal</option>
+            </select>
+            <p class="text-xs text-gray-500" id="uGalTonNote">≈ 188.7 gal/ton at 10.6 lb/gal</p>
             <div class="flex gap-2 items-center">
               <input type="number" id="uGals" value="100" oninput="fromGals()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
               <span class="text-sm w-16">gal</span>
@@ -497,6 +561,89 @@
       </div>
     </div>
 
+
+      <!-- Soil test (stub — Adam/Sam own rate logic) -->
+      <div id="tool-soil" class="tool-panel p-5 hidden">
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">Enter a soil report. <strong>Recommended rates are not computed here.</strong> Adam owns N/MRTN and P/K build logic; Sam owns soil-test interpretation and lime. See <span class="font-mono text-xs">proposed/soil-test-tool-spec.md</span>.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Recommendation set</label>
+            <select id="soilState" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
+              <option value="nd">North Dakota (NDSU)</option>
+              <option value="mn">Minnesota (UMN)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Crop</label>
+            <select id="soilCrop" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
+              <option>Corn grain</option><option>Corn silage</option><option>HRSW / durum</option>
+              <option>Winter wheat</option><option>Soybean</option><option>Sugarbeet</option><option>Sunflower</option><option>Barley</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Previous crop</label>
+            <select id="soilPrev" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
+              <option>None / other</option><option>Soybean / dry bean / grain legume</option>
+              <option>Alfalfa / sweet clover</option><option>Sugarbeet (by leaf color)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">0–6" nitrate-N (lb/acre)</label>
+            <input type="number" id="soilN06" min="0" step="1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">6–24" nitrate-N (lb/acre)</label>
+            <input type="number" id="soilN624" min="0" step="1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Olsen P, 0–6" (ppm)</label>
+            <input type="number" id="soilOlsenP" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Bray P, 0–6" (ppm)</label>
+            <input type="number" id="soilBrayP" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Soil-test K, 0–6" (ppm)</label>
+            <input type="number" id="soilK" min="0" step="1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Smectite:illite (ND K)</label>
+            <select id="soilSmectite" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
+              <option value="unknown">Not specified</option>
+              <option value="high">High (> 3.5) — 200 ppm critical (corn)</option>
+              <option value="low">Low (≤ 3.5) — 150 ppm critical (corn)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Organic matter (%)</label>
+            <input type="number" id="soilOM" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">pH</label>
+            <input type="number" id="soilPH" min="0" max="14" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Buffer pH (MN lime)</label>
+            <input type="number" id="soilBufPH" min="0" max="14" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">EC / salts</label>
+            <input type="number" id="soilEC" min="0" step="0.1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">DTPA Zn (ppm)</label>
+            <input type="number" id="soilZn" min="0" step="0.01" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">2-ft chloride (lb/acre)</label>
+            <input type="number" id="soilCl" min="0" step="1" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div id="soilStubOut" class="rounded-lg border border-blue-200 bg-blue-50 dark:bg-blue-900/20 dark:border-blue-800 p-4 text-sm text-blue-900 dark:text-blue-200">
+          No fertilizer rates are calculated in this stub. When Adam and Sam provide the tables listed in the soil-test spec, this panel will output lbs N, P₂O₅, K₂O, S, Zn, Cl, and lime (ENP/ECCE) per acre, then hand those needs to the $/acre and quote tools.
+        </div>
+      </div>
     <!-- Export Bar -->
     <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 mb-6 no-print flex flex-col sm:flex-row gap-3 items-center justify-between">
       <div class="flex items-center gap-3">
@@ -620,11 +767,11 @@
                 <td class="px-4 py-3.5 text-gray-600 dark:text-gray-400">21-0-0-24S</td>
                 <td class="px-4 py-3.5 text-right"><span class="badge-price px-3 py-1 rounded-full font-semibold text-sm">$505/ton</span></td>
               </tr>
-              <tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="poly4" data-product="Poly4" data-analysis="0-0-14-19S-11Ca-4Mg" data-price="485" data-unit="ton">
+              <tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="poly4" data-product="Poly4" data-analysis="0-0-14-19S-12Ca-3.6Mg" data-price="485" data-unit="ton">
                 <td class="px-3 py-3 no-print"><input type="checkbox" class="product-checkbox" onchange="updateSelectedCount()" /></td>
-                <td class="px-3 py-3 no-print"><i class="fas fa-star star-btn" onclick="toggleFavorite(this)" data-product="Poly4" data-analysis="0-0-14-19S-11Ca-4Mg" data-price="485" data-unit="ton"></i></td>
+                <td class="px-3 py-3 no-print"><i class="fas fa-star star-btn" onclick="toggleFavorite(this)" data-product="Poly4" data-analysis="0-0-14-19S-12Ca-3.6Mg" data-price="485" data-unit="ton"></i></td>
                 <td class="px-4 py-3.5 font-medium">Poly4</td>
-                <td class="px-4 py-3.5 text-gray-600 dark:text-gray-400">0-0-14-19S-11Ca-4Mg</td>
+                <td class="px-4 py-3.5 text-gray-600 dark:text-gray-400">0-0-14-19S-12Ca-3.6Mg</td>
                 <td class="px-4 py-3.5 text-right"><span class="badge-price px-3 py-1 rounded-full font-semibold text-sm">$485/ton</span></td>
               </tr>
               <tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="sul4r-plus sul4r" data-product="Sul4r-Plus" data-analysis="0-0-0-17S-21Ca w/Fulvic Acid" data-price="485" data-unit="ton">
@@ -791,18 +938,18 @@
                 <td class="px-4 py-3.5 text-gray-600 dark:text-gray-400">0-0-0-17S-21Ca</td>
                 <td class="px-4 py-3.5 text-right"><span class="badge-call px-3 py-1 rounded-full font-semibold text-sm">Call</span></td>
               </tr>
-              <tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="am-chlor" data-product="Am-Chlor" data-analysis="25-0-0-64S" data-price="Call" data-unit="">
+              <tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="am-chlor" data-product="Am-Chlor" data-analysis="25-0-0-66Cl" data-price="Call" data-unit="">
                 <td class="px-3 py-3 no-print"><input type="checkbox" class="product-checkbox" onchange="updateSelectedCount()" /></td>
-                <td class="px-3 py-3 no-print"><i class="fas fa-star star-btn" onclick="toggleFavorite(this)" data-product="Am-Chlor" data-analysis="25-0-0-64S" data-price="Call" data-unit=""></i></td>
+                <td class="px-3 py-3 no-print"><i class="fas fa-star star-btn" onclick="toggleFavorite(this)" data-product="Am-Chlor" data-analysis="25-0-0-66Cl" data-price="Call" data-unit=""></i></td>
                 <td class="px-4 py-3.5 font-medium">Am-Chlor</td>
-                <td class="px-4 py-3.5 text-gray-600 dark:text-gray-400">25-0-0-64S</td>
+                <td class="px-4 py-3.5 text-gray-600 dark:text-gray-400">25-0-0-66Cl</td>
                 <td class="px-4 py-3.5 text-right"><span class="badge-call px-3 py-1 rounded-full font-semibold text-sm">Call</span></td>
               </tr>
-              <tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="pell lime" data-product="Pell Lime" data-analysis="—" data-price="Call" data-unit="">
+              <tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="pell lime" data-product="Pell Lime" data-analysis="36Ca · CCE 94% · ECCE 91%" data-price="Call" data-unit="">
                 <td class="px-3 py-3 no-print"><input type="checkbox" class="product-checkbox" onchange="updateSelectedCount()" /></td>
-                <td class="px-3 py-3 no-print"><i class="fas fa-star star-btn" onclick="toggleFavorite(this)" data-product="Pell Lime" data-analysis="—" data-price="Call" data-unit=""></i></td>
+                <td class="px-3 py-3 no-print"><i class="fas fa-star star-btn" onclick="toggleFavorite(this)" data-product="Pell Lime" data-analysis="36Ca · CCE 94% · ECCE 91%" data-price="Call" data-unit=""></i></td>
                 <td class="px-4 py-3.5 font-medium">Pell Lime</td>
-                <td class="px-4 py-3.5 text-gray-600 dark:text-gray-400">—</td>
+                <td class="px-4 py-3.5 text-gray-600 dark:text-gray-400">36Ca · CCE 94% · ECCE 91%</td>
                 <td class="px-4 py-3.5 text-right"><span class="badge-call px-3 py-1 rounded-full font-semibold text-sm">Call</span></td>
               </tr>
             </tbody>
@@ -819,7 +966,10 @@
         <li>• Prices subject to change without notice.</li>
         <li>• “Call” items — contact your local DFC representative for current pricing and availability.</li>
         <li>• Ask about micros and fertilizer additives.</li>
-        <li>• Regional averages shown for comparison only; actual local market may vary.</li>
+        <li>• Regional averages shown for comparison only; actual local market may vary. “Reg” figures are undated illustrations.</li>
+        <li>• Am-Chlor is shown as 25-0-0-66Cl (ammonium chloride; no S). The official 11.16 price-list PDF still says 25-0-0-64S — that PDF was not edited; Cole should correct it there too.</li>
+        <li>• Supercal Gypsum matches Calcium Products SuperCal SO4 (17% sulfate S, 21% Ca). Poly4 Ca/Mg were aligned to Anglo American’s published oxides as elemental 12Ca-3.6Mg.</li>
+        <li>• Tiger 90 (and Arctic S) are elemental S. NDSU: do not use elemental S to correct a same-year S deficiency.</li>
       </ul>
     </div>
 
@@ -837,7 +987,7 @@
   <footer class="bg-gray-100 dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 mt-12 py-6">
     <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500 dark:text-gray-400">
       <p>© 2026 Central Dakota Frontier Cooperative · Farmer-owned</p>
-      <p class="mt-1 text-xs">Dashboard · Prices effective 8/17/2026</p>
+      <p class="mt-1 text-xs">Dashboard · Prices effective <span id="priceAsOfFooter">Nov 16, 2026</span></p>
     </div>
   </footer>
 
@@ -874,6 +1024,20 @@
       </div>
       <div class="p-6 space-y-4 text-sm">
         <div class="border-l-4 border-dfc-red pl-4">
+          <div class="font-semibold">November 27, 2026</div>
+          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
+            <li>• Single product catalog; blend tool now uses an equation solver; quotes warn when an analysis is missing and when S is elemental</li>
+            <li>• Fixed $/gal and $/acre math; removed the silent 11 lb/gal default</li>
+            <li>• Am-Chlor corrected to 25-0-0-66Cl (ammonium chloride; no S). The 11.16 price-list PDF still says 25-0-0-64S</li>
+            <li>• Poly4 Ca/Mg aligned to Anglo American published oxides as 12Ca-3.6Mg (K and S were already correct)</li>
+            <li>• Supercal Gypsum confirmed as Calcium Products SuperCal SO4 (17S-21Ca, unchanged)</li>
+            <li>• Pell Lime analysis taken from the Calcium Products 98G / SuperCal 98G published spec (36% Ca, 94% CCE, 91% ECCE). DFC’s bag SKU is still unconfirmed if it is a different generic pell-lime</li>
+            <li>• Densities confirmed: Optistart Gold 11.0 lb/gal, 7-23-5 11.1 lb/gal, 8-20-5-4S 11.4 lb/gal. Crystal Green remains 7-33-0-9Mg</li>
+            <li>• Soil-test tab added as a stub (no rates calculated). Zinc sulfate was not added (not on the 11.16 list)</li>
+            <li>• Prices unchanged; still effective November 16, 2026</li>
+          </ul>
+        </div>
+        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
           <div class="font-semibold">November 16, 2026</div>
           <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
             <li>• MAP $980 → $990/ton (effective Nov 16)</li>
@@ -1232,7 +1396,7 @@
           <div>
             <div class="text-xs font-medium text-gray-500 uppercase mb-2">Include on print / PDF</div>
             <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncProducts" class="rounded border-gray-300 text-dfc-red" checked /> Products &amp; prices</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncProducts" class="rounded border-gray-300 text-dfc-red" checked /> Products & prices</label>
               <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncBulk" class="rounded border-gray-300 text-dfc-red" checked /> Bulk order</label>
               <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncAcre" class="rounded border-gray-300 text-dfc-red" /> $/Acre</label>
               <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncBlend" class="rounded border-gray-300 text-dfc-red" checked /> Blend build</label>
@@ -1259,6 +1423,370 @@
     const PRICE_AS_OF_LABEL = "Nov 16, 2026";
     const PRICE_AS_OF_LONG = "November 16, 2026";
 
+/* DFC fertilizer product catalog — single source of truth for the proposed dashboard copy.
+   Not for the live repo. Densities flagged confirm: Optistart Gold 11.0, 7-23-5 11.1, 8-20-5-4 11.4.
+   Crystal Green grade left as listed 7-33-0-9Mg (open: 7-33-0 vs older 5-28-0). */
+(function (root) {
+  const PRODUCT_CATALOG = [
+    { id:'nh3', name:'NH3', category:'ammonia', analysis:'82-0-0', n:82,p:0,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:895, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:false, inNpk:true, densityConfirm:false },
+    { id:'urea', name:'Urea', category:'dry', analysis:'46-0-0', n:46,p:0,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:620, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'map', name:'MAP', category:'dry', analysis:'11-52-0', n:11,p:52,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:990, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'rock40', name:'40 Rock', category:'dry', analysis:'12-40-0-6.5S-1Zn', n:12,p:40,k:0,s:6.5,zn:1,cl:0,ca:0,mg:0,mn:0, sForm:'sulfate', price:995, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'crystalgreen', name:'Crystal Green', category:'dry', analysis:'7-33-0-9Mg', n:7,p:33,k:0,s:0,zn:0,cl:0,ca:0,mg:9,mn:0, sForm:null, price:995, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Grade 7-33-0-9Mg confirmed by Cole, Nov 27, 2026.' },
+    { id:'potash', name:'Potash', category:'dry', analysis:'0-0-60', n:0,p:0,k:60,s:0,zn:0,cl:50,ca:0,mg:0,mn:0, sForm:null, price:490, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Cl ~50% is the NDSU SF882 planning figure for 0-0-60, not a DFC guaranteed analysis.' },
+    { id:'ams', name:'AMS', category:'dry', analysis:'21-0-0-24S', n:21,p:0,k:0,s:24,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:'sulfate', price:505, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'poly4', name:'Poly4', category:'dry', analysis:'0-0-14-19S-12Ca-3.6Mg', n:0,p:0,k:14,s:19,zn:0,cl:0,ca:12,mg:3.6,mn:0, sForm:'sulfate', price:485, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Anglo American POLY4 official composition is 14% K2O, 48% SO3, 17% CaO, 6% MgO (https://www.poly4.com/technical). Elemental S = 48 × 0.4 = 19.2% (Anglo also states 19% S). Elemental Ca = 17 × 0.7147 = 12.1% (shown 12). Elemental Mg = 6 × 0.603 = 3.6%. The previous 11Ca-4Mg listing did not match those published oxide figures; K and S were already correct.' },
+    { id:'sul4r', name:'Sul4r-Plus', category:'dry', analysis:'0-0-0-17S-21Ca w/Fulvic Acid', n:0,p:0,k:0,s:17,zn:0,cl:0,ca:21,mg:0,mn:0, sForm:'sulfate', price:485, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'optigold', name:'Optistart Gold', category:'liquid', analysis:'6-20-5-2S-0.05Mn-0.10Zn', n:6,p:20,k:5,s:2,zn:0.10,cl:0,ca:0,mg:0,mn:0.05, sForm:'sulfate', price:6, unit:'gal', lbPerGal:11.0, liquid:true, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Density 11.0 lb/gal confirmed by Cole, Nov 27, 2026.' },
+    { id:'s6246', name:'6-24-6', category:'liquid', analysis:'6-24-6', n:6,p:24,k:6,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:0, unit:'ton', lbPerGal:11.22, liquid:true, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'s7235', name:'7-23-5', category:'liquid', analysis:'7-23-5', n:7,p:23,k:5,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:0, unit:'ton', lbPerGal:11.1, liquid:true, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Density 11.1 lb/gal confirmed by Cole, Nov 27, 2026.' },
+    { id:'s82054', name:'8-20-5-4', category:'liquid', analysis:'8-20-5-4S-0.5Zn', n:8,p:20,k:5,s:4,zn:0.5,cl:0,ca:0,mg:0,mn:0, sForm:'sulfate', price:0, unit:'ton', lbPerGal:11.4, liquid:true, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Density 11.4 lb/gal confirmed by Cole, Nov 27, 2026.' },
+    { id:'app', name:'10-34-0', category:'liquid', analysis:'10-34-0', n:10,p:34,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:0, unit:'ton', lbPerGal:11.65, liquid:true, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'uan28', name:'28-0-0', category:'liquid', analysis:'28-0-0', n:28,p:0,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:0, unit:'ton', lbPerGal:10.6, liquid:true, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'uan32', name:'32-0-0', category:'liquid', analysis:'32-0-0', n:32,p:0,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:0, unit:'ton', lbPerGal:11.06, liquid:true, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'ats', name:'ATS', category:'liquid', analysis:'12-0-0-26S', n:12,p:0,k:0,s:26,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:'thiosulfate', price:0, unit:'ton', lbPerGal:11.1, liquid:true, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'kts', name:'KTS', category:'liquid', analysis:'0-0-25-17S', n:0,p:0,k:25,s:17,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:'thiosulfate', price:0, unit:'ton', lbPerGal:12.2, liquid:true, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'esn', name:'ESN', category:'other', analysis:'44-0-0', n:44,p:0,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:0, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Polymer-coated urea.' },
+    { id:'superu', name:'SuperU', category:'other', analysis:'46-0-0 w/ NBPT & DCD', n:46,p:0,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:0, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'croplex', name:'Croplex', category:'other', analysis:'12-40-0-10S', n:12,p:40,k:0,s:10,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:'mixed', price:0, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Often 5% sulfate S + 5% elemental S (MES10-type). Split plant-available S from the tag before treating all 10% as current-year sulfate.' },
+    { id:'rhizosorb', name:'RhizoSorb', category:'other', analysis:'8-39-0', n:8,p:39,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:0, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'pkplus', name:'PkPlus', category:'other', analysis:'0-24-6-9S-15Ca-2Mg', n:0,p:24,k:6,s:9,zn:0,cl:0,ca:15,mg:2,mn:0, sForm:'sulfate', price:0, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'arctics', name:'Arctic S', category:'other', analysis:'11-0-0-75S', n:11,p:0,k:0,s:75,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:'elemental', price:0, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Urea-based with micronized elemental S. Do not treat all 75% S as current-year sulfate; split from the tag.' },
+    { id:'tiger90', name:'Tiger 90', category:'other', analysis:'0-0-0-90S', n:0,p:0,k:0,s:90,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:'elemental', price:0, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Elemental S. NDSU SF882: a same-year S deficiency should be filled with sulfate or thiosulfate, not elemental S.' },
+    { id:'supercal', name:'Supercal Gypsum', category:'other', analysis:'0-0-0-17S-21Ca', n:0,p:0,k:0,s:17,zn:0,cl:0,ca:21,mg:0,mn:0, sForm:'sulfate', price:0, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Matches Calcium Products SuperCal SO4 (SO4 pelletized gypsum): 17% sulfate sulfur, 21% calcium, 92% calcium sulfate dihydrate. Not SuperCal 98G (lime; 36% Ca, no S). Source: https://www.calciumproducts.com/wp-content/uploads/2019/03/Spec-Sheet_SO4.pdf. Analysis unchanged from the 11.16 list.' },
+    { id:'amchlor', name:'Am-Chlor', category:'other', analysis:'25-0-0-66Cl', n:25,p:0,k:0,s:0,zn:0,cl:66,ca:0,mg:0,mn:0, sForm:null, price:0, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Ammonium chloride, not a sulfur product. Fertilizer-grade NH4Cl is about 25% N and 66% Cl, with no S (Havlin et al., 1999, tabulated at Oklahoma State University NUE: https://www.nue.okstate.edu/N_Fertilizers/Ammonium_chloride.htm). Theoretical NH4Cl is 26.2% N and 66.3% Cl; the common guarantee is 25-0-0-66Cl. The 11.16 (and 11.09) price-list PDF still says 25-0-0-64S — Cole should correct the PDF; this proposed copy does not edit the PDF.' },
+    { id:'pelllime', name:'Pell Lime', category:'other', analysis:'36Ca · CCE 94% · ECCE 91%', n:0,p:0,k:0,s:0,zn:0,cl:0,ca:36,mg:0.5,mn:0, sForm:null, price:0, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:false, inNpk:false, densityConfirm:false, cce:94, ecce:91, enpPct:90, notes:'DFC lists this only as “Pell Lime.” It is paired on the list with Supercal Gypsum (Calcium Products SuperCal SO4). The manufacturer’s published pelletized lime sold with that gypsum is Calcium Products 98G (also marketed as SuperCal 98G): 36% Ca, <0.5% Mg, 94% CCE, 91% ECCE; Minnesota ENP 90% (1,800 lb ENP/ton). Sources: https://www.calciumproducts.com/wp-content/uploads/2019/03/Spec-Sheet_98G.pdf and the 98G product manual. Confirm the exact SKU if DFC’s bag is a different generic pell-lime (those often have a lower ECCE).' }
+  ];
+
+  function findProduct(idOrName) {
+    if (!idOrName) return null;
+    const key = String(idOrName);
+    return PRODUCT_CATALOG.find(p => p.id === key || p.name === key) || null;
+  }
+
+  function isPriced(p) {
+    return p && p.price && p.price > 0;
+  }
+
+  function priceLabel(p) {
+    if (!p) return 'Call';
+    if (!isPriced(p)) return 'Call';
+    return '$' + p.price + '/' + (p.unit || 'ton');
+  }
+
+  function analysisOf(p) {
+    return p ? (p.analysis || '') : '';
+  }
+
+  function pricePerTon(price, unit, density) {
+    if (!price) return 0;
+    if (unit === 'gal') {
+      const dens = parseFloat(density) || 0;
+      if (dens <= 0) return NaN;
+      return price * 2000 / dens;
+    }
+    return price;
+  }
+
+  function fullCostPerLb(pricePerTonVal, analysisPct) {
+    if (!(analysisPct > 0) || !isFinite(pricePerTonVal)) return null;
+    return pricePerTonVal / (analysisPct * 20);
+  }
+
+  function creditSecondary(p, pricePerTonVal, refNPerLb, nCreditPct, refSPerLb) {
+    const nCredit = ((p.n || 0) * 20) * (refNPerLb || 0) * ((nCreditPct == null ? 100 : nCreditPct) / 100);
+    const sCredit = ((p.s || 0) * 20) * (refSPerLb || 0);
+    const remain = pricePerTonVal - nCredit - sCredit;
+    const out = { remain: remain, nCredit: nCredit, sCredit: sCredit, p: null, k: null, s: null };
+    if ((p.p || 0) > 0) out.p = remain / (p.p * 20);
+    if ((p.k || 0) > 0) out.k = (pricePerTonVal - nCredit) / (p.k * 20);
+    if ((p.s || 0) > 0) out.s = (pricePerTonVal - nCredit) / (p.s * 20);
+    return out;
+  }
+
+  function gaussianSolve(A, b) {
+    const n = b.length;
+    if (!n) return [];
+    const M = A.map((row, i) => row.slice().concat([b[i]]));
+    for (let i = 0; i < n; i++) {
+      let max = i;
+      for (let r = i + 1; r < n; r++) {
+        if (Math.abs(M[r][i]) > Math.abs(M[max][i])) max = r;
+      }
+      if (Math.abs(M[max][i]) < 1e-12) return null;
+      const tmp = M[i]; M[i] = M[max]; M[max] = tmp;
+      const piv = M[i][i];
+      for (let c = i; c <= n; c++) M[i][c] /= piv;
+      for (let r = 0; r < n; r++) {
+        if (r === i) continue;
+        const f = M[r][i];
+        for (let c = i; c <= n; c++) M[r][c] -= f * M[i][c];
+      }
+    }
+    return M.map(row => row[n]);
+  }
+
+  // Least squares for possibly rectangular A (m nutrients × k products): solve A^T A x = A^T t
+  function leastSquares(A, t) {
+    const m = A.length;
+    const k = A[0].length;
+    const ATA = Array.from({ length: k }, () => Array(k).fill(0));
+    const ATt = Array(k).fill(0);
+    for (let i = 0; i < k; i++) {
+      for (let j = 0; j < k; j++) {
+        let s = 0;
+        for (let r = 0; r < m; r++) s += A[r][i] * A[r][j];
+        ATA[i][j] = s;
+      }
+      let s = 0;
+      for (let r = 0; r < m; r++) s += A[r][i] * t[r];
+      ATt[i] = s;
+    }
+    return gaussianSolve(ATA, ATt);
+  }
+
+  // targets are percent (e.g. 20, 10, 5, 5). sourceIds unique-or-not product ids for n,p,k,s.
+  function solveBlend(targets, sourceIds) {
+    const keys = ['n', 'p', 'k', 's'];
+    const t = keys.map(k => (parseFloat(targets[k]) || 0) / 100);
+    const orderedIds = [];
+    sourceIds.forEach(id => { if (id && !orderedIds.includes(id)) orderedIds.push(id); });
+    const prods = orderedIds.map(findProduct).filter(Boolean);
+    const result = { ok: false, fractions: {}, filler: 1, delivered: { n:0,p:0,k:0,s:0 }, warnings: [], notes: [], products: prods };
+    if (!prods.length) {
+      result.warnings.push('Select at least one source.');
+      return result;
+    }
+    const A = keys.map(nut => prods.map(p => (p[nut] || 0) / 100));
+    let x = (prods.length === keys.length) ? gaussianSolve(A, t) : leastSquares(A, t);
+    if (!x) {
+      result.warnings.push('Target is not reachable with these sources (singular mix).');
+      return result;
+    }
+    let negative = false;
+    x = x.map(v => {
+      if (v < -1e-4) { negative = true; return v; }
+      return v < 0 ? 0 : v;
+    });
+    if (negative) {
+      result.warnings.push('Target is not reachable with these sources without a negative inclusion. Showing the raw solve; adjust sources or targets.');
+    }
+    const delivered = { n:0, p:0, k:0, s:0 };
+    let sum = 0;
+    prods.forEach((p, i) => {
+      const frac = x[i];
+      result.fractions[p.id] = frac;
+      sum += frac;
+      keys.forEach(nut => { delivered[nut] += frac * (p[nut] || 0); });
+    });
+    result.delivered = delivered;
+    result.filler = 1 - sum;
+    if (sum > 1.02) {
+      result.warnings.push('Ingredients sum to ' + (sum * 100).toFixed(1) + '% of the blend — reduce the target analysis or change sources.');
+    }
+    if (result.filler < -0.001) result.filler = 1 - sum;
+    keys.forEach(nut => {
+      const err = Math.abs(delivered[nut] - (targets[nut] || 0));
+      if (err > 0.6) {
+        result.warnings.push('Delivered ' + nut.toUpperCase() + ' is ' + delivered[nut].toFixed(1) + ' vs target ' + (targets[nut] || 0) + '.');
+      }
+    });
+    prods.forEach(p => {
+      if (p.sForm === 'elemental') {
+        result.notes.push(p.name + ' is elemental S. NDSU: do not use elemental S to fill a same-year S deficiency.');
+      }
+      if (p.sForm === 'mixed') {
+        result.notes.push(p.name + ' has mixed S forms — do not treat all listed S as current-year sulfate.');
+      }
+    });
+    result.ok = result.warnings.length === 0 || result.warnings.every(w => w.indexOf('Delivered') === -1 && w.indexOf('not reachable') === -1);
+    // Mark ok if we hit targets within 0.6 even with a filler warning
+    const hits = keys.every(nut => Math.abs(delivered[nut] - (targets[nut] || 0)) <= 0.6);
+    result.hitsTarget = hits;
+    if (hits && !negative && sum <= 1.02) result.ok = true;
+    return result;
+  }
+
+  const api = {
+    PRODUCT_CATALOG, findProduct, isPriced, priceLabel, analysisOf,
+    pricePerTon, fullCostPerLb, creditSecondary, gaussianSolve, leastSquares, solveBlend
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.DFCCatalog = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+    function catalogList() { return (typeof DFCCatalog !== 'undefined') ? DFCCatalog.PRODUCT_CATALOG : []; }
+    function catalogFind(id) { return DFCCatalog ? DFCCatalog.findProduct(id) : null; }
+
+    function quoteAnalysis(name) {
+      const p = catalogFind(name);
+      if (!p) return { missing: true, n:0, p:0, k:0, s:0, zn:0, cl:0, ca:0, mg:0, mn:0, unit:'ton', lbPerGal:0, name: name };
+      return p;
+    }
+    const QUOTE_ANALYSIS = new Proxy({}, {
+      get: function(_, name) { return quoteAnalysis(name); }
+    });
+
+    function refreshAcreProducts() {
+      return catalogList().filter(p => p.inAcre).map(p => ({
+        name: p.name, price: p.price, unit: p.unit || 'ton',
+        n: p.n, p: p.p, k: p.k, s: p.s, zn: p.zn, cl: p.cl, ca: p.ca, mg: p.mg, mn: p.mn,
+        lbPerGal: p.lbPerGal || 0, sForm: p.sForm || null, liquid: !!p.liquid
+      }));
+    }
+    var ACRE_PRODUCTS = [];
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+    }
+
+    function renderCatalogTables() {
+      const root = document.getElementById('productsContainer');
+      if (!root || !DFCCatalog) return;
+      const sections = {
+        ammonia: { title: 'Ammonia', icon: 'fa-flask' },
+        dry: { title: 'Dry Fertilizer', icon: 'fa-seedling' },
+        liquid: { title: 'Liquid', icon: 'fa-tint' },
+        other: { title: 'Other Products', icon: 'fa-boxes' }
+      };
+      let html = '';
+      Object.keys(sections).forEach(cat => {
+        const meta = sections[cat];
+        const rows = catalogList().filter(p => p.category === cat);
+        html += '<section class="product-section" data-category="' + cat + '">';
+        html += '<div class="section-header text-white px-5 py-3 rounded-t-xl flex items-center gap-2"><i class="fas ' + meta.icon + '"></i><h2 class="font-semibold text-lg">' + meta.title + '</h2></div>';
+        html += '<div class="bg-white dark:bg-gray-800 rounded-b-xl shadow-sm border border-t-0 border-gray-100 dark:border-gray-700 overflow-hidden">';
+        html += '<table class="w-full text-sm"><thead class="bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 uppercase text-xs"><tr>';
+        html += '<th class="px-3 py-3 w-8 no-print"></th><th class="px-3 py-3 w-8 no-print"></th>';
+        html += '<th class="px-4 py-3 text-left">Product</th><th class="px-4 py-3 text-left">Analysis</th><th class="px-4 py-3 text-right">Price</th>';
+        html += '</tr></thead><tbody>';
+        rows.forEach(p => {
+          const call = !p.price;
+          const priceTxt = call ? 'Call' : ('$' + p.price + '/' + (p.unit || 'ton'));
+          const badge = call ? 'badge-call' : 'badge-price';
+          const unit = p.unit || 'ton';
+          const priceVal = call ? 'Call' : String(p.price);
+          let note = '';
+          if (p.openFlag) note = ' <span class="text-xs text-amber-700 dark:text-amber-300" title="' + escapeHtml(p.openFlag) + '">confirm</span>';
+          if (p.sForm === 'elemental') note += ' <span class="text-xs text-amber-700 dark:text-amber-300">elemental S</span>';
+          html += '<tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="' + escapeHtml((p.name + ' ' + p.id).toLowerCase()) + '" data-product="' + escapeHtml(p.name) + '" data-analysis="' + escapeHtml(p.analysis) + '" data-price="' + escapeHtml(priceVal) + '" data-unit="' + escapeHtml(unit) + '" data-sform="' + escapeHtml(p.sForm || '') + '">';
+          html += '<td class="px-3 py-3 no-print"><input type="checkbox" class="product-checkbox" onchange="updateSelectedCount()" /></td>';
+          html += '<td class="px-3 py-3 no-print"><i class="fas fa-star star-btn" onclick="toggleFavorite(this)" data-product="' + escapeHtml(p.name) + '" data-analysis="' + escapeHtml(p.analysis) + '" data-price="' + escapeHtml(priceVal) + '" data-unit="' + escapeHtml(unit) + '"></i></td>';
+          html += '<td class="px-4 py-3.5 font-medium">' + escapeHtml(p.name) + note + '</td>';
+          html += '<td class="px-4 py-3.5 text-gray-600 dark:text-gray-400">' + escapeHtml(p.analysis) + '</td>';
+          html += '<td class="px-4 py-3.5 text-right"><span class="' + badge + ' px-3 py-1 rounded-full font-semibold text-sm">' + priceTxt + '</span></td>';
+          html += '</tr>';
+        });
+        html += '</tbody></table></div></section>';
+      });
+      root.innerHTML = html;
+      if (typeof restoreFavorites === 'function') restoreFavorites();
+    }
+
+    function fillNpkOptions() {
+      const sel = document.getElementById('calcProduct');
+      if (!sel) return;
+      const cur = sel.value;
+      sel.innerHTML = '<option value="">— Custom / Select —</option>';
+      catalogList().filter(p => p.inNpk).forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.dataset.n = p.n; opt.dataset.p = p.p; opt.dataset.k = p.k; opt.dataset.s = p.s;
+        opt.dataset.zn = p.zn || 0; opt.dataset.cl = p.cl || 0; opt.dataset.ca = p.ca || 0;
+        opt.dataset.price = p.price ? String(p.price) : '';
+        opt.dataset.unit = p.unit || 'ton';
+        opt.dataset.lbpergal = String(p.lbPerGal || 0);
+        const pl = p.price ? (' · $' + p.price + '/' + (p.unit || 'ton')) : ' · Call';
+        opt.textContent = p.name + ' (' + p.analysis + ')' + pl;
+        sel.appendChild(opt);
+      });
+      if (cur) sel.value = cur;
+    }
+
+    function fillAppRateOptions() {
+      const sel = document.getElementById('rateProduct');
+      if (!sel) return;
+      const nuts = [
+        { key:'n', label:'N' }, { key:'p', label:'P₂O₅' }, { key:'k', label:'K₂O' }, { key:'s', label:'S' },
+        { key:'zn', label:'Zn' }, { key:'cl', label:'Cl' }
+      ];
+      sel.innerHTML = '';
+      catalogList().filter(p => p.inAcre).forEach(p => {
+        nuts.forEach(nu => {
+          if (!((p[nu.key] || 0) > 0)) return;
+          const opt = document.createElement('option');
+          opt.value = p.id + '-' + nu.key;
+          opt.dataset.nutrient = nu.key;
+          opt.dataset.analysis = String(p[nu.key]);
+          opt.dataset.name = p.name;
+          opt.dataset.price = String(p.price || 0);
+          opt.dataset.unit = p.unit || 'ton';
+          opt.dataset.lbpergal = String(p.lbPerGal || 0);
+          opt.dataset.n = p.n; opt.dataset.p = p.p; opt.dataset.k = p.k; opt.dataset.s = p.s;
+          opt.dataset.zn = p.zn || 0; opt.dataset.cl = p.cl || 0; opt.dataset.sform = p.sForm || '';
+          opt.textContent = p.name + ' (' + p.analysis + ') — ' + nu.label;
+          if (p.id === 'urea' && nu.key === 'n') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      });
+      if (typeof filterRateProducts === 'function') filterRateProducts();
+    }
+
+    function fillBlendSources() {
+      function fill(selId, nut, preferred) {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        const cur = sel.value || preferred;
+        sel.innerHTML = '';
+        catalogList().filter(p => p.inBlend && (p[nut] || 0) > 0).forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          const extra = [];
+          if (p.liquid) extra.push('liquid');
+          if (p.sForm === 'elemental') extra.push('elemental S');
+          opt.textContent = p.name + ' · ' + p.analysis + (extra.length ? ' (' + extra.join(', ') + ')' : '');
+          sel.appendChild(opt);
+        });
+        if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+        else if (preferred && [...sel.options].some(o => o.value === preferred)) sel.value = preferred;
+      }
+      fill('blendNSource', 'n', 'urea');
+      fill('blendPSource', 'p', 'map');
+      fill('blendKSource', 'k', 'potash');
+      fill('blendSSource', 's', 'ams');
+    }
+
+    function refreshSpotlight() {
+      const map = {
+        nh3: { price:'spotlightNh3Price', sub:'spotlightNh3Sub' },
+        urea: { price:'spotlightUreaPrice', sub:'spotlightUreaSub' },
+        map: { price:'spotlightMapPrice', sub:'spotlightMapSub' },
+        potash: { price:'spotlightPotashPrice', sub:'spotlightPotashSub' }
+      };
+      const regs = { nh3: 962, urea: 683, map: 958, potash: 494 };
+      const labels = { nh3: 'N', urea: 'N', map: 'P', potash: 'K' };
+      const pct = { nh3: 82, urea: 46, map: 52, potash: 60 };
+      Object.keys(map).forEach(id => {
+        const p = catalogFind(id);
+        const priceEl = document.getElementById(map[id].price);
+        const subEl = document.getElementById(map[id].sub);
+        if (!p || !priceEl) return;
+        priceEl.innerHTML = '$' + p.price + '<span class="text-sm font-normal text-gray-500">/ton</span>';
+        const perLb = (p.price / (pct[id] * 20)).toFixed(3);
+        if (subEl) subEl.textContent = '$' + perLb + '/lb ' + labels[id] + ' (full cost) · Reg ~$' + regs[id];
+      });
+    }
+
+    function initCatalogUI() {
+      ACRE_PRODUCTS = refreshAcreProducts();
+      renderCatalogTables();
+      fillNpkOptions();
+      fillAppRateOptions();
+      fillBlendSources();
+      refreshSpotlight();
+    }
+
+
     function formatMoney(n, decimals) {
       if (n == null || isNaN(n)) return '—';
       const d = (decimals == null) ? 0 : decimals;
@@ -1274,8 +1802,16 @@
       if (banner) banner.textContent = PRICE_AS_OF_LABEL;
       const q = document.getElementById('quoteDate');
       if (q) q.value = PRICE_AS_OF_LONG;
+      const foot = document.getElementById('priceAsOfFooter');
+      if (foot) foot.textContent = PRICE_AS_OF_LABEL;
     }
-    document.addEventListener('DOMContentLoaded', applyPriceAsOfDates);
+    document.addEventListener('DOMContentLoaded', function() {
+      applyPriceAsOfDates();
+      initCatalogUI();
+      if (typeof calculateNPK === 'function') calculateNPK();
+      if (typeof filterRateProducts === 'function') filterRateProducts();
+      if (typeof calcBlend === 'function') calcBlend();
+    });
 
     function money(n, decimals) {
       if (n == null || isNaN(n) || n === 0 && decimals === undefined) {
@@ -1345,42 +1881,67 @@
       document.getElementById('calcP').value = opt.dataset.p;
       document.getElementById('calcK').value = opt.dataset.k;
       document.getElementById('calcS').value = opt.dataset.s || 0;
+      const unitEl = document.getElementById('calcPriceUnit');
+      if (unitEl) unitEl.value = opt.dataset.unit || 'ton';
+      const densEl = document.getElementById('calcDensity');
+      if (densEl) densEl.value = opt.dataset.lbpergal || '';
       calculateNPK();
+    }
+    function pricePerTon(price, unit, density) {
+      if (!price) return 0;
+      if (unit === 'gal') {
+        const dens = parseFloat(density) || 0;
+        if (dens <= 0) return NaN;
+        return price * 2000 / dens;
+      }
+      return price;
     }
     function calculateNPK() {
       const price = parseFloat(document.getElementById('calcPrice').value) || 0;
+      const unit = (document.getElementById('calcPriceUnit') && document.getElementById('calcPriceUnit').value) || 'ton';
+      const density = document.getElementById('calcDensity') ? document.getElementById('calcDensity').value : '';
+      const perTon = pricePerTon(price, unit, density);
       const n = parseFloat(document.getElementById('calcN').value) || 0;
       const p = parseFloat(document.getElementById('calcP').value) || 0;
       const k = parseFloat(document.getElementById('calcK').value) || 0;
       const s = parseFloat(document.getElementById('calcS').value) || 0;
-      document.getElementById('resultN').textContent = n > 0 ? '$' + (price / (n * 20)).toFixed(3) : '—';
-      document.getElementById('resultP').textContent = p > 0 ? '$' + (price / (p * 20)).toFixed(3) : '—';
-      document.getElementById('resultK').textContent = k > 0 ? '$' + (price / (k * 20)).toFixed(3) : '—';
-      document.getElementById('resultS').textContent = s > 0 ? '$' + (price / (s * 20)).toFixed(3) : '—';
+      const fmt = (analysis) => {
+        if (!(analysis > 0)) return '—';
+        if (!isFinite(perTon)) return 'n/a';
+        return '$' + (perTon / (analysis * 20)).toFixed(3);
+      };
+      document.getElementById('resultN').textContent = fmt(n);
+      document.getElementById('resultP').textContent = fmt(p);
+      document.getElementById('resultK').textContent = fmt(k);
+      document.getElementById('resultS').textContent = fmt(s);
+      const cn = document.getElementById('creditResultN');
+      const cp = document.getElementById('creditResultP');
+      const ck = document.getElementById('creditResultK');
+      const cs = document.getElementById('creditResultS');
+      if (cn && typeof DFCCatalog !== 'undefined' && isFinite(perTon) && perTon > 0) {
+        let refN = parseFloat(document.getElementById('creditNCustom') && document.getElementById('creditNCustom').value) || 0;
+        const refSel = document.getElementById('creditNRef') && document.getElementById('creditNRef').value;
+        if (refSel === 'urea') refN = DFCCatalog.fullCostPerLb(620, 46);
+        if (refSel === 'nh3') refN = DFCCatalog.fullCostPerLb(895, 82);
+        const pct = parseFloat(document.getElementById('creditNPct') && document.getElementById('creditNPct').value) || 0;
+        const refS = parseFloat(document.getElementById('creditSRef') && document.getElementById('creditSRef').value) || 0;
+        const fake = { n: n, p: p, k: k, s: s };
+        const cred = DFCCatalog.creditSecondary(fake, perTon, refN, pct, refS);
+        const fmtC = (v) => (v == null || !isFinite(v)) ? '—' : '$' + v.toFixed(3);
+        cn.textContent = n > 0 ? '$' + refN.toFixed(3) + ' ref' : '—';
+        cp.textContent = fmtC(cred.p);
+        ck.textContent = fmtC(cred.k);
+        cs.textContent = fmtC(cred.s);
+      } else if (cn) {
+        cn.textContent = cp.textContent = ck.textContent = cs.textContent = '—';
+      }
     }
     calculateNPK();
 
     // Cost per acre — multi product
-    const ACRE_PRODUCTS = [
-      { name: 'NH3', price: 895, unit: 'ton', n: 82, p: 0, k: 0, s: 0, lbPerGal: 0 },
-      { name: 'Urea', price: 620, unit: 'ton', n: 46, p: 0, k: 0, s: 0, lbPerGal: 0 },
-      { name: '28-0-0', price: 0, unit: 'ton', n: 28, p: 0, k: 0, s: 0, lbPerGal: 10.6 },
-      { name: '32-0-0', price: 0, unit: 'ton', n: 32, p: 0, k: 0, s: 0, lbPerGal: 11.06 },
-      { name: 'ATS', price: 0, unit: 'ton', n: 12, p: 0, k: 0, s: 26, lbPerGal: 11.1 },
-      { name: '10-34-0', price: 0, unit: 'ton', n: 10, p: 34, k: 0, s: 0, lbPerGal: 11.65 },
-      { name: 'Optistart Gold', price: 6, unit: 'gal', n: 6, p: 20, k: 5, s: 2, lbPerGal: 11.0 },
-      { name: '6-24-6', price: 0, unit: 'ton', n: 6, p: 24, k: 6, s: 0, lbPerGal: 11.22 },
-      { name: '7-23-5', price: 0, unit: 'ton', n: 7, p: 23, k: 5, s: 0, lbPerGal: 11.1 },
-      { name: '8-20-5-4', price: 0, unit: 'ton', n: 8, p: 20, k: 5, s: 4, lbPerGal: 11.4 },
-      { name: 'KTS', price: 0, unit: 'ton', n: 0, p: 0, k: 25, s: 17, lbPerGal: 12.2 },
-      { name: 'MAP', price: 990, unit: 'ton', n: 11, p: 52, k: 0, s: 0, lbPerGal: 0 },
-      { name: '40 Rock', price: 995, unit: 'ton', n: 12, p: 40, k: 0, s: 6.5, lbPerGal: 0 },
-      { name: 'Potash', price: 490, unit: 'ton', n: 0, p: 0, k: 60, s: 0, lbPerGal: 0 },
-      { name: 'AMS', price: 505, unit: 'ton', n: 21, p: 0, k: 0, s: 24, lbPerGal: 0 },
-      { name: 'Poly4', price: 485, unit: 'ton', n: 0, p: 0, k: 14, s: 19, lbPerGal: 0 },
-      { name: 'Sul4r-Plus', price: 485, unit: 'ton', n: 0, p: 0, k: 0, s: 17, lbPerGal: 0 }
-    ];
-    let acreRowId = 0;
+    ACRE_PRODUCTS = refreshAcreProducts();
+
+        let acreRowId = 0;
 
     function acreProductOptions(selected) {
       return ACRE_PRODUCTS.map(p => {
@@ -1393,6 +1954,16 @@
       }).join('');
     }
 
+    function acreUnitOptions(productName, rateUnit) {
+      const p = (typeof catalogFind === 'function') ? catalogFind(productName) : null;
+      const dens = p ? (p.lbPerGal || 0) : 0;
+      let html = '<option value="lb"' + (rateUnit === 'lb' ? ' selected' : '') + '>lbs / acre</option>';
+      html += '<option value="ton"' + (rateUnit === 'ton' ? ' selected' : '') + '>tons / acre</option>';
+      if (dens > 0) {
+        html += '<option value="gal"' + (rateUnit === 'gal' ? ' selected' : '') + '>gal / acre</option>';
+      }
+      return html;
+    }
     function addAcreRow(preset) {
       const id = 'arow-' + (++acreRowId);
       const name = (preset && preset.name) || 'Urea';
@@ -1412,9 +1983,7 @@
         '</td>' +
         '<td class="py-2 pr-2">' +
           '<select class="acre-unit w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-2 py-1.5 text-sm" onchange="calcAcre()">' +
-            '<option value="lb"' + (rateUnit === 'lb' ? ' selected' : '') + '>lbs / acre</option>' +
-            '<option value="ton"' + (rateUnit === 'ton' ? ' selected' : '') + '>tons / acre</option>' +
-            '<option value="gal"' + (rateUnit === 'gal' ? ' selected' : '') + '>gal / acre</option>' +
+            acreUnitOptions(name, rateUnit) +
           '</select>' +
         '</td>' +
         '<td class="py-2 pr-2 text-right font-medium acre-row-cost">—</td>' +
@@ -1434,7 +2003,7 @@
     function lbsProductPerAcre(rate, rateUnit, prodUnit, lbPerGal) {
       if (rateUnit === 'lb') return rate;
       if (rateUnit === 'ton') return rate * 2000;
-      if (rateUnit === 'gal') return rate * (lbPerGal || 11);
+      if (rateUnit === 'gal') return (lbPerGal > 0) ? rate * lbPerGal : 0;
       return 0;
     }
 
@@ -1546,13 +2115,8 @@
         const k = parseFloat(opt.dataset.k) || 0;
         const s = parseFloat(opt.dataset.s) || 0;
         const lbPerGal = parseFloat(opt.dataset.lbpergal) || 0;
-        let cost = 0;
-        if (prodUnit === 'ton') {
-          if (rateUnit === 'lb') cost = (rate / 2000) * price;
-          else if (rateUnit === 'ton') cost = rate * price;
-        } else if (prodUnit === 'gal' && rateUnit === 'gal') {
-          cost = rate * price;
-        }
+        const priceUnit = (prodUnit === 'gal') ? 'gal' : 'ton';
+        const cost = costPerAcre(rate, rateUnit, price, priceUnit, lbPerGal);
         totalPerAcre += cost;
         const lbs = lbsProductPerAcre(rate, rateUnit, prodUnit, lbPerGal);
         totalProductLbs += lbs;
@@ -1660,221 +2224,127 @@
     addAcreRow({ name: 'Urea', rate: 200, rateUnit: 'lb' });
 
     // App rate helper
+    function filterRateProducts() {
+      const nut = document.getElementById('rateNutrient').value;
+      const sel = document.getElementById('rateProduct');
+      let firstVisible = null;
+      Array.from(sel.options).forEach(o => {
+        const show = o.dataset.nutrient === nut;
+        o.hidden = !show;
+        o.disabled = !show;
+        if (show && !firstVisible) firstVisible = o;
+      });
+      if (sel.selectedOptions[0] && sel.selectedOptions[0].hidden && firstVisible) {
+        sel.value = firstVisible.value;
+      }
+      calcAppRate();
+    }
     function calcAppRate() {
-      const analysis = parseFloat(document.getElementById('rateProduct').value) || 0;
-      const price = parseFloat(document.getElementById('rateProduct').selectedOptions[0].dataset.price) || 0;
+      const opt = document.getElementById('rateProduct').selectedOptions[0];
+      if (!opt) return;
+      const analysis = parseFloat(opt.dataset.analysis || opt.value) || 0;
+      const price = parseFloat(opt.dataset.price) || 0;
+      const unit = opt.dataset.unit || 'ton';
+      const dens = parseFloat(opt.dataset.lbpergal) || 0;
       const lbsNut = parseFloat(document.getElementById('rateLbs').value) || 0;
       const acres = parseFloat(document.getElementById('rateAcres').value) || 0;
       if (!analysis) return;
-      const lbsProductPerAcre = lbsNut / (analysis / 100);
-      const tons = (lbsProductPerAcre * acres) / 2000;
-      const cost = tons * price;
-      document.getElementById('ratePerAcre').textContent = lbsProductPerAcre.toFixed(1) + ' lbs';
+      const lbsPA = lbsNut / (analysis / 100);
+      const tons = (lbsPA * acres) / 2000;
+      let cost = 0;
+      let galPA = 0;
+      if (dens > 0) galPA = lbsPA / dens;
+      if (unit === 'gal') {
+        if (dens > 0) cost = galPA * acres * price;
+      } else if (price > 0) {
+        cost = tons * price;
+      }
+      document.getElementById('ratePerAcre').textContent = lbsPA.toFixed(1) + ' lbs';
+      const galsEl = document.getElementById('rateGals');
+      if (galsEl) galsEl.textContent = dens > 0 ? galPA.toFixed(2) : 'n/a';
       document.getElementById('rateTons').textContent = tons.toFixed(2);
-      document.getElementById('rateCost').textContent = money(cost, 0);
+      document.getElementById('rateCost').textContent = price > 0 ? money(cost, 0) : 'Call';
+      const co = document.getElementById('rateCoNutrients');
+      if (co) {
+        const n = lbsPA * ((parseFloat(opt.dataset.n) || 0) / 100);
+        const p2 = lbsPA * ((parseFloat(opt.dataset.p) || 0) / 100);
+        const k = lbsPA * ((parseFloat(opt.dataset.k) || 0) / 100);
+        const s = lbsPA * ((parseFloat(opt.dataset.s) || 0) / 100);
+        const fmt1 = (v) => {
+          const r = Math.round(v * 10) / 10;
+          return (r % 1 === 0 ? r.toFixed(0) : r.toFixed(1));
+        };
+        co.textContent = 'Also applied: N ' + fmt1(n) + ' · P₂O₅ ' + fmt1(p2) + ' · K₂O ' + fmt1(k) + ' · S ' + fmt1(s) + ' lbs/acre'
+          + (dens > 0 ? ' · ' + dens + ' lb/gal' : '');
+      }
     }
-    calcAppRate();
+    filterRateProducts();
 
     // Blend calculator — driven by NPKS source dropdowns + validation + field rates
     function calcBlend() {
+      const el = document.getElementById('blendResults');
+      if (!el || typeof DFCCatalog === 'undefined') return;
       const targetN = parseFloat(document.getElementById('blendN').value) || 0;
       const targetP = parseFloat(document.getElementById('blendP').value) || 0;
       const targetK = parseFloat(document.getElementById('blendK').value) || 0;
       const targetS = parseFloat(document.getElementById('blendS').value) || 0;
       const tons = parseFloat(document.getElementById('blendTons').value) || 0;
       const nSource = document.getElementById('blendNSource') ? document.getElementById('blendNSource').value : 'urea';
-      const pSource = document.getElementById('blendPSource').value;
+      const pSource = document.getElementById('blendPSource') ? document.getElementById('blendPSource').value : 'map';
       const kSource = document.getElementById('blendKSource') ? document.getElementById('blendKSource').value : 'potash';
-      const sSource = document.getElementById('blendSSource').value;
+      const sSource = document.getElementById('blendSSource') ? document.getElementById('blendSSource').value : 'ams';
       const appRate = parseFloat(document.getElementById('blendAppRate') && document.getElementById('blendAppRate').value) || 0;
       const appAcres = parseFloat(document.getElementById('blendAppAcres') && document.getElementById('blendAppAcres').value) || 0;
-      const el = document.getElementById('blendResults');
 
-      const products = {
-        urea:     { name: 'Urea (46-0-0)', n: 46, p: 0, k: 0, s: 0, price: 620, liquid: false, lbPerGal: 0 },
-        uan28:    { name: '28-0-0', n: 28, p: 0, k: 0, s: 0, price: 0, liquid: true, lbPerGal: 10.6 },
-        uan32:    { name: '32-0-0', n: 32, p: 0, k: 0, s: 0, price: 0, liquid: true, lbPerGal: 11.06 },
-        ats:      { name: 'ATS (12-0-0-26S)', n: 12, p: 0, k: 0, s: 26, price: 0, liquid: true, lbPerGal: 11.1 },
-        app:      { name: '10-34-0', n: 10, p: 34, k: 0, s: 0, price: 0, liquid: true, lbPerGal: 11.65 },
-        optigold: { name: 'Optistart Gold (6-20-5-2S)', n: 6, p: 20, k: 5, s: 2, price: 6, liquid: true, lbPerGal: 11.0, priceUnit: 'gal' },
-        s6246:    { name: '6-24-6', n: 6, p: 24, k: 6, s: 0, price: 0, liquid: true, lbPerGal: 11.22 },
-        s7235:    { name: '7-23-5', n: 7, p: 23, k: 5, s: 0, price: 0, liquid: true, lbPerGal: 11.1 },
-        s82054:   { name: '8-20-5-4S', n: 8, p: 20, k: 5, s: 4, price: 0, liquid: true, lbPerGal: 11.4 },
-        kts:      { name: 'KTS (0-0-25-17S)', n: 0, p: 0, k: 25, s: 17, price: 0, liquid: true, lbPerGal: 12.2 },
-        map:      { name: 'MAP (11-52-0)', n: 11, p: 52, k: 0, s: 0, price: 990, liquid: false, lbPerGal: 0 },
-        rock40:   { name: '40 Rock (12-40-0-6.5S-1Zn)', n: 12, p: 40, k: 0, s: 6.5, price: 995, liquid: false, lbPerGal: 0 },
-        potash:   { name: 'Potash (0-0-60)', n: 0, p: 0, k: 60, s: 0, price: 490, liquid: false, lbPerGal: 0 },
-        ams:      { name: 'AMS (21-0-0-24S)', n: 21, p: 0, k: 0, s: 24, price: 505, liquid: false, lbPerGal: 0 },
-        poly4:    { name: 'Poly4 (0-0-14-19S)', n: 0, p: 0, k: 14, s: 19, price: 485, liquid: false, lbPerGal: 0 },
-        sul4r:    { name: 'Sul4r-Plus (0-0-0-17S-21Ca w/Fulvic Acid)', n: 0, p: 0, k: 0, s: 17, price: 485, liquid: false, lbPerGal: 0 }
-      };
-
-      let mix = { urea: 0, uan28: 0, uan32: 0, ats: 0, app: 0, optigold: 0, s6246: 0, s7235: 0, s82054: 0, kts: 0, map: 0, rock40: 0, potash: 0, ams: 0, poly4: 0, sul4r: 0 };
       const warnings = [];
       const notes = [];
-      const liquidKeys = ['uan28', 'uan32', 'ats', 'app', 'optigold', 's6246', 's7235', 's82054', 'kts'];
-
-      // Source clarity notes
-      if (nSource === 'map' && pSource === 'map') notes.push('MAP is both P and N source — extra MAP for N will raise P above target.');
-      if (nSource === 'rock40' && pSource === 'rock40') notes.push('40 Rock is both P and N source — extra for N will raise P and S.');
-      if (nSource === 'ams' && sSource === 'ams') notes.push('AMS is both S and N source — extra AMS for N will raise S above target.');
-      if (nSource === 'ats' && sSource === 'ats') notes.push('ATS is both S and N source — amounts are balanced where possible.');
-      if (nSource === 'app' && pSource === 'app') notes.push('10-34-0 is both P and N source — extra for N will raise P.');
-      if (kSource === 'poly4' && sSource === 'poly4') notes.push('Poly4 is both K and S source — amounts are balanced for both nutrients where possible.');
-      if (kSource === 'kts' && sSource === 'kts') notes.push('KTS is both K and S source — amounts are balanced where possible.');
-      if ([nSource, pSource, kSource, sSource].filter(x => ['optigold','s6246','s7235','s82054'].includes(x)).length > 1) {
-        notes.push('Starter liquids supply N, P, K (and sometimes S) together — using the same starter for multiple roles can overshoot some nutrients.');
-      }
-      if (liquidKeys.includes(nSource) || liquidKeys.includes(pSource) || liquidKeys.includes(kSource) || liquidKeys.includes(sSource)) {
-        notes.push('Liquid products count by weight toward the nutrient plan. Gallons use listed densities.');
-      }
-
-      function pAnalysis(key) { return products[key].p; }
-
-      // 1) P first
-      if (targetP > 0) {
-        if (pSource === 'map') mix.map = targetP / 52;
-        else if (pSource === 'app') mix.app = targetP / 34;
-        else if (pSource === 'optigold') mix.optigold = targetP / 20;
-        else if (pSource === 's6246') mix.s6246 = targetP / 24;
-        else if (pSource === 's7235') mix.s7235 = targetP / 23;
-        else if (pSource === 's82054') mix.s82054 = targetP / 20;
-        else mix.rock40 = targetP / 40;
-      }
-
-      // Helper nutrient totals from current mix
-      function currentS() {
-        return mix.rock40 * 6.5 + mix.ats * 26 + mix.kts * 17 + mix.optigold * 2 + mix.s82054 * 4 + mix.ams * 24 + mix.poly4 * 19 + mix.sul4r * 17;
-      }
-      function currentK() {
-        return mix.potash * 60 + mix.poly4 * 14 + mix.kts * 25 + mix.optigold * 5 + mix.s6246 * 6 + mix.s7235 * 5 + mix.s82054 * 5;
-      }
-      function currentN() {
-        return mix.urea * 46 + mix.uan28 * 28 + mix.uan32 * 32 + mix.ats * 12 + mix.app * 10 + mix.optigold * 6 + mix.s6246 * 6 + mix.s7235 * 7 + mix.s82054 * 8 + mix.map * 11 + mix.rock40 * 12 + mix.ams * 21;
-      }
-      function currentP() {
-        return mix.map * 52 + mix.rock40 * 40 + mix.app * 34 + mix.optigold * 20 + mix.s6246 * 24 + mix.s7235 * 23 + mix.s82054 * 20;
-      }
-
-      // 2) K (before S finish so Poly4/KTS/starters can supply S)
-      let kStillNeeded = Math.max(0, targetK - currentK());
-      if (kStillNeeded > 0) {
-        if (kSource === 'poly4') mix.poly4 = mix.poly4 + (kStillNeeded / 14);
-        else if (kSource === 'kts') mix.kts = mix.kts + (kStillNeeded / 25);
-        else if (kSource === 'optigold') mix.optigold = mix.optigold + (kStillNeeded / 5);
-        else if (kSource === 's6246') mix.s6246 = mix.s6246 + (kStillNeeded / 6);
-        else if (kSource === 's7235') mix.s7235 = mix.s7235 + (kStillNeeded / 5);
-        else if (kSource === 's82054') mix.s82054 = mix.s82054 + (kStillNeeded / 5);
-        else mix.potash = kStillNeeded / 60;
-      }
-
-      // 3) Finish S
-      let sStillNeeded = Math.max(0, targetS - currentS());
-      if (sStillNeeded > 0) {
-        if (sSource === 'ams') mix.ams = mix.ams + (sStillNeeded / 24);
-        else if (sSource === 'sul4r') mix.sul4r = mix.sul4r + (sStillNeeded / 17);
-        else if (sSource === 'ats') mix.ats = mix.ats + (sStillNeeded / 26);
-        else if (sSource === 'kts') mix.kts = mix.kts + (sStillNeeded / 17);
-        else if (sSource === 'optigold') mix.optigold = mix.optigold + (sStillNeeded / 2);
-        else if (sSource === 's82054') mix.s82054 = mix.s82054 + (sStillNeeded / 4);
-        else mix.poly4 = mix.poly4 + (sStillNeeded / 19);
-      }
-
-      // 4) Finish N
-      let nStillNeeded = Math.max(0, targetN - currentN());
-      if (nStillNeeded > 0) {
-        if (nSource === 'ams') mix.ams = mix.ams + (nStillNeeded / 21);
-        else if (nSource === 'uan28') mix.uan28 = nStillNeeded / 28;
-        else if (nSource === 'uan32') mix.uan32 = nStillNeeded / 32;
-        else if (nSource === 'ats') mix.ats = mix.ats + (nStillNeeded / 12);
-        else if (nSource === 'app') mix.app = mix.app + (nStillNeeded / 10);
-        else if (nSource === 'optigold') mix.optigold = mix.optigold + (nStillNeeded / 6);
-        else if (nSource === 's6246') mix.s6246 = mix.s6246 + (nStillNeeded / 6);
-        else if (nSource === 's7235') mix.s7235 = mix.s7235 + (nStillNeeded / 7);
-        else if (nSource === 's82054') mix.s82054 = mix.s82054 + (nStillNeeded / 8);
-        else if (nSource === 'map') mix.map = mix.map + (nStillNeeded / 11);
-        else if (nSource === 'rock40') mix.rock40 = mix.rock40 + (nStillNeeded / 12);
-        else mix.urea = nStillNeeded / 46;
-      }
-
-      const orderKeys = ['urea', 'uan28', 'uan32', 'ats', 'app', 'optigold', 's6246', 's7235', 's82054', 'kts', 'map', 'rock40', 'potash', 'ams', 'poly4', 'sul4r'];
-      let sumFrac = orderKeys.reduce((a, k) => a + mix[k], 0);
-      let filler = Math.max(0, 1 - sumFrac);
-
-      const delN = currentN();
-      const delP = currentP();
-      const delK = currentK();
-      const delS = currentS();
-
-      // Validation
       if (targetN + targetP + targetK + targetS > 100) {
         warnings.push('Target nutrients sum to more than 100% — not physically possible in one blend.');
-      }
-      if (sumFrac > 1.02) {
-        warnings.push('Ingredients sum to ' + (sumFrac * 100).toFixed(0) + '% of the blend — reduce target analysis or change sources.');
-      }
-      if (sumFrac > 0.0001 && sumFrac < 0.85 && (targetN + targetP + targetK + targetS) > 5) {
-        notes.push('Blend is only ' + (sumFrac * 100).toFixed(0) + '% nutrient products — rest would be filler/carrier.');
-      }
-      const tol = 0.6;
-      if (targetN > 0 && Math.abs(delN - targetN) > tol) {
-        if (delN > targetN + tol) warnings.push('Delivered N (' + delN.toFixed(1) + '%) is above target ' + targetN + '% (common when MAP/AMS/40 Rock also supply N).');
-        else warnings.push('Delivered N (' + delN.toFixed(1) + '%) is below target ' + targetN + '%.');
-      }
-      if (targetP > 0 && Math.abs(delP - targetP) > tol) {
-        if (delP > targetP + tol) warnings.push('Delivered P₂O₅ (' + delP.toFixed(1) + '%) is above target ' + targetP + '% (often when MAP/40 Rock is also used for N).');
-        else warnings.push('Delivered P₂O₅ (' + delP.toFixed(1) + '%) is below target ' + targetP + '%.');
-      }
-      if (targetK > 0 && Math.abs(delK - targetK) > tol) {
-        if (delK > targetK + tol) warnings.push('Delivered K₂O (' + delK.toFixed(1) + '%) is above target ' + targetK + '%.');
-        else warnings.push('Delivered K₂O (' + delK.toFixed(1) + '%) is below target ' + targetK + '%.');
-      }
-      if (targetS > 0 && Math.abs(delS - targetS) > tol) {
-        if (delS > targetS + tol) warnings.push('Delivered S (' + delS.toFixed(1) + '%) is above target ' + targetS + '% (often when AMS/Poly4/40 Rock also used for other nutrients).');
-        else warnings.push('Delivered S (' + delS.toFixed(1) + '%) is below target ' + targetS + '%.');
       }
       if (!targetN && !targetP && !targetK && !targetS) {
         warnings.push('Enter at least one target nutrient %.');
       }
 
+      const solved = DFCCatalog.solveBlend(
+        { n: targetN, p: targetP, k: targetK, s: targetS },
+        [nSource, pSource, kSource, sSource]
+      );
+      solved.warnings.forEach(w => warnings.push(w));
+      solved.notes.forEach(n => notes.push(n));
+
+      const ids = Object.keys(solved.fractions);
+      const prods = ids.map(id => DFCCatalog.findProduct(id)).filter(Boolean);
+      let hasLiquid = prods.some(p => p.liquid && (solved.fractions[p.id] || 0) > 0.0005);
+      let hasDry = prods.some(p => !p.liquid && (solved.fractions[p.id] || 0) > 0.0005);
+      if (hasLiquid && hasDry) notes.push('Program mixes dry and liquid products — treat as a nutrient program, not a single physical dry blend.');
+      else if (hasLiquid && !hasDry) notes.push('All-liquid nutrient program. Totals are by weight; gallons use listed densities.');
+
+      const delN = solved.delivered.n, delP = solved.delivered.p, delK = solved.delivered.k, delS = solved.delivered.s;
+      const filler = solved.filler;
       let totalCost = 0;
       let lines = [];
-      let hasLiquid = false;
-      let hasDry = false;
-      orderKeys.forEach(key => {
-        if (mix[key] > 0.0005) {
-          const t = mix[key] * tons;
-          const lbs = t * 2000;
-          const isLiq = !!products[key].liquid;
-          const gal = (isLiq && products[key].lbPerGal) ? (lbs / products[key].lbPerGal) : 0;
-          // Optistart Gold list price is $/gal; others in this tool are $/ton (0 = Call)
-          let cost = 0;
-          if (products[key].priceUnit === 'gal' && gal > 0) cost = gal * products[key].price;
-          else cost = t * products[key].price;
-          totalCost += cost;
-          if (isLiq) hasLiquid = true; else hasDry = true;
-          lines.push({
-            name: products[key].name,
-            frac: mix[key] * 100,
-            tons: t,
-            lbs: lbs,
-            gal: gal,
-            cost: cost,
-            price: products[key].price,
-            liquid: isLiq
-          });
-        }
+      prods.forEach(p => {
+        const frac = solved.fractions[p.id] || 0;
+        if (frac <= 0.0005) return;
+        const t = frac * tons;
+        const lbs = t * 2000;
+        const gal = (p.liquid && p.lbPerGal) ? (lbs / p.lbPerGal) : 0;
+        let cost = 0;
+        if ((p.unit === 'gal') && gal > 0) cost = gal * p.price;
+        else cost = t * p.price;
+        totalCost += cost;
+        lines.push({ name: p.name, frac: frac * 100, tons: t, lbs: lbs, gal: gal, cost: cost, price: p.price, liquid: !!p.liquid, filler: false, sForm: p.sForm });
       });
-      if (hasLiquid && hasDry) {
-        notes.push('Program mixes dry and liquid products — treat as a nutrient program, not a single physical dry blend.');
-      } else if (hasLiquid && !hasDry) {
-        notes.push('All-liquid nutrient program. Totals are by weight; gallons use listed densities.');
+      if (filler > 0.02 && (1 - filler) <= 1.02) {
+        const t = filler * tons;
+        lines.push({ name: 'Filler / carrier', frac: filler * 100, tons: t, lbs: t * 2000, gal: 0, cost: 0, price: 0, liquid: false, filler: true, sForm: null });
+        notes.push('Filler is listed so the batch sums to the total tons. It is not costed. Pick the actual carrier (clay, lime, or other) when you load the blender.');
       }
 
       let grade = delN.toFixed(1) + '-' + delP.toFixed(1) + '-' + delK.toFixed(1) + '-' + delS.toFixed(1) + 'S';
       let html = '<div class="bg-gray-50 dark:bg-gray-700/40 rounded-lg p-4 space-y-3">';
       html += '<div class="font-semibold">Blend estimate · target ' + targetN + '-' + targetP + '-' + targetK + '-' + targetS + 'S · ' + tons + ' tons</div>';
-      html += '<div class="text-sm">Estimated delivered grade: <strong>' + grade + '</strong></div>';
+      html += '<div class="text-sm">Estimated delivered grade: <strong>' + grade + '</strong> <span class="text-xs text-gray-500">(equation solver)</span></div>';
 
       if (warnings.length) {
         html += '<div class="rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 p-3 space-y-1">';
@@ -1889,16 +2359,13 @@
         notes.forEach(n => { html += '<div>• ' + n + '</div>'; });
         html += '</div>';
       }
-      if (filler > 0.02 && sumFrac <= 1.02) {
-        html += '<div class="text-xs text-gray-500">~' + (filler * 100).toFixed(0) + '% of the blend would be filler / carrier (not costed).</div>';
-      }
 
       if (lines.length) {
         html += '<table class="w-full text-sm mt-1"><thead><tr class="text-xs uppercase text-gray-500 border-b border-gray-200 dark:border-gray-600"><th class="text-left py-1">Product</th><th class="text-right">% by wt</th><th class="text-right">Tons</th><th class="text-right">Lbs</th><th class="text-right">Gallons</th><th class="text-right">Est. $</th></tr></thead><tbody>';
         lines.forEach(l => {
-          const costLabel = (l.price == null || l.price === 0) && l.cost === 0 ? 'Call' : money(l.cost, 0);
+          const costLabel = l.filler ? '—' : ((l.price == null || l.price === 0) && l.cost === 0 ? 'Call' : money(l.cost, 0));
           const galLabel = l.liquid && l.gal > 0 ? formatMoney(l.gal, 0) : '—';
-          const nameLabel = l.name + (l.liquid ? ' <span class="text-xs text-blue-600 dark:text-blue-400">liquid</span>' : '');
+          const nameLabel = l.name + (l.liquid ? ' <span class="text-xs text-blue-600 dark:text-blue-400">liquid</span>' : '') + (l.sForm === 'elemental' ? ' <span class="text-xs text-amber-700">elemental S</span>' : '');
           html += '<tr class="border-b border-gray-100 dark:border-gray-700"><td class="py-1.5">' + nameLabel + '</td><td class="text-right">' + l.frac.toFixed(1) + '%</td><td class="text-right">' + l.tons.toFixed(2) + '</td><td class="text-right">' + formatMoney(l.lbs, 0) + '</td><td class="text-right">' + galLabel + '</td><td class="text-right">' + costLabel + '</td></tr>';
         });
         html += '</tbody></table>';
@@ -1906,7 +2373,6 @@
         html += '<div class="text-xs text-gray-500">' + money(tons > 0 ? (totalCost / tons) : 0, 0) + ' per ton of blend</div>';
       }
 
-      // Field application rates from delivered grade
       if (appRate > 0 && (delN + delP + delK + delS) > 0.05) {
         const nApp = appRate * (delN / 100);
         const pApp = appRate * (delP / 100);
@@ -1953,13 +2419,27 @@
       const rate = parseFloat(document.getElementById('uRate').value) || 1;
       document.getElementById('uAcresCov').value = rate > 0 ? (lbs / rate).toFixed(1) : 0;
     }
+    function liquidDensity() {
+      const el = document.getElementById('uDensityProduct');
+      const d = el ? parseFloat(el.value) : 10.6;
+      return d > 0 ? d : 10.6;
+    }
+    function updateGalTonNote() {
+      const d = liquidDensity();
+      const note = document.getElementById('uGalTonNote');
+      if (note) note.textContent = '≈ ' + (2000 / d).toFixed(1) + ' gal/ton at ' + d + ' lb/gal';
+    }
     function fromGals() {
       const g = parseFloat(document.getElementById('uGals').value) || 0;
-      document.getElementById('uGalLbs').value = (g * 10.6).toFixed(0);
+      const d = liquidDensity();
+      document.getElementById('uGalLbs').value = (g * d).toFixed(0);
+      updateGalTonNote();
     }
     function fromGalLbs() {
       const l = parseFloat(document.getElementById('uGalLbs').value) || 0;
-      document.getElementById('uGals').value = (l / 10.6).toFixed(1);
+      const d = liquidDensity();
+      document.getElementById('uGals').value = (l / d).toFixed(1);
+      updateGalTonNote();
     }
 
     // Customer Watch List
@@ -2080,7 +2560,7 @@
       }).join('');
     }
     function escapeHtml(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      return String(s || '').replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
     }
     function updateWatchBadge() {
       const n = getWatchList().length;
@@ -2193,31 +2673,9 @@
 
     // Quote
     // Quote helpers — product analysis for nutrient math
-    const QUOTE_ANALYSIS = {
-      'NH3': { n: 82, p: 0, k: 0, s: 0, unit: 'ton', lbPerGal: 0 },
-      'Urea': { n: 46, p: 0, k: 0, s: 0, unit: 'ton', lbPerGal: 0 },
-      '28-0-0': { n: 28, p: 0, k: 0, s: 0, unit: 'ton', lbPerGal: 10.6 },
-      '32-0-0': { n: 32, p: 0, k: 0, s: 0, unit: 'ton', lbPerGal: 11.06 },
-      'UAN': { n: 28, p: 0, k: 0, s: 0, unit: 'ton', lbPerGal: 10.6 },
-      'ATS': { n: 12, p: 0, k: 0, s: 26, unit: 'ton', lbPerGal: 11.1 },
-      '10-34-0': { n: 10, p: 34, k: 0, s: 0, unit: 'ton', lbPerGal: 11.65 },
-      'Optistart Gold': { n: 6, p: 20, k: 5, s: 2, unit: 'gal', lbPerGal: 11.0 },
-      '6-24-6': { n: 6, p: 24, k: 6, s: 0, unit: 'ton', lbPerGal: 11.22 },
-      '7-23-5': { n: 7, p: 23, k: 5, s: 0, unit: 'ton', lbPerGal: 11.1 },
-      '8-20-5-4': { n: 8, p: 20, k: 5, s: 4, unit: 'ton', lbPerGal: 11.4 },
-      'KTS': { n: 0, p: 0, k: 25, s: 17, unit: 'ton', lbPerGal: 12.2 },
-      'MAP': { n: 11, p: 52, k: 0, s: 0, unit: 'ton', lbPerGal: 0 },
-      '40 Rock': { n: 12, p: 40, k: 0, s: 6.5, unit: 'ton', lbPerGal: 0 },
-      'Potash': { n: 0, p: 0, k: 60, s: 0, unit: 'ton', lbPerGal: 0 },
-      'AMS': { n: 21, p: 0, k: 0, s: 24, unit: 'ton', lbPerGal: 0 },
-      'Poly4': { n: 0, p: 0, k: 14, s: 19, unit: 'ton', lbPerGal: 0 },
-      'Sul4r-Plus': { n: 0, p: 0, k: 0, s: 17, unit: 'ton', lbPerGal: 0 },
-      'Crystal Green': { n: 7, p: 33, k: 0, s: 0, unit: 'ton', lbPerGal: 0 },
-      'SuperU': { n: 46, p: 0, k: 0, s: 0, unit: 'ton', lbPerGal: 0 },
-      'RhizoSorb': { n: 8, p: 39, k: 0, s: 0, unit: 'ton', lbPerGal: 0 }
-    };
+    // QUOTE_ANALYSIS is the catalog-backed proxy defined above.
 
-    function getCatalogProducts() {
+        function getCatalogProducts() {
       const seen = {};
       const list = [];
       document.querySelectorAll('.product-row').forEach(row => {
@@ -2249,7 +2707,7 @@
         let unit = r.unit || info.unit || 'ton';
         if (!r.unit && info.lbPerGal) unit = productPriceUnit(r.product, info); // prefer gal for gal-priced liquids
         const priceUnit = productPriceUnit(r.product, Object.assign({}, info, { unit: unit }));
-        h += '<tr class="quote-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, '&quot;') + '" data-analysis="' + (r.analysis || '').replace(/"/g, '&quot;') + '" data-unit="' + unit + '" data-list-price="' + (isCall ? '' : String(r.price)) + '">';
+        h += '<tr class="quote-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, '"') + '" data-analysis="' + (r.analysis || '').replace(/"/g, '"') + '" data-unit="' + unit + '" data-list-price="' + (isCall ? '' : String(r.price)) + '">';
         h += '<td class="py-1.5"><input type="checkbox" class="quote-check rounded border-gray-300 text-dfc-red focus:ring-dfc-red" ' + checked + ' onchange="onQuoteSelectionChange()" /></td>';
         h += '<td class="py-1.5">' + r.product + '</td>';
         h += '<td>' + (r.analysis || '') + '</td>';
@@ -2362,7 +2820,7 @@
         const prev = prevRates[r.product];
         const rateDefault = prev && prev.rate !== '' ? prev.rate : (unit === 'gal' ? 5 : 200);
         const rateUnit = prev && prev.unit ? prev.unit : (unit === 'gal' ? 'gal' : 'lb');
-        return '<tr class="quote-acre-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, '&quot;') + '" data-unit="' + unit + '">' +
+        return '<tr class="quote-acre-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, '"') + '" data-unit="' + unit + '">' +
           '<td class="py-1.5">' + r.product + '</td>' +
           '<td class="py-1 text-right"><input type="number" class="q-acre-rate w-24 border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded px-2 py-1 text-sm text-right" value="' + rateDefault + '" min="0" step="1" oninput="recalcQuoteAcre()" /></td>' +
           '<td class="py-1"><select class="q-acre-unit border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded px-2 py-1 text-sm" onchange="recalcQuoteAcre()">' +
@@ -2394,7 +2852,7 @@
         const prev = prevBulk[r.product];
         const unit = prev && prev.unit ? prev.unit : (priceUnit === 'gal' ? 'gal' : 'ton');
         const qty = prev && prev.qty !== '' ? prev.qty : '';
-        return '<tr class="quote-bulk-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, '&quot;') + '">' +
+        return '<tr class="quote-bulk-row border-b border-gray-100 dark:border-gray-700" data-product="' + r.product.replace(/"/g, '"') + '">' +
           '<td class="py-1.5">' + r.product + '</td>' +
           '<td class="py-1 text-right"><input type="number" class="q-bulk-qty w-24 border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded px-2 py-1 text-sm text-right" value="' + qty + '" min="0" step="0.1" placeholder="0" oninput="recalcQuoteBulk()" /></td>' +
           '<td class="py-1"><select class="q-bulk-unit border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded px-2 py-1 text-sm" onchange="recalcQuoteBulk()">' +
@@ -2457,13 +2915,17 @@
       const acres = parseFloat(document.getElementById('quoteAcres').value) || 0;
       const prices = quotePriceMap();
       let totalPerAcre = 0;
-      let nLbs = 0, pLbs = 0, kLbs = 0, sLbs = 0, totalProductLbs = 0;
+      let nLbs = 0, pLbs = 0, kLbs = 0, sLbs = 0, znLbs = 0, clLbs = 0, totalProductLbs = 0;
       let count = 0;
+      const missing = [];
+      const elemental = [];
       document.querySelectorAll('#quoteAcreRows tr.quote-acre-row').forEach(tr => {
         const product = tr.dataset.product;
         const rate = parseFloat(tr.querySelector('.q-acre-rate').value) || 0;
         const rateUnit = tr.querySelector('.q-acre-unit').value;
-        const info = QUOTE_ANALYSIS[product] || { n: 0, p: 0, k: 0, s: 0, unit: 'ton', lbPerGal: 0 };
+        const info = QUOTE_ANALYSIS[product] || { missing: true, n: 0, p: 0, k: 0, s: 0, unit: 'ton', lbPerGal: 0 };
+        if (info.missing) missing.push(product || '(unnamed)');
+        if (info.sForm === 'elemental') elemental.push(product);
         const prodUnit = info.unit || tr.dataset.unit || 'ton';
         const lbPerGal = info.lbPerGal || 0;
         const price = prices[product];
@@ -2478,7 +2940,24 @@
         pLbs += lbs * ((info.p || 0) / 100);
         kLbs += lbs * ((info.k || 0) / 100);
         sLbs += lbs * ((info.s || 0) / 100);
+        znLbs += lbs * ((info.zn || 0) / 100);
+        clLbs += lbs * ((info.cl || 0) / 100);
       });
+      let warn = document.getElementById('quoteAnalysisWarn');
+      if (!warn) {
+        warn = document.createElement('div');
+        warn.id = 'quoteAnalysisWarn';
+        warn.className = 'text-sm text-amber-800 dark:text-amber-200 mt-2';
+        const host = document.getElementById('quoteAcreAnalysis');
+        if (host && host.parentNode) host.parentNode.appendChild(warn);
+      }
+      const msgs = [];
+      if (missing.length) msgs.push('Analysis missing for ' + missing.join(', ') + ' — nutrients were not assumed to be zero without this warning.');
+      if (elemental.length) msgs.push(elemental.join(', ') + ' is elemental S and should not be counted as current-year sulfate.');
+      if (warn) {
+        warn.innerHTML = msgs.map(m => '<div><i class="fas fa-exclamation-triangle mr-1"></i>' + m + '</div>').join('');
+        warn.style.display = msgs.length ? '' : 'none';
+      }
       document.getElementById('quoteAcrePer').textContent = count ? money(totalPerAcre, 2) : '—';
       document.getElementById('quoteAcreTotal').textContent = count && acres ? money(totalPerAcre * acres, 2) : '—';
       const fmt = (v) => {
@@ -2502,7 +2981,7 @@
         if (gradeEl) gradeEl.textContent = fmt(gN) + '-' + fmt(gP) + '-' + fmt(gK) + '-' + fmt(gS) + 'S';
         if (gradeDetail) gradeDetail.textContent = 'Based on ' + fmt(totalProductLbs) + ' lbs product / acre';
         if (nutEl) nutEl.textContent = fmt(nLbs) + '-' + fmt(pLbs) + '-' + fmt(kLbs) + '-' + fmt(sLbs) + 'S';
-        if (nutDetail) nutDetail.textContent = 'N ' + fmt(nLbs) + ' · P₂O₅ ' + fmt(pLbs) + ' · K₂O ' + fmt(kLbs) + ' · S ' + fmt(sLbs);
+        if (nutDetail) nutDetail.textContent = 'N ' + fmt(nLbs) + ' · P₂O₅ ' + fmt(pLbs) + ' · K₂O ' + fmt(kLbs) + ' · S ' + fmt(sLbs) + (znLbs ? ' · Zn ' + fmt(znLbs) : '') + (clLbs ? ' · Cl ' + fmt(clLbs) : '');
       }
     }
 
@@ -2580,7 +3059,7 @@
         if (!rows.length) {
           tableHtml += '<p style="color:#666;font-size:13px">No products selected.</p>';
         } else {
-          tableHtml += '<h2 style="font-size:14px;margin:20px 0 8px;color:#333">Products &amp; prices</h2>';
+          tableHtml += '<h2 style="font-size:14px;margin:20px 0 8px;color:#333">Products & prices</h2>';
           tableHtml += '<table><thead><tr><th>Product</th><th>Analysis</th><th>Price</th></tr></thead><tbody>';
           rows.forEach(r => {
             let pr;
@@ -2693,7 +3172,7 @@
       if (incNotes && notes) {
         tableHtml += '<h2 style="font-size:14px;margin:24px 0 8px;color:#333">Notes</h2>';
         tableHtml += '<p style="white-space:pre-wrap;border:1px solid #e5e5e5;border-radius:8px;padding:12px;background:#fafafa;font-size:13px;">' +
-          notes.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>';
+          notes.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>') + '</p>';
       }
 
       tableHtml += '<p style="font-size:12px;color:#666;margin-top:16px">Prices as quoted. Subject to change. Contact DFC to confirm.</p>';
@@ -2707,7 +3186,7 @@
       if (!body) return null;
       return '<div id="dfcQuotePdfRoot" style="font-family:system-ui,sans-serif;padding:24px;max-width:720px;margin:auto;color:#111">' +
         '<h1 style="color:#C8102E;margin:0 0 4px;font-size:22px">DFC Fertilizer Quote</h1>' +
-        '<p style="margin:0 0 16px"><strong>' + customer.replace(/</g, '&lt;') + '</strong><br>' + String(date).replace(/</g, '&lt;') + '</p>' +
+        '<p style="margin:0 0 16px"><strong>' + customer.replace(/</g, '<') + '</strong><br>' + String(date).replace(/</g, '<') + '</p>' +
         body +
         '<p style="margin-top:32px;font-size:12px;color:#666">Central Dakota Frontier Cooperative · Napoleon, ND · 701-754-2252<br>Prices subject to change. Confirm with your DFC representative.</p>' +
         '</div>';
@@ -2805,7 +3284,7 @@
 
     // History chart
     const historyData = {
-      labels: ['Mar 2026', 'Apr 2026', 'May 2026', 'Jun 2026', 'Sep 21 2026', 'Sep 28 2026'],
+      labels: ['Mar 2026 (reg.)', 'Apr 2026 (reg.)', 'May 2026 (reg.)', 'Jun 2026 (reg.)', 'Sep 21 2026', 'Nov 16 2026 (DFC)'],
       urea: [677, 858, 865, 764, 630, 620],
       map: [886, 932, 942, 955, 980, 990],
       nh3: [924, 1088, 1118, 1091, 890, 895],
