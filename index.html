@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- DFC_CATALOG_MARKER 2026-11-27
-     DFC_SOIL 2026-11-27.11 (soil rates unchanged from 2026-11-27.10)
+     DFC_SOIL 2026-11-27.12 (soil rates unchanged from 2026-11-27.11 and 2026-11-27.10)
      Prices effective Nov 16, 2026. -->
 <html lang="en">
 <head>
@@ -84,7 +84,7 @@
       <div class="flex items-center justify-between h-14">
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight"><span class="dash-title-full">Fertilizer Price Dashboard</span><span class="dash-title-short">DFC Fertilizer</span></h1>
-          <p class="text-xs text-gray-300">Updated <span id="priceAsOfLabel">Nov 16, 2026</span> · <button onclick="openChangelog()" class="underline hover:text-white">View changes</button></p>
+          <p class="text-xs text-gray-300">Prices effective <span id="priceAsOfLabel">Nov 16, 2026</span> · Site updated <span id="siteUpdatedLabel">Nov 27, 2026</span> · <button onclick="openChangelog()" class="underline hover:text-white">View changes</button></p>
         </div>
         <div class="flex items-center gap-2 no-print">
           <button onclick="openHistory()" class="price-only-header-btn bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2" title="Pricing History">
@@ -1739,135 +1739,7 @@
         <h2 class="text-xl font-bold flex items-center gap-2"><i class="fas fa-history text-dfc-red"></i> Change Log</h2>
         <button onclick="closeChangelog()" class="text-gray-500 hover:text-gray-800 dark:hover:text-white text-2xl leading-none">&times;</button>
       </div>
-      <div class="p-6 space-y-4 text-sm">
-        <div class="border-l-4 border-dfc-red pl-4">
-          <div class="font-semibold">November 27, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• Nov 27, ~12:56 PM CT: Cole approved publishing the soil-tab UX cleanup and product picker. Logic 2026-11-27.11. Soil nutrient rates are unchanged from 2026-11-27.10. Adam’s seed-placed limits are accepted (pending-Cole labels removed). Picker defaults: 10-34-0 in-furrow, MAP broadcast. Non-seed-safe products are hidden from the in-furrow placement. Pell Lime is listed only when lime is recommended. Zinc sulfate (35.5% Zn, 17.5% S) is in the picker with price Call, not as a priced line on the Nov 16 list. Print remains a one-page handout with no prices, no FY, and no review labels. Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
-            <li>• Nov 27, 11:55 AM CT: Cole said he uploaded a report and “the recommendations are stuck because i have no way to enter a corn price,” and approved publishing the fix. Logic 2026-11-27.10 never blocks the rec on a missing price. Empty crop and N price boxes use the university default price ratio (NDSU N calculator: corn $8/bu and $0.60/lb N, ratio 0.075; wheat $11/bu and $0.60/lb N, ratio 0.055; UMN corn MRTN ratio 0.10) and label the result “university default price ratio (x.xx).” When both crop price and N price are entered, the rec uses that ratio and is labeled “your prices.” The boxes start empty, are marked optional, sit above the results, and are never filled with DFC list prices. PDF Apply still calculates the same as manual entry. ND corn K with no K₂O price shows the agronomic range without economics (no published K-calculator default). Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
-            <li>• Nov 27, 11:36 AM CT: Cole said “add the sulfur fix and publish,” and answered yes to all on the PDF-upload questions (Q1–Q7; current defaults kept). Logic 2026-11-27.9 adds in-browser PDF lab-report upload (pdf.js 6.5.438, Apache-2.0, same-origin; AGVISE first; Midwest and Ward recognized but not parsed yet). The AGVISE layout was checked against one real ticket — confirm every value. K, Zn, and EC method defaults remain UNVERIFIED when the ticket does not name a method. Sulfur has 0–6" and 6–24" inputs (lb/acre) with a 0–24" sum and AGVISE interpretation bars. The S fertilizer rate still comes from the university crop rules; ND rates do not change with the S test (SF882 Table 1 footnote). On MN sandy, low-OM soils a flag is shown only — the lb/acre totals are never converted into UMN ppm classes. 57–60 lb/acre on the 0–24" bar is labeled “between low and medium” (a gap in the bars as relayed; open item). Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
-            <li>• Single product catalog; blend tool now uses an equation solver; quotes warn when an analysis is missing and when S is elemental</li>
-            <li>• Fixed $/gal and $/acre math; removed the silent 11 lb/gal default</li>
-            <li>• Am-Chlor corrected to 25-0-0-66Cl (ammonium chloride; no S). The 11.16 price-list PDF still says 25-0-0-64S</li>
-            <li>• Poly4 Ca/Mg aligned to Anglo American published oxides as 12Ca-3.6Mg (K and S were already correct)</li>
-            <li>• Supercal Gypsum confirmed as Calcium Products SuperCal SO4 (17S-21Ca, unchanged)</li>
-            <li>• Pell Lime is Calcium Products 98G, confirmed by Cole Nov 27, 2026, 9:21 AM CT (36% Ca, 94% CCE, 91% ECCE, 1,800 lb ENP/ton). The unconfirmed-SKU flag is removed.</li>
-            <li>• Densities confirmed: Optistart Gold 11.0 lb/gal, 7-23-5 11.1 lb/gal, 8-20-5-4S 11.4 lb/gal. Crystal Green remains 7-33-0-9Mg</li>
-            <li>• Soil-test tab computes N, P, K, S, EC flags, MN lime, Cole-approved ND corn Zn (1 ppm / 10 lb) and ND barley Cl (30 lb / 10–20), from Sam’s tables plus Cole-approved decision-sheet defaults. Official calculator links on every N result. Year-one manure credit approved Nov 27 (N1–N5 final; year-2 = 0 per N5). Pell Lime 98G confirmed.</li>
-            <li>• Nov 27 afternoon: MN corn / sweet corn / dry bean Zn and MN irrigated potato Zn encoded as published UMN tables. Interim pending-Cole defaults for wheat/durum Cl (SF712 5–10, KCl ÷ 0.47) and ND potato / dry bean / flax Zn (crop circulars, with SF882 difference noted). Zinc sulfate still not added to the catalog.</li>
-            <li>• Nov 27, 10:11 AM CT: Cole approved all decision-sheet cutoffs using Adam’s picks (items 1–15 and 18–21; SI exactly 3.5 is low). “Pending Cole” badges dropped on approved rows, replaced with “approved Nov 27.” Items #16 and #17 were approved later the same morning (10:25 AM CT).</li>
-            <li>• Nov 27, 10:14 AM CT: Cole confirmed 8-20-5-4S S form is primarily thiosulfate (from ATS and/or KTS), with a small sulfate fraction only if zinc sulfate is in the blend. Catalog sForm set to thiosulfate (primary); the possible minor sulfate from ZnSO4 is noted; the unconfirmed flag is cleared. Zinc sulfate was not added to the catalog (Cole: micronutrient products stay off the price list).</li>
-            <li>• Nov 27, 10:59 AM CT: Cole asked for a spot to upload a lab PDF (AGVISE, for example) and have the soil-test numbers populate from it. Built as a review copy first, then published at 11:36 AM CT as logic 2026-11-27.9 after Cole’s approval.</li>
-            <li>• Nov 27, 10:49 AM CT: Cole said “Yes to all” on N1–N5. Year-one manure N credit published (logic 2026-11-27.8). Item 17 is manure credit approved Nov 27 (year-one; year-2 = 0 per N5). Book values stay conditional on manure analysis and show a range plus typical. Unverified flags remain for irrigation-water N (not counted), NH4 (collected, not used), surface→&gt;96 h, and barley/oat in the 20-lb spring floor. Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
-            <li>• Nov 27, 10:25 AM CT: Cole said take and publish, and approved as final #16 (internal staff-only with NDSU/UMN links), #17 (manure fields shown, no credit), #22 sugarbeet K 160, #23 RRV shows both, and #24 winter wheat SF882. Soil-test tab added (logic 2026-11-27.6). Pell Lime 98G confirmed and 8-20-5-4S S form tagged thiosulfate (Cole 10:14 AM CT). Prices unchanged; footer remains prices effective Nov 16, 2026.</li>
-            <li>• Sam F1–F6 folded in — barley no-till totals (Langdon −30; 1–5 years +20; 6+ years 120), winter wheat −50 only at 6+ with no +20 and Langdon −40, wheat regions by SF712 Fig. 1 county lists (no central region; irrigated uses the geographic table plus a warning), sugarbeet K classes with H at 121–160, MN lime Group 2 target 6.0 / Group 3 potato or grass sod, and encoded PPNT / lime Area 2 / RRV county lists (Becker and Otter Tail flagged uncertain; no RRV auto-route).</li>
-            <li>• Optistart Gold S form is thiosulfate (WinField CDMS label, derived from ammonium thiosulfate). Zinc sulfate was not added (Cole: micronutrient products stay off the price list and catalog).</li>
-            <li>• Prices unchanged; still effective November 16, 2026</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">November 16, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• MAP $980 → $990/ton (effective Nov 16)</li>
-            <li>• 40 Rock $990 → $995/ton (effective Nov 16)</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">November 9, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• NH3 $890 → $895/ton</li>
-            <li>• MAP $970 → $980/ton</li>
-            <li>• 40 Rock $980 → $990/ton</li>
-            <li>• Potash $470 → $490/ton</li>
-            <li>• AMS $495 → $505/ton</li>
-            <li>• Poly4 $475 → $485/ton</li>
-            <li>• Sul4r-Plus $475 → $485/ton</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">November 9, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• 40 Rock analysis updated to 12-40-0-6.5S-1Zn (price unchanged)</li>
-            <li>• Crystal Green moved to Dry (under 40 Rock); analysis 7-33-0-9Mg (price unchanged)</li>
-            <li>• 10-34-0 analysis now shows 10-34-0</li>
-            <li>• Added SuperU (46-0-0 w/ NBPT & DCD) · Call under Other</li>
-            <li>• UAN renamed to 28-0-0</li>
-            <li>• Added 32-0-0 under Liquid · Call</li>
-            <li>• Added RhizoSorb (8-39-0) · Call under Other</li>
-            <li>• Other sorted: ESN, SuperU, Croplex, RhizoSorb, PkPlus, Arctic S, Tiger 90, Supercal Gypsum, Am-Chlor, Pell Lime</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">October 15, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• Urea $630 → $620/ton</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">October 14, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• Added Sul4r-Plus (0-0-0-17S-21Ca w/Fulvic Acid) · $485/ton under Dry</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">September 28, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• Synced from DFC Fertilizer Price List 9/28/2026</li>
-            <li>• Urea $595 → $630/ton</li>
-            <li>• MAP $945 → $970/ton</li>
-            <li>• 40 Rock $950 → $980/ton</li>
-            <li>• AMS $470 → $495/ton</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">September 21, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• MAP $935 → $945/ton</li>
-            <li>• 40 Rock $940 → $950/ton</li>
-            <li>• Crystal Green Call → $995/ton</li>
-            <li>• AMS $460 → $490/ton</li>
-            <li>• NH3 $850 → $895/ton</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">September 16, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• Urea $580 → $595/ton</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">September 2, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• Urea $560 → $580/ton</li>
-            <li>• NH3 $790 → $850/ton</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">August 31, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• Urea $530 → $560/ton</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">August 26, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• AMS $540 → $460/ton</li>
-            <li>• Poly4 $525 → $485/ton</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold">August 17, 2026</div>
-          <ul class="mt-1 text-gray-600 dark:text-gray-300 space-y-1">
-            <li>• Current published price list loaded</li>
-            <li>• NH3 $790/ton · Urea $530/ton · MAP $935/ton</li>
-            <li>• Dashboard tools and calculators added</li>
-          </ul>
-        </div>
-        <div class="border-l-4 border-gray-300 dark:border-gray-600 pl-4">
-          <div class="font-semibold text-gray-500">Earlier</div>
-          <p class="mt-1 text-gray-500">Historical regional trend data used for charts only.</p>
-        </div>
-      </div>
+      <div id="changelogList" class="p-6 space-y-4 text-sm"></div>
     </div>
   </div>
 
@@ -2150,6 +2022,17 @@
     const PRICE_AS_OF_ISO = "2026-11-16";
     const PRICE_AS_OF_LABEL = "Nov 16, 2026";
     const PRICE_AS_OF_LONG = "November 16, 2026";
+    const DASHBOARD_CHANGELOG = [{"date": "2026-11-27", "label": "November 27, 2026", "short": "Nov 27, 2026", "type": "site", "items": ["Soil-test tab added (N, P, K, S, lime, Zn, Cl recs from NDSU/UMN tables)", "Lab PDF upload (AGVISE) fills in soil numbers; manure N credit", "Recs work without entering crop or N prices (university default ratios)", "Product picker turns a rec into lb or gal per acre, with a one-page print and no prices", "Product analysis corrections (Am-Chlor 25-0-0-66Cl, Poly4 Ca/Mg, densities)", "Prices unchanged; still effective Nov 16, 2026"]}, {"date": "2026-11-16", "label": "November 16, 2026", "short": "Nov 16, 2026", "type": "price", "items": ["MAP $980 → $990/ton (effective Nov 16)", "40 Rock $990 → $995/ton (effective Nov 16)"]}, {"date": "2026-11-09", "label": "November 9, 2026", "short": "Nov 9, 2026", "type": "price", "items": ["NH3 $890 → $895/ton", "MAP $970 → $980/ton", "40 Rock $980 → $990/ton", "Potash $470 → $490/ton", "AMS $495 → $505/ton", "Poly4 $475 → $485/ton", "Sul4r-Plus $475 → $485/ton"]}, {"date": "2026-11-09", "label": "November 9, 2026", "short": "Nov 9, 2026", "type": "site", "items": ["40 Rock analysis updated to 12-40-0-6.5S-1Zn (price unchanged)", "Crystal Green moved to Dry (under 40 Rock); analysis 7-33-0-9Mg (price unchanged)", "10-34-0 analysis now shows 10-34-0", "Added SuperU (46-0-0 w/ NBPT & DCD) · Call under Other", "UAN renamed to 28-0-0", "Added 32-0-0 under Liquid · Call", "Added RhizoSorb (8-39-0) · Call under Other", "Other sorted: ESN, SuperU, Croplex, RhizoSorb, PkPlus, Arctic S, Tiger 90, Supercal Gypsum, Am-Chlor, Pell Lime"]}, {"date": "2026-10-15", "label": "October 15, 2026", "short": "Oct 15, 2026", "type": "price", "items": ["Urea $630 → $620/ton"]}, {"date": "2026-10-14", "label": "October 14, 2026", "short": "Oct 14, 2026", "type": "site", "items": ["Added Sul4r-Plus (0-0-0-17S-21Ca w/Fulvic Acid) · $485/ton under Dry"]}, {"date": "2026-09-28", "label": "September 28, 2026", "short": "Sep 28, 2026", "type": "price", "items": ["Synced from DFC Fertilizer Price List 9/28/2026", "Urea $595 → $630/ton", "MAP $945 → $970/ton", "40 Rock $950 → $980/ton", "AMS $470 → $495/ton"]}, {"date": "2026-09-21", "label": "September 21, 2026", "short": "Sep 21, 2026", "type": "price", "items": ["MAP $935 → $945/ton", "40 Rock $940 → $950/ton", "Crystal Green Call → $995/ton", "AMS $460 → $490/ton", "NH3 $850 → $895/ton"]}, {"date": "2026-09-16", "label": "September 16, 2026", "short": "Sep 16, 2026", "type": "price", "items": ["Urea $580 → $595/ton"]}, {"date": "2026-09-02", "label": "September 2, 2026", "short": "Sep 2, 2026", "type": "price", "items": ["Urea $560 → $580/ton", "NH3 $790 → $850/ton"]}, {"date": "2026-08-31", "label": "August 31, 2026", "short": "Aug 31, 2026", "type": "price", "items": ["Urea $530 → $560/ton"]}, {"date": "2026-08-26", "label": "August 26, 2026", "short": "Aug 26, 2026", "type": "price", "items": ["AMS $540 → $460/ton", "Poly4 $525 → $485/ton"]}, {"date": "2026-08-17", "label": "August 17, 2026", "short": "Aug 17, 2026", "type": "price", "items": ["Current published price list loaded", "NH3 $790/ton · Urea $530/ton · MAP $935/ton", "Dashboard tools and calculators added"]}, {"date": null, "label": "Earlier", "short": null, "type": "site", "muted": true, "note": "Historical regional trend data used for charts only."}];
+    function newestChangelogEntry(type) {
+      for (let i = 0; i < DASHBOARD_CHANGELOG.length; i++) {
+        const e = DASHBOARD_CHANGELOG[i];
+        if (!e.date) continue;
+        if (!type || e.type === type) return e;
+      }
+      return null;
+    }
+    const SITE_UPDATED_LABEL = (newestChangelogEntry() || {}).short || "";
+
 
 /* DFC fertilizer product catalog — single source of truth for the proposed dashboard copy.
    Not for the live repo. Densities flagged confirm: Optistart Gold 11.0, 7-23-5 11.1, 8-20-5-4 11.4.
@@ -2532,9 +2415,42 @@
       if (q) q.value = PRICE_AS_OF_LONG;
       const foot = document.getElementById('priceAsOfFooter');
       if (foot) foot.textContent = PRICE_AS_OF_LABEL;
+
+      const site = document.getElementById('siteUpdatedLabel');
+      if (site) site.textContent = SITE_UPDATED_LABEL;
+    }
+    function renderChangelog() {
+      const root = document.getElementById('changelogList');
+      if (!root) return;
+      root.replaceChildren();
+      DASHBOARD_CHANGELOG.forEach(function (entry, idx) {
+        const block = document.createElement('div');
+        block.className = 'border-l-4 pl-4 ' + (idx === 0 ? 'border-dfc-red' : 'border-gray-300 dark:border-gray-600');
+        const title = document.createElement('div');
+        title.className = 'font-semibold' + (entry.muted ? ' text-gray-500' : '');
+        title.textContent = entry.label;
+        block.appendChild(title);
+        if (entry.note) {
+          const p = document.createElement('p');
+          p.className = 'mt-1 text-gray-500';
+          p.textContent = entry.note;
+          block.appendChild(p);
+        } else {
+          const ul = document.createElement('ul');
+          ul.className = 'mt-1 text-gray-600 dark:text-gray-300 space-y-1';
+          (entry.items || []).forEach(function (text) {
+            const li = document.createElement('li');
+            li.textContent = '• ' + text;
+            ul.appendChild(li);
+          });
+          block.appendChild(ul);
+        }
+        root.appendChild(block);
+      });
     }
     document.addEventListener('DOMContentLoaded', function() {
       applyPriceAsOfDates();
+      renderChangelog();
       initCatalogUI();
       if (typeof calculateNPK === 'function') calculateNPK();
       if (typeof filterRateProducts === 'function') filterRateProducts();
