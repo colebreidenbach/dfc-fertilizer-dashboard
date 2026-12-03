@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- DFC_CATALOG_MARKER 2026-11-27
      DFC_SOIL 2026-11-27.13 (UI; soil rates unchanged from 2026-11-27.11 and 2026-11-27.10)
-     Prices effective Nov 16, 2026. -->
+     Prices effective Dec 2, 2026. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -84,7 +84,7 @@
       <div class="flex items-center justify-between h-14">
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight"><span class="dash-title-full">Fertilizer Price Dashboard</span><span class="dash-title-short">DFC Fertilizer</span></h1>
-          <p class="text-xs text-gray-300">Prices effective <span id="priceAsOfLabel">Nov 16, 2026</span> · Site updated <span id="siteUpdatedLabel">Nov 27, 2026</span> · <button onclick="openChangelog()" class="underline hover:text-white">View changes</button></p>
+          <p class="text-xs text-gray-300">Prices effective <span id="priceAsOfLabel">Dec 2, 2026</span> · Site updated <span id="siteUpdatedLabel">Dec 2, 2026</span> · <button onclick="openChangelog()" class="underline hover:text-white">View changes</button></p>
         </div>
         <div class="flex items-center gap-2 no-print">
           <button onclick="openHistory()" class="price-only-header-btn bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2" title="Pricing History">
@@ -119,8 +119,8 @@
       </div>
       <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 card-hover">
         <div class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Urea</div>
-        <div class="mt-1 text-2xl font-bold text-green-700 dark:text-green-400" id="spotlightUreaPrice">$620<span class="text-sm font-normal text-gray-500">/ton</span></div>
-        <div class="text-xs text-gray-400 mt-1" id="spotlightUreaSub">$0.674/lb N (full cost) · Reg ~$683</div>
+        <div class="mt-1 text-2xl font-bold text-green-700 dark:text-green-400" id="spotlightUreaPrice">$590<span class="text-sm font-normal text-gray-500">/ton</span></div>
+        <div class="text-xs text-gray-400 mt-1" id="spotlightUreaSub">$0.641/lb N (full cost) · Reg ~$683</div>
       </div>
       <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 card-hover">
         <div class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">MAP</div>
@@ -169,7 +169,7 @@
             <select id="calcProduct" onchange="loadProduct()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
               <option value="">— Custom / Select —</option>
               <option value="nh3" data-n="82" data-p="0" data-k="0" data-s="0" data-price="895" data-unit="ton" data-lbpergal="0">NH3 (82-0-0) · $895</option>
-              <option value="urea" data-n="46" data-p="0" data-k="0" data-s="0" data-price="620" data-unit="ton" data-lbpergal="0">Urea (46-0-0) · $620</option>
+              <option value="urea" data-n="46" data-p="0" data-k="0" data-s="0" data-price="590" data-unit="ton" data-lbpergal="0">Urea (46-0-0) · $590</option>
               <option value="uan28" data-n="28" data-p="0" data-k="0" data-s="0" data-price="" data-unit="ton" data-lbpergal="10.6">28-0-0 · Call</option>
               <option value="uan32" data-n="32" data-p="0" data-k="0" data-s="0" data-price="" data-unit="ton" data-lbpergal="11.06">32-0-0 · Call</option>
               <option value="ats" data-n="12" data-p="0" data-k="0" data-s="26" data-price="" data-unit="ton" data-lbpergal="11.1">ATS (12-0-0-26S) · Call</option>
@@ -192,7 +192,7 @@
           <div>
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Price</label>
             <div class="flex gap-1.5">
-              <input type="number" id="calcPrice" value="620" step="0.01" min="0" oninput="calculateNPK()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+              <input type="number" id="calcPrice" value="590" step="0.01" min="0" oninput="calculateNPK()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
               <select id="calcPriceUnit" onchange="calculateNPK()" class="border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-2 py-2 text-sm shrink-0">
                 <option value="ton" selected>$/ton</option>
                 <option value="gal">$/gal</option>
@@ -217,7 +217,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-green-50 dark:bg-green-900/30 rounded-lg p-3 text-center border border-green-100 dark:border-green-800">
             <div class="text-xs font-medium text-green-700 dark:text-green-400 uppercase">$/lb N</div>
-            <div class="text-xl font-bold text-green-800 dark:text-green-300 mt-1" id="resultN">$0.674</div>
+            <div class="text-xl font-bold text-green-800 dark:text-green-300 mt-1" id="resultN">$0.641</div>
           </div>
           <div class="bg-blue-50 dark:bg-blue-900/30 rounded-lg p-3 text-center border border-blue-100 dark:border-blue-800">
             <div class="text-xs font-medium text-blue-700 dark:text-blue-400 uppercase">$/lb P₂O₅</div>
@@ -241,7 +241,7 @@
               <option value="nh3">NH3 ($/lb N)</option>
               <option value="custom">Custom $/lb N</option>
             </select>
-            <input type="number" id="creditNCustom" value="0.674" step="0.001" min="0" oninput="calculateNPK()" class="mt-1 w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
+            <input type="number" id="creditNCustom" value="0.641" step="0.001" min="0" oninput="calculateNPK()" class="mt-1 w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">% of N credited</label>
@@ -360,7 +360,7 @@
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Product</label>
             <select id="rateProduct" onchange="calcAppRate()" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm">
               <option value="nh3-n" data-nutrient="n" data-analysis="82" data-name="NH3" data-price="895" data-unit="ton" data-lbpergal="0" data-n="82" data-p="0" data-k="0" data-s="0">NH3 (82-0-0) — N</option>
-              <option value="urea-n" data-nutrient="n" data-analysis="46" data-name="Urea" data-price="620" data-unit="ton" data-lbpergal="0" data-n="46" data-p="0" data-k="0" data-s="0" selected>Urea (46-0-0) — N</option>
+              <option value="urea-n" data-nutrient="n" data-analysis="46" data-name="Urea" data-price="590" data-unit="ton" data-lbpergal="0" data-n="46" data-p="0" data-k="0" data-s="0" selected>Urea (46-0-0) — N</option>
               <option value="uan28-n" data-nutrient="n" data-analysis="28" data-name="28-0-0" data-price="0" data-unit="ton" data-lbpergal="10.6" data-n="28" data-p="0" data-k="0" data-s="0">28-0-0 — N</option>
               <option value="uan32-n" data-nutrient="n" data-analysis="32" data-name="32-0-0" data-price="0" data-unit="ton" data-lbpergal="11.06" data-n="32" data-p="0" data-k="0" data-s="0">32-0-0 — N</option>
               <option value="ats-n" data-nutrient="n" data-analysis="12" data-name="ATS" data-price="0" data-unit="ton" data-lbpergal="11.1" data-n="12" data-p="0" data-k="0" data-s="26">ATS (12-0-0-26S) — N</option>
@@ -638,11 +638,11 @@
               <option value="alfalfa_gt5">Alfalfa / sweet clover, >5 plants/ft² (1st year)</option>
               <option value="alfalfa_3to4">Alfalfa / sweet clover, 3–4 plants/ft² (1st year)</option>
               <option value="alfalfa_1to2">Alfalfa / sweet clover, 1–2 plants/ft² (1st year)</option>
-              <option value="alfalfa_lt1">Alfalfa / sweet clover, &lt;1 plant/ft² (1st year)</option>
-              <option value="alfalfa_2nd_gt5">Alfalfa, 2nd year (was &gt;5)</option>
+              <option value="alfalfa_lt1">Alfalfa / sweet clover, <1 plant/ft² (1st year)</option>
+              <option value="alfalfa_2nd_gt5">Alfalfa, 2nd year (was >5)</option>
               <option value="alfalfa_2nd_3to4">Alfalfa, 2nd year (was 3–4)</option>
               <option value="alfalfa_2nd_1to2">Alfalfa, 2nd year (was 1–2)</option>
-              <option value="alfalfa_2nd_lt1">Alfalfa, 2nd year (was &lt;1)</option>
+              <option value="alfalfa_2nd_lt1">Alfalfa, 2nd year (was <1)</option>
               <option value="alfalfa_2nd_year">Alfalfa, 2nd year (stand not given → range)</option>
               <option value="sugarbeet_yellow">Sugarbeet — yellow leaves (credit 0)</option>
               <option value="sugarbeet_yellowgreen">Sugarbeet — yellow-green leaves (ND credit 30)</option>
@@ -837,7 +837,7 @@
               <option value="sandy_loam">Sandy loam</option>
               <option value="loam">Loam</option>
               <option value="finer">Finer than loam</option>
-              <option value="high_clay_35">High clay (&gt;35%, NDSU east)</option>
+              <option value="high_clay_35">High clay (>35%, NDSU east)</option>
             </select>
           </div>
           <div>
@@ -868,9 +868,9 @@
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Wheat productivity class</label>
             <select id="soilWheatProd" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
               <option value="">—</option>
-              <option value="low">Low (&lt;40 bu east/Langdon; &lt;30 west)</option>
+              <option value="low">Low (<40 bu east/Langdon; <30 west)</option>
               <option value="medium">Medium (41–60 east/Langdon; 31–50 west)</option>
-              <option value="high">High (&gt;60 east/Langdon; &gt;50 west)</option>
+              <option value="high">High (>60 east/Langdon; >50 west)</option>
             </select>
           </div>
           <div>
@@ -979,7 +979,7 @@
             <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Smectite:illite (ND K)</label>
             <select id="soilSmectite" class="w-full border border-gray-200 dark:border-gray-600 dark:bg-gray-700 rounded-lg px-3 py-2 text-sm" onchange="calcSoilRates()">
               <option value="unknown">Not specified (show both outcomes)</option>
-              <option value="high">High (&gt; 3.5) — 200 ppm critical (corn)</option>
+              <option value="high">High (> 3.5) — 200 ppm critical (corn)</option>
               <option value="low">Low (≤ 3.5) — 150 ppm critical (corn). Exactly 3.5 counts as low (approved Nov 27)</option>
             </select>
           </div>
@@ -1076,7 +1076,7 @@
           <ul class="list-disc pl-5 space-y-0.5">
             <li>Irrigation-water N is not counted (no input in this build).</li>
             <li>Ammonium-N (NH4) is collected but not used in the credit (no NDSU/UMN organic-N-only factor).</li>
-            <li>Surface application (never incorporated) is mapped to the &gt;96 h column, the lowest factor.</li>
+            <li>Surface application (never incorporated) is mapped to the >96 h column, the lowest factor.</li>
             <li>Barley and oat are included in the ND 20-lb spring-manure floor as “other short-season” crops.</li>
           </ul>
         </div>
@@ -1142,9 +1142,9 @@
               <option value="inj_knife">Injected (knife)</option>
               <option value="inj_sweep">Injected (sweep)</option>
               <option value="inj_other">Injected (other)</option>
-              <option value="bc_lt12">Incorporated &lt;12 hours (incl. double disk)</option>
+              <option value="bc_lt12">Incorporated <12 hours (incl. double disk)</option>
               <option value="bc_12_96">Incorporated 12–96 hours</option>
-              <option value="bc_gt96">Broadcast, incorporated &gt;96 hours</option>
+              <option value="bc_gt96">Broadcast, incorporated >96 hours</option>
               <option value="surface">Surface, never incorporated</option>
             </select>
           </div>
@@ -1237,14 +1237,14 @@
               <option value="soybean">Soybean</option>
               <option value="edible_bean">Edible / dry bean</option>
               <option value="field_pea">Field pea / grain legume</option>
-              <option value="alfalfa_gt5">Alfalfa / sweet clover, &gt;5 plants/ft² (1st year)</option>
+              <option value="alfalfa_gt5">Alfalfa / sweet clover, >5 plants/ft² (1st year)</option>
               <option value="alfalfa_3to4">Alfalfa / sweet clover, 3–4 plants/ft² (1st year)</option>
               <option value="alfalfa_1to2">Alfalfa / sweet clover, 1–2 plants/ft² (1st year)</option>
-              <option value="alfalfa_lt1">Alfalfa / sweet clover, &lt;1 plant/ft² (1st year)</option>
-              <option value="alfalfa_2nd_gt5">Alfalfa, 2nd year (was &gt;5)</option>
+              <option value="alfalfa_lt1">Alfalfa / sweet clover, <1 plant/ft² (1st year)</option>
+              <option value="alfalfa_2nd_gt5">Alfalfa, 2nd year (was >5)</option>
               <option value="alfalfa_2nd_3to4">Alfalfa, 2nd year (was 3–4)</option>
               <option value="alfalfa_2nd_1to2">Alfalfa, 2nd year (was 1–2)</option>
-              <option value="alfalfa_2nd_lt1">Alfalfa, 2nd year (was &lt;1)</option>
+              <option value="alfalfa_2nd_lt1">Alfalfa, 2nd year (was <1)</option>
               <option value="mn_group1_forage">MN Group 1 forage / fallow (75 lb, first year)</option>
               <option value="red_clover_2yr">Red clover two years back (MN 35)</option>
             </select>
@@ -1442,12 +1442,12 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="urea" data-product="Urea" data-analysis="46-0-0" data-price="620" data-unit="ton">
+              <tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="urea" data-product="Urea" data-analysis="46-0-0" data-price="590" data-unit="ton">
                 <td class="px-3 py-3 no-print"><input type="checkbox" class="product-checkbox" onchange="updateSelectedCount()" /></td>
-                <td class="px-3 py-3 no-print"><i class="fas fa-star star-btn" onclick="toggleFavorite(this)" data-product="Urea" data-analysis="46-0-0" data-price="620" data-unit="ton"></i></td>
+                <td class="px-3 py-3 no-print"><i class="fas fa-star star-btn" onclick="toggleFavorite(this)" data-product="Urea" data-analysis="46-0-0" data-price="590" data-unit="ton"></i></td>
                 <td class="px-4 py-3.5 font-medium">Urea</td>
                 <td class="px-4 py-3.5 text-gray-600 dark:text-gray-400">46-0-0</td>
-                <td class="px-4 py-3.5 text-right"><span class="badge-price px-3 py-1 rounded-full font-semibold text-sm">$620/ton</span></td>
+                <td class="px-4 py-3.5 text-right"><span class="badge-price px-3 py-1 rounded-full font-semibold text-sm">$590/ton</span></td>
               </tr>
               <tr class="product-row border-t border-gray-100 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20" data-name="map" data-product="MAP" data-analysis="11-52-0" data-price="990" data-unit="ton">
                 <td class="px-3 py-3 no-print"><input type="checkbox" class="product-checkbox" onchange="updateSelectedCount()" /></td>
@@ -1704,7 +1704,7 @@
   <footer class="bg-gray-100 dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 mt-12 py-6">
     <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500 dark:text-gray-400">
       <p>© 2026 Central Dakota Frontier Cooperative · Farmer-owned</p>
-      <p class="mt-1 text-xs">Dashboard · Prices effective <span id="priceAsOfFooter">Nov 16, 2026</span></p>
+      <p class="mt-1 text-xs">Dashboard · Prices effective <span id="priceAsOfFooter">Dec 2, 2026</span></p>
     </div>
   </footer>
 
@@ -1996,7 +1996,7 @@
           <div>
             <div class="text-xs font-medium text-gray-500 uppercase mb-2">Include on print / PDF</div>
             <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncProducts" class="rounded border-gray-300 text-dfc-red" checked /> Products &amp; prices</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncProducts" class="rounded border-gray-300 text-dfc-red" checked /> Products & prices</label>
               <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncBulk" class="rounded border-gray-300 text-dfc-red" checked /> Bulk order</label>
               <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncAcre" class="rounded border-gray-300 text-dfc-red" /> $/Acre</label>
               <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="printIncBlend" class="rounded border-gray-300 text-dfc-red" checked /> Blend build</label>
@@ -2019,10 +2019,10 @@
 
   <script>
     const DASHBOARD_PASSWORD = "DFC2026";
-    const PRICE_AS_OF_ISO = "2026-11-16";
-    const PRICE_AS_OF_LABEL = "Nov 16, 2026";
-    const PRICE_AS_OF_LONG = "November 16, 2026";
-    const DASHBOARD_CHANGELOG = [{"date": "2026-11-27", "label": "November 27, 2026", "short": "Nov 27, 2026", "type": "site", "items": ["Soil-test tool is now a 4-step guide: soil test, field and crop, products, print."]}, {"date": "2026-11-27", "label": "November 27, 2026", "short": "Nov 27, 2026", "type": "site", "items": ["Soil-test tab added (N, P, K, S, lime, Zn, Cl recs from NDSU/UMN tables)", "Lab PDF upload (AGVISE) fills in soil numbers; manure N credit", "Recs work without entering crop or N prices (university default ratios)", "Product picker turns a rec into lb or gal per acre, with a one-page print and no prices", "Product analysis corrections (Am-Chlor 25-0-0-66Cl, Poly4 Ca/Mg, densities)", "Prices unchanged; still effective Nov 16, 2026"]}, {"date": "2026-11-16", "label": "November 16, 2026", "short": "Nov 16, 2026", "type": "price", "items": ["MAP $980 → $990/ton (effective Nov 16)", "40 Rock $990 → $995/ton (effective Nov 16)"]}, {"date": "2026-11-09", "label": "November 9, 2026", "short": "Nov 9, 2026", "type": "price", "items": ["NH3 $890 → $895/ton", "MAP $970 → $980/ton", "40 Rock $980 → $990/ton", "Potash $470 → $490/ton", "AMS $495 → $505/ton", "Poly4 $475 → $485/ton", "Sul4r-Plus $475 → $485/ton"]}, {"date": "2026-11-09", "label": "November 9, 2026", "short": "Nov 9, 2026", "type": "site", "items": ["40 Rock analysis updated to 12-40-0-6.5S-1Zn (price unchanged)", "Crystal Green moved to Dry (under 40 Rock); analysis 7-33-0-9Mg (price unchanged)", "10-34-0 analysis now shows 10-34-0", "Added SuperU (46-0-0 w/ NBPT & DCD) · Call under Other", "UAN renamed to 28-0-0", "Added 32-0-0 under Liquid · Call", "Added RhizoSorb (8-39-0) · Call under Other", "Other sorted: ESN, SuperU, Croplex, RhizoSorb, PkPlus, Arctic S, Tiger 90, Supercal Gypsum, Am-Chlor, Pell Lime"]}, {"date": "2026-10-15", "label": "October 15, 2026", "short": "Oct 15, 2026", "type": "price", "items": ["Urea $630 → $620/ton"]}, {"date": "2026-10-14", "label": "October 14, 2026", "short": "Oct 14, 2026", "type": "site", "items": ["Added Sul4r-Plus (0-0-0-17S-21Ca w/Fulvic Acid) · $485/ton under Dry"]}, {"date": "2026-09-28", "label": "September 28, 2026", "short": "Sep 28, 2026", "type": "price", "items": ["Synced from DFC Fertilizer Price List 9/28/2026", "Urea $595 → $630/ton", "MAP $945 → $970/ton", "40 Rock $950 → $980/ton", "AMS $470 → $495/ton"]}, {"date": "2026-09-21", "label": "September 21, 2026", "short": "Sep 21, 2026", "type": "price", "items": ["MAP $935 → $945/ton", "40 Rock $940 → $950/ton", "Crystal Green Call → $995/ton", "AMS $460 → $490/ton", "NH3 $850 → $895/ton"]}, {"date": "2026-09-16", "label": "September 16, 2026", "short": "Sep 16, 2026", "type": "price", "items": ["Urea $580 → $595/ton"]}, {"date": "2026-09-02", "label": "September 2, 2026", "short": "Sep 2, 2026", "type": "price", "items": ["Urea $560 → $580/ton", "NH3 $790 → $850/ton"]}, {"date": "2026-08-31", "label": "August 31, 2026", "short": "Aug 31, 2026", "type": "price", "items": ["Urea $530 → $560/ton"]}, {"date": "2026-08-26", "label": "August 26, 2026", "short": "Aug 26, 2026", "type": "price", "items": ["AMS $540 → $460/ton", "Poly4 $525 → $485/ton"]}, {"date": "2026-08-17", "label": "August 17, 2026", "short": "Aug 17, 2026", "type": "price", "items": ["Current published price list loaded", "NH3 $790/ton · Urea $530/ton · MAP $935/ton", "Dashboard tools and calculators added"]}, {"date": null, "label": "Earlier", "short": null, "type": "site", "muted": true, "note": "Historical regional trend data used for charts only."}];
+    const PRICE_AS_OF_ISO = "2026-12-02";
+    const PRICE_AS_OF_LABEL = "Dec 2, 2026";
+    const PRICE_AS_OF_LONG = "December 2, 2026";
+    const DASHBOARD_CHANGELOG = [{"date": "2026-12-02", "label": "December 2, 2026", "short": "Dec 2, 2026", "type": "price", "items": ["Urea $620 → $590/ton (effective immediately)"]}, {"date": "2026-11-27", "label": "November 27, 2026", "short": "Nov 27, 2026", "type": "site", "items": ["Soil-test tool is now a 4-step guide: soil test, field and crop, products, print."]}, {"date": "2026-11-27", "label": "November 27, 2026", "short": "Nov 27, 2026", "type": "site", "items": ["Soil-test tab added (N, P, K, S, lime, Zn, Cl recs from NDSU/UMN tables)", "Lab PDF upload (AGVISE) fills in soil numbers; manure N credit", "Recs work without entering crop or N prices (university default ratios)", "Product picker turns a rec into lb or gal per acre, with a one-page print and no prices", "Product analysis corrections (Am-Chlor 25-0-0-66Cl, Poly4 Ca/Mg, densities)", "Prices unchanged; still effective Nov 16, 2026"]}, {"date": "2026-11-16", "label": "November 16, 2026", "short": "Nov 16, 2026", "type": "price", "items": ["MAP $980 → $990/ton (effective Nov 16)", "40 Rock $990 → $995/ton (effective Nov 16)"]}, {"date": "2026-11-09", "label": "November 9, 2026", "short": "Nov 9, 2026", "type": "price", "items": ["NH3 $890 → $895/ton", "MAP $970 → $980/ton", "40 Rock $980 → $990/ton", "Potash $470 → $490/ton", "AMS $495 → $505/ton", "Poly4 $475 → $485/ton", "Sul4r-Plus $475 → $485/ton"]}, {"date": "2026-11-09", "label": "November 9, 2026", "short": "Nov 9, 2026", "type": "site", "items": ["40 Rock analysis updated to 12-40-0-6.5S-1Zn (price unchanged)", "Crystal Green moved to Dry (under 40 Rock); analysis 7-33-0-9Mg (price unchanged)", "10-34-0 analysis now shows 10-34-0", "Added SuperU (46-0-0 w/ NBPT & DCD) · Call under Other", "UAN renamed to 28-0-0", "Added 32-0-0 under Liquid · Call", "Added RhizoSorb (8-39-0) · Call under Other", "Other sorted: ESN, SuperU, Croplex, RhizoSorb, PkPlus, Arctic S, Tiger 90, Supercal Gypsum, Am-Chlor, Pell Lime"]}, {"date": "2026-10-15", "label": "October 15, 2026", "short": "Oct 15, 2026", "type": "price", "items": ["Urea $630 → $620/ton"]}, {"date": "2026-10-14", "label": "October 14, 2026", "short": "Oct 14, 2026", "type": "site", "items": ["Added Sul4r-Plus (0-0-0-17S-21Ca w/Fulvic Acid) · $485/ton under Dry"]}, {"date": "2026-09-28", "label": "September 28, 2026", "short": "Sep 28, 2026", "type": "price", "items": ["Synced from DFC Fertilizer Price List 9/28/2026", "Urea $595 → $630/ton", "MAP $945 → $970/ton", "40 Rock $950 → $980/ton", "AMS $470 → $495/ton"]}, {"date": "2026-09-21", "label": "September 21, 2026", "short": "Sep 21, 2026", "type": "price", "items": ["MAP $935 → $945/ton", "40 Rock $940 → $950/ton", "Crystal Green Call → $995/ton", "AMS $460 → $490/ton", "NH3 $850 → $895/ton"]}, {"date": "2026-09-16", "label": "September 16, 2026", "short": "Sep 16, 2026", "type": "price", "items": ["Urea $580 → $595/ton"]}, {"date": "2026-09-02", "label": "September 2, 2026", "short": "Sep 2, 2026", "type": "price", "items": ["Urea $560 → $580/ton", "NH3 $790 → $850/ton"]}, {"date": "2026-08-31", "label": "August 31, 2026", "short": "Aug 31, 2026", "type": "price", "items": ["Urea $530 → $560/ton"]}, {"date": "2026-08-26", "label": "August 26, 2026", "short": "Aug 26, 2026", "type": "price", "items": ["AMS $540 → $460/ton", "Poly4 $525 → $485/ton"]}, {"date": "2026-08-17", "label": "August 17, 2026", "short": "Aug 17, 2026", "type": "price", "items": ["Current published price list loaded", "NH3 $790/ton · Urea $530/ton · MAP $935/ton", "Dashboard tools and calculators added"]}, {"date": null, "label": "Earlier", "short": null, "type": "site", "muted": true, "note": "Historical regional trend data used for charts only."}];
     function newestChangelogEntry(type) {
       for (let i = 0; i < DASHBOARD_CHANGELOG.length; i++) {
         const e = DASHBOARD_CHANGELOG[i];
@@ -2040,7 +2040,7 @@
 (function (root) {
   const PRODUCT_CATALOG = [
     { id:'nh3', name:'NH3', category:'ammonia', analysis:'82-0-0', n:82,p:0,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:895, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:false, inNpk:true, densityConfirm:false },
-    { id:'urea', name:'Urea', category:'dry', analysis:'46-0-0', n:46,p:0,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:620, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
+    { id:'urea', name:'Urea', category:'dry', analysis:'46-0-0', n:46,p:0,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:590, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
     { id:'map', name:'MAP', category:'dry', analysis:'11-52-0', n:11,p:52,k:0,s:0,zn:0,cl:0,ca:0,mg:0,mn:0, sForm:null, price:990, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
     { id:'rock40', name:'40 Rock', category:'dry', analysis:'12-40-0-6.5S-1Zn', n:12,p:40,k:0,s:6.5,zn:1,cl:0,ca:0,mg:0,mn:0, sForm:'sulfate', price:995, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false },
     { id:'crystalgreen', name:'Crystal Green', category:'dry', analysis:'7-33-0-9Mg', n:7,p:33,k:0,s:0,zn:0,cl:0,ca:0,mg:9,mn:0, sForm:null, price:995, unit:'ton', lbPerGal:0, liquid:false, inAcre:true, inBlend:true, inNpk:true, densityConfirm:false, notes:'Grade 7-33-0-9Mg confirmed by Cole, Nov 27, 2026.' },
@@ -2565,7 +2565,7 @@
       if (cn && typeof DFCCatalog !== 'undefined' && isFinite(perTon) && perTon > 0) {
         let refN = parseFloat(document.getElementById('creditNCustom') && document.getElementById('creditNCustom').value) || 0;
         const refSel = document.getElementById('creditNRef') && document.getElementById('creditNRef').value;
-        if (refSel === 'urea') refN = DFCCatalog.fullCostPerLb(620, 46);
+        if (refSel === 'urea') refN = DFCCatalog.fullCostPerLb(590, 46);
         if (refSel === 'nh3') refN = DFCCatalog.fullCostPerLb(895, 82);
         const pct = parseFloat(document.getElementById('creditNPct') && document.getElementById('creditNPct').value) || 0;
         const refS = parseFloat(document.getElementById('creditSRef') && document.getElementById('creditSRef').value) || 0;
@@ -3703,7 +3703,7 @@
         if (!rows.length) {
           tableHtml += '<p style="color:#666;font-size:13px">No products selected.</p>';
         } else {
-          tableHtml += '<h2 style="font-size:14px;margin:20px 0 8px;color:#333">Products &amp; prices</h2>';
+          tableHtml += '<h2 style="font-size:14px;margin:20px 0 8px;color:#333">Products & prices</h2>';
           tableHtml += '<table><thead><tr><th>Product</th><th>Analysis</th><th>Price</th></tr></thead><tbody>';
           rows.forEach(r => {
             let pr;
@@ -3928,14 +3928,14 @@
 
     // History chart
     const historyData = {
-      labels: ['Mar 2026 (reg.)', 'Apr 2026 (reg.)', 'May 2026 (reg.)', 'Jun 2026 (reg.)', 'Sep 21 2026', 'Nov 16 2026 (DFC)'],
-      urea: [677, 858, 865, 764, 630, 620],
-      map: [886, 932, 942, 955, 980, 990],
-      nh3: [924, 1088, 1118, 1091, 890, 895],
-      potash: [487, 489, 493, 494, 470, 490],
-      rock40: [900, 920, 935, 945, 990, 995],
-      ams: [510, 525, 535, 545, 495, 505],
-      poly4: [490, 505, 515, 520, 475, 485]
+      labels: ['Mar 2026 (reg.)', 'Apr 2026 (reg.)', 'May 2026 (reg.)', 'Jun 2026 (reg.)', 'Sep 21 2026', 'Nov 16 2026 (DFC)', 'Dec 2 2026 (DFC)'],
+      urea: [677, 858, 865, 764, 630, 620, 590],
+      map: [886, 932, 942, 955, 980, 990, 990],
+      nh3: [924, 1088, 1118, 1091, 890, 895, 895],
+      potash: [487, 489, 493, 494, 470, 490, 490],
+      rock40: [900, 920, 935, 945, 990, 995, 995],
+      ams: [510, 525, 535, 545, 495, 505, 505],
+      poly4: [490, 505, 515, 520, 475, 485, 485]
     };
     const activeHist = { urea: true, map: false, nh3: false, potash: false, rock40: false, ams: false, poly4: false };
     let priceChart = null;
