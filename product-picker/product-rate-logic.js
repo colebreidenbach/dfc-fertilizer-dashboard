@@ -42,7 +42,12 @@
      - Small grains: NDSU SF1751 / SF1448 N+K2O ranges by row spacing
        and opener. Default cap is the low end of the double-disc range.
      - Banned in-furrow: urea (and urea-based SuperU, ESN, Arctic S),
-       AMS, ATS, UAN 28/32, NH3. Sources in BANNED_IN_FURROW comments.
+       AMS, ATS, KTS, UAN 28/32, NH3. Sources in BANNED_IN_FURROW comments.
+     - 8-20-5-4S is ALLOWED in-furrow (Cole, 7 Dec 2026, after Correction C1
+       of 27 Nov 2026 in Adam's review: "allowed in-furrow at the label rate,
+       inside the crop N+K2O cap"). No separate product cap: it counts N+K2O
+       (8 + 5 = 13% of product weight) against the same crop cap as 10-34-0
+       and MAP. The 11.4 lb/gal density and the thio vs sulfate S split stay VERIFY.
      - 2x2 / starter (corn): N in the band capped at 50 lb/ac (NDSU SF722).
 
    Oversupply flag: excess > 10% of the rec OR excess > 10 lb/ac.
@@ -142,10 +147,6 @@
     kts: {
       reason: 'Do not place potassium thiosulfate in contact with the seed. KTS is allowed in 2×2 or a band with at least 1 inch of soil between fertilizer and seed.',
       source: 'UMN Fertilizing Corn in Minnesota, Rev. 2025, COR-12; UMN banding, reviewed 2023 (thiosulfate section); SF723, p. 7; SF713, p. 10.'
-    },
-    s82054: {
-      reason: 'Do not place 8-20-5-4S in contact with the seed (S form is primarily thiosulfate). Allowed in 2×2 or a band with at least 1 inch of soil between fertilizer and seed.',
-      source: 'UMN Fertilizing Corn in Minnesota, Rev. 2025, COR-12; UMN banding, reviewed 2023; Cole, 27 Nov 2026 (S form primarily thiosulfate).'
     },
     tiger90: {
       reason: 'Elemental S is not placed in contact with the seed and is not used to correct a same-year S deficiency.',
@@ -750,7 +751,7 @@
       }
     }
     if (line.placement === 'in-furrow' && isThiosulfate(product) && !bannedInFurrow(product, ctx.options) && lb > 0) {
-      line.flags.push('This product’s S is thiosulfate. ATS, KTS and 8-20-5-4S are banned in-furrow; any other thiosulfate was salt-capped. Confirm the tag. ');
+      line.flags.push('This product’s S is partly thiosulfate. ATS and KTS are banned in-furrow; 8-20-5-4S is allowed in-furrow only inside the N+K₂O seed-safety cap. Confirm the tag. ');
     }
     setLineRate(line, product, lb);
     const supplied = line.supplied;
@@ -1002,6 +1003,16 @@
       if (p.id === 's6246' && line.placement === 'in-furrow' && line.used) {
         line.flags.push('DFC 6-24-6’s K source is UNCONFIRMED; do not assume the Table 3 salt index of 11.5 for a potassium-phosphate 6-24-6. ');
         unverified.push('6-24-6 K source UNCONFIRMED. ');
+      }
+      if (p.id === 's82054' && line.placement === 'in-furrow' && line.used) {
+        const frac = saltFraction(p, salt.unit || 'lb N+K2O/ac');
+        const dens = num(p.lbPerGal);
+        let capTxt = 'In-furrow 8-20-5-4S counts its N and K₂O (' + round1(frac * 100) + '% of product weight) against the seed-safety cap of ' +
+          (salt.limit == null ? 'an unpublished' : salt.limit + ' lb ' + (salt.unit === 'lb N/ac' ? 'N' : 'N+K₂O')) + '/ac.';
+        if (salt.limit != null && frac > 0 && dens > 0) {
+          capTxt += ' On its own that is at most ' + round2(salt.limit / frac / dens) + ' gal/ac.';
+        }
+        line.flags.push(capTxt + ' The DFC tag’s label rate and thiosulfate vs sulfate S split are not confirmed. ');
       }
       if (line.placement === 'in-furrow' && line.used && UMN_TABLE6_ADVISORY[p.id] && (cropKey(options) === 'corn' || cropKey(options) === 'maize')) {
         line.flags.push(UMN_TABLE6_ADVISORY[p.id] + ' ');
