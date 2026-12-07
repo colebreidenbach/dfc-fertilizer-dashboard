@@ -1,4 +1,4 @@
-/* Soil-tab UX cleanup — review copy only (2026-11-27.11-review) */
+/* Soil-tab UX cleanup + wizard layout (2026-12-07.1) */
 .dash-title-short { display: none; }
 @media (max-width: 640px) {
   .dash-title-full { display: none; }
@@ -343,4 +343,97 @@ body.soil-solo #soilPdfPanel > label { display: none !important; }
 }
 @media (min-width: 641px) {
   .wz-dash-sub { font-weight: 500; font-size: 13px; opacity: .75; margin-left: 0.4rem; }
+}
+
+
+
+
+/* Layout fix (review copy): the Back/Next bar is a flex footer, not an overlay,
+   so it cannot cover step content. --wz-bar-space is bar height + 16px margin.
+   That value is applied as scroll-padding-bottom (and input scroll-margin)
+   so a focused field lands clear of the footer. It is not used as layout
+   padding on the scroll pane — that would shrink the visible area and hide
+   the step 2 yield box at rest. */
+body.soil-solo {
+  overflow: hidden;
+}
+body.soil-solo main {
+  padding: 0 !important;
+  overflow: hidden;
+  max-height: calc(100dvh - var(--wz-chrome-top, 0px));
+}
+body.soil-solo #tool-soil,
+body.soil-solo #tool-soil.soil-wizard,
+body.soil-solo #tool-soil.dash-price-chrome {
+  display: flex !important;
+  flex-direction: column;
+  height: calc(100dvh - var(--wz-chrome-top, 120px));
+  max-height: calc(100dvh - var(--wz-chrome-top, 120px));
+  padding: 0 !important;
+  background: transparent;
+  overflow: hidden;
+}
+body.soil-solo .wz-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 16px;
+  scroll-padding-top: 12px;
+  scroll-padding-bottom: var(--wz-bar-space, 100px);
+  -webkit-overflow-scrolling: touch;
+}
+body.soil-solo .soil-audit-text,
+body.soil-solo #soilRecPrint,
+body.soil-solo .soil-rec-print {
+  position: absolute;
+  width: 1px;
+  height: 0;
+  overflow: hidden;
+  flex: none;
+}
+body.soil-solo .wz-bar {
+  position: relative;
+  flex: 0 0 auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 16px rgba(0,0,0,.06);
+}
+.wz-step.on {
+  padding-bottom: 8px;
+}
+.soil-wizard input,
+.soil-wizard select,
+.soil-wizard textarea {
+  scroll-margin-top: 16px;
+  scroll-margin-bottom: var(--wz-bar-space, 100px);
+}
+#wzS4 .wz-card { margin-bottom: 24px; padding-bottom: 24px; }
+#soilPdfConfirm { margin-bottom: 16px; }
+@media print {
+  body.soil-solo { overflow: visible !important; }
+  body.soil-solo main,
+  body.soil-solo #tool-soil,
+  body.soil-solo #tool-soil.soil-wizard {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+    padding: 0 !important;
+  }
+  body.soil-solo .wz-wrap { overflow: visible !important; padding-bottom: 0 !important; }
+  .wz-step.on { padding-bottom: 0 !important; }
+  body.soil-solo .wz-bar { position: static; box-shadow: none; display: none !important; }
+  body.printing-soil-rec #soilRecPrint,
+  body.printing-soil-rec .soil-rec-print {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
 }
