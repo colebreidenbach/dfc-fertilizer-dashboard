@@ -1,10 +1,12 @@
-/* DFC soil-tab 4-step wizard — UI 2026-11-27.13.
-   Agronomy logic and rates stay 2026-11-27.11 (unchanged from .10).
+/* DFC soil-tab 4-step wizard — UI 2026-12-07.1.
+   Agronomy logic and soil nutrient rates stay 2026-11-27.11 (unchanged from .10).
+   2026-12-07.1: phone Back/Next bar no longer covers step content or a focused input;
+   tapping a crop chip writes the university yield default as a real input value.
    Do not edit dfc-catalog.js, soil-rate-logic.js, or live index.html. */
 (function (root) {
   'use strict';
 
-  const REVIEW_VERSION = '2026-11-27.13';
+  const REVIEW_VERSION = '2026-12-07.1';
   const ENGINE_VERSION = '2026-11-27.11';
   const DRAFT_KEY = 'dfc-soil-draft';
   const PREF_STATE = 'dfc-soil-last-state';
@@ -60,7 +62,7 @@
   function hasVal(id) { return val(id) !== ''; }
   function escapeHtml(s) {
     return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '"');
   }
   function isFyText(s) {
     return /FY20\d{2}|DFC FY|fiscal year|FY ends Jan|Application date \(for DFC FY/i.test(String(s || ''));
@@ -1038,6 +1040,7 @@
     if (!def) return;
     if (force || yieldAutofill || val('soilYieldExp') === '') {
       el.value = String(def.value);
+      if (yBox && (force || document.activeElement !== yBox)) yBox.value = String(def.value);
       yieldAutofill = true;
     }
   }
@@ -1135,6 +1138,51 @@
     const yes = val('soilManureApplied') === 'yes';
     setChipGroup('man', yes ? 'yes' : 'no');
   }
+  function syncBarSpace() {
+    const bar = document.querySelector('.wz-bar');
+    const main = document.querySelector('main');
+    const header = document.querySelector('header');
+    let chrome = 0;
+    if (main) chrome = Math.max(0, Math.round(main.getBoundingClientRect().top));
+    else if (header) chrome = Math.ceil(header.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--wz-chrome-top', chrome + 'px');
+    const tool = $('tool-soil') || document.querySelector('.soil-wizard');
+    if (tool && document.body.classList.contains('soil-solo')) {
+      const top = tool.getBoundingClientRect().top;
+      const h = Math.max(240, Math.floor(window.innerHeight - top));
+      tool.style.height = h + 'px';
+      tool.style.maxHeight = h + 'px';
+    }
+    if (!bar) return;
+    const margin = 16;
+    const h = Math.ceil(bar.getBoundingClientRect().height);
+    const space = (h > 0 ? h : 76) + margin;
+    const px = space + 'px';
+    document.documentElement.style.setProperty('--wz-bar-space', px);
+    const root = document.querySelector('.soil-wizard') || $('tool-soil');
+    if (root) root.style.setProperty('--wz-bar-space', px);
+  }
+  function scheduleBarSpace() {
+    syncBarSpace();
+    requestAnimationFrame(function () { syncBarSpace(); });
+  }
+  function hookFocusScroll() {
+    const root = $('tool-soil') || document.querySelector('.soil-wizard');
+    if (!root || root.getAttribute('data-wz-focus-hook') === '1') return;
+    root.setAttribute('data-wz-focus-hook', '1');
+    root.addEventListener('focusin', function (e) {
+      const el = e.target;
+      if (!el || !el.tagName) return;
+      if (!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
+      if (el.type === 'hidden' || el.type === 'file' || el.classList.contains('wz-file')) return;
+      if (el.closest && el.closest('.soil-audit-text')) return;
+      requestAnimationFrame(function () {
+        try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        catch (err) { try { el.scrollIntoView(true); } catch (e2) {} }
+      });
+    });
+  }
+
   function goWizardStep(n) {
     n = Number(n);
     if (n < 1 || n > 4) return;
@@ -1157,6 +1205,9 @@
     const bk = $('wzBack');
     if (bk) bk.style.visibility = n === 1 ? 'hidden' : 'visible';
     try { window.scrollTo(0, 0); } catch (e) {}
+    const wrap = document.querySelector('.wz-wrap');
+    if (wrap) wrap.scrollTop = 0;
+    scheduleBarSpace();
   }
   function headlineNum(obj, key) {
     if (!obj) return '—';
@@ -1196,7 +1247,7 @@
     if (!p) return '';
     const id = p.id || '';
     if (id === 'urea' || id === 'nh3' || id === 'esn' || id === 'superu' || id === 'uan28' || id === 'uan32' || id === 'arctica' || /26-0-0|46-0-0|82-0-0|28-0-0|32-0-0/.test(p.analysis || '')) return 'n';
-    if (id === 'app' || id === 'map' || id === 'rock40' || id === 'dap' || id === 'optigold' || /-\d+-0/.test(p.analysis || '') && (p.p || (p.analysis || '').split('-')[1] > 0)) {
+    if (id === 'app' || id === 'map' || id === 'rock40' || id === 'dap' || id === 'optigold' || id === 's82054' || /-\d+-0/.test(p.analysis || '') && (p.p || (p.analysis || '').split('-')[1] > 0)) {
       if ((p.p != null ? p.p : Number(String(p.analysis || '').split('-')[1])) > 0) return 'p';
     }
     if (id === 'potash' || (p.k || 0) >= 50) return 'k';
@@ -1936,7 +1987,14 @@
     markPriceChrome();
     syncSimpleFromForm();
     syncWizardChips();
+    hookFocusScroll();
+    if (!window.__wzBarResizeHooked) {
+      window.__wzBarResizeHooked = true;
+      window.addEventListener('resize', scheduleBarSpace);
+      window.addEventListener('orientationchange', scheduleBarSpace);
+    }
     goWizardStep(1);
+    scheduleBarSpace();
     layoutReady = true;
   }
 
