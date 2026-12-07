@@ -62,7 +62,7 @@
   function hasVal(id) { return val(id) !== ''; }
   function escapeHtml(s) {
     return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '"');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&' + 'quot;');
   }
   function isFyText(s) {
     return /FY20\d{2}|DFC FY|fiscal year|FY ends Jan|Application date \(for DFC FY/i.test(String(s || ''));
